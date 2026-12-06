@@ -1,0 +1,41 @@
+name: Ask for a template
+description: Tell us about work you wish you could start from a template.
+title: "Template request: "
+labels: ["template request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us the job, not the steps. "Follow up every estimate until they reply" is perfect.
+        Someone may already have built it: try asking Goosy to find it first.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Automation
+        - Connector
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: What should it do?
+      description: The job, who it is for, and when it should stop.
+      placeholder: Two and five days after I send an estimate, nudge the lead. Stop the moment they reply.
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: What does it touch?
+      description: The services, inboxes or tables it would read or write, if you know.
+      placeholder: Gmail, my Leads table
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send
+      options:
+        - label: This issue holds no keys, passwords, customer data or personal data
+          required: true

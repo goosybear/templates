@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help with your Goosy Bear account
+    url: https://docs.goosybear.ai
+    about: The docs cover Goosy Bear itself. For your own account, ask Goosy inside the app.
+  - name: Share a template
+    url: https://github.com/goosybear/templates/blob/main/CONTRIBUTING.md
+    about: Templates arrive as pull requests. Choose Share in Goosy Bear and our app opens one for you.
