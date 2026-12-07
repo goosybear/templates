@@ -1,0 +1,39 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "walk-188-template",
+    "display_name": "Walk 188 template",
+    "description": "Runs by hand and tells the member in the app that the walk ran."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "notify_walk_ran",
+        "kind": "automated",
+        "label": "Tell me the walk ran",
+        "params": {
+          "body": "the walk ran again.",
+          "channel": "in_app"
+        },
+        "promptFirst": true,
+        "implementation": "notify.member"
+      }
+    ],
+    "edges": null,
+    "trigger_config": null,
+    "metadata": {},
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": []
+  }
+}
