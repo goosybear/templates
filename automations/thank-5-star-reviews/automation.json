@@ -1,0 +1,45 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "thank-5-star-reviews",
+    "display_name": "Thank 5-star reviews",
+    "description": "When someone leaves a 5-star Google review, Goosy thanks them in a reply it wrote for that review, up to 20 a day. A review that mentions a problem, a refund or a price still comes to you."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "reply",
+        "kind": "automated",
+        "label": "Goosy drafts and sends a reply",
+        "params": {
+          "thread": "{{ trigger.event.payload.thread_id }}",
+          "maxPerDay": 20
+        },
+        "implementation": "inbox.draft_and_send_reply"
+      }
+    ],
+    "edges": [],
+    "trigger_config": {
+      "kind": "app_event",
+      "kinds": [
+        "reviews"
+      ],
+      "eventKey": "inbox.reply_received",
+      "starsAtLeast": 5
+    },
+    "metadata": {},
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": []
+  }
+}

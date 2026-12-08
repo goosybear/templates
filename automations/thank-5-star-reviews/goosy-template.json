@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Thank 5-star reviews",
+  "version": "1.0.0",
+  "description": "When someone leaves a 5-star Google review, Goosy thanks them in a reply it wrote for that review, up to 20 a day. A review that mentions a problem, a refund or a price still comes to you.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
