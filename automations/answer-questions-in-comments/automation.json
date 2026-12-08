@@ -1,0 +1,44 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "answer-questions-in-comments",
+    "display_name": "Answer questions in comments",
+    "description": "When someone comments on one of your posts, Goosy replies under it with the answer it drafted, up to 50 a day. Complaints, refunds, prices, anything upset, and anything Goosy marked as needing you still come to you."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "reply",
+        "kind": "automated",
+        "label": "Goosy drafts and sends a reply",
+        "params": {
+          "thread": "{{ trigger.event.payload.thread_id }}",
+          "maxPerDay": 50
+        },
+        "implementation": "inbox.draft_and_send_reply"
+      }
+    ],
+    "edges": [],
+    "trigger_config": {
+      "kind": "app_event",
+      "kinds": [
+        "comments"
+      ],
+      "eventKey": "inbox.reply_received"
+    },
+    "metadata": {},
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": []
+  }
+}

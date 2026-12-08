@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Answer questions in comments",
+  "version": "1.0.0",
+  "description": "When someone comments on one of your posts, Goosy replies under it with the answer it drafted, up to 50 a day. Complaints, refunds, prices, anything upset, and anything Goosy marked as needing you still come to you.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
