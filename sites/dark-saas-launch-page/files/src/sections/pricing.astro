@@ -1,0 +1,71 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  plans: {
+    name: string;
+    price: string;
+    cadence?: string;
+    description?: string;
+    features: string[];
+    cta?: { label: string; href: string };
+    featured?: boolean;
+  }[];
+}
+
+const { heading, intro, plans } = Astro.props;
+---
+
+<section class="block block--tint" id="pricing">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="shell">
+    <div class="block__head pricing__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="subtitle">{intro}</p>}
+    </div>
+    <div class="grid grid--3 pricing__grid">
+      {plans.map((plan) => (
+        <article class="card plan" data-featured={plan.featured ? "true" : "false"}>
+          <h3 class="plan__name">{plan.name}</h3>
+          <p class="plan__price">
+            <span class="plan__amount">{plan.price}</span>
+            {plan.cadence && <span class="plan__cadence">{plan.cadence}</span>}
+          </p>
+          {plan.description && <p class="card__body plan__desc">{plan.description}</p>}
+          <ul class="plan__features" role="list">
+            {plan.features.map((feature) => (
+              <li class="plan__feature">
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4 10.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          {plan.cta && (
+            <a class={plan.featured ? "btn btn--solid plan__cta" : "btn btn--ghost plan__cta"} href={plan.cta.href}>{plan.cta.label}</a>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing__head { margin-inline: auto; text-align: center; }
+  .pricing__head .subtitle { margin-inline: auto; }
+  .pricing__grid { align-items: stretch; }
+  .plan { display: flex; flex-direction: column; }
+  .plan[data-featured="true"] {
+    border-color: color-mix(in srgb, var(--t-primary) 65%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--t-primary) 14%, var(--surface-2)), var(--surface-2));
+    box-shadow: 0 24px 60px -32px color-mix(in srgb, var(--t-primary) 80%, transparent);
+  }
+  .plan__name { margin: 0; color: var(--t-accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .plan__price { margin: 0.75rem 0 0; display: flex; align-items: baseline; gap: 0.375rem; }
+  .plan__amount { color: var(--text-strong); font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; }
+  .plan__cadence { font-size: 0.875rem; }
+  .plan__desc { margin: 0.75rem 0 0; }
+  .plan__features { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 0.625rem; }
+  .plan__feature { display: flex; align-items: flex-start; gap: 0.625rem; font-size: 0.9375rem; }
+  .plan__feature svg { width: 1.125rem; height: 1.125rem; flex: none; margin-top: 0.3rem; color: var(--t-accent); }
+  .plan__cta { margin-top: auto; width: 100%; }
+</style>

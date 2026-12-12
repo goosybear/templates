@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 103 32" role="img" aria-label="Vantage">
+  <circle cx="14" cy="16" r="9" fill="none" stroke="#e6e6e6" stroke-width="2.5" opacity="0.85" />
+  <circle cx="14" cy="16" r="3.2" fill="#e6e6e6" />
+  <text x="30" y="21" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="0.5" fill="#e6e6e6">Vantage</text>
+</svg>

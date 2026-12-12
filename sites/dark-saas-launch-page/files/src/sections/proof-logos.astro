@@ -1,0 +1,36 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+  logos: { name: string; image: { slotId: string; alt: string }; href?: string }[];
+}
+
+const { heading, intro, logos } = Astro.props;
+---
+
+<section class="block logos">
+  <div class="shell">
+    {heading && <p class="eyebrow logos__head">{heading}</p>}
+    {intro && <p class="logos__intro">{intro}</p>}
+    <ul class="logos__row" role="list">
+      {logos.map((logo) => (
+        <li class="logos__item">
+          {logo.href
+            ? <a href={logo.href}><SlotImage slot-id={logo.image.slotId} alt={logo.image.alt} /></a>
+            : <SlotImage slot-id={logo.image.slotId} alt={logo.image.alt} />}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .logos { padding-block: clamp(2rem, 5vw, 3rem); border-block: 1px solid var(--t-border-faint); }
+  .logos__head, .logos__intro { text-align: center; }
+  .logos__intro { margin: 0 0 1.5rem; font-size: 0.9375rem; }
+  .logos__row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem 3rem; margin: 0; padding: 0; list-style: none; }
+  .logos__item :global(img) { height: 1.75rem; width: auto; opacity: 0.62; transition: opacity 200ms ease; }
+  .logos__item:hover :global(img) { opacity: 1; }
+</style>

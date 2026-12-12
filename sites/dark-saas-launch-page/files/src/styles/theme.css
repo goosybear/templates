@@ -1,0 +1,319 @@
+/* THE DERIVED TOKENS FIRST — this import is the whole reason a Brand Kit
+   rebind reaches the page. `tokens.css` is written by the platform's derived
+   pass from the content model's `brand` block, and REWRITTEN on every source
+   write, so the four values below arrive from the member's kit rather than from
+   whoever conformed this template. Everything after it is DERIVED FROM THEM:
+   there is no second palette in this file, and a rebind therefore carries the
+   whole design and not just the buttons. */
+@import "./tokens.css";
+
+/* Tailcast's own token ladder, ported from src/styles/Theme.css
+   (matt765/Tailcast @ 85843e5, MIT). What survived the port is the LADDER — the
+   surface steps, the border alphas, the type scale, the radius — expressed as
+   relationships to the four bound tokens instead of the literals the upstream
+   hard-coded. The template's authored palette is the FALLBACK in each
+   `var(…, …)` below: it is what a preview with no derived tokens renders, and
+   what the design was drawn in. */
+:root {
+  /* ── the four bound tokens, aliased to the names this sheet reads ──
+     `tokens.css` emits the shadcn vocabulary (`--background` /
+     `--foreground` / `--primary` / `--accent`), so ink and surface are read
+     under THOSE names. Aliasing here rather than spelling the fallback at every
+     use keeps one place to look when a token moves. */
+  --t-primary: var(--primary, #6366f1);
+  --t-accent: var(--accent, #a1a3f7);
+  --t-ink: var(--foreground, #ffffff);
+  --t-surface: var(--background, #17181b);
+
+  /* ── the surface ladder, DERIVED ──
+     The upstream's three steps are #17181b / #1e1f23 / #28292e — a near-black
+     lifted twice toward its own text colour. Expressed as that relationship,
+     the ladder still reads correctly when the member's surface is a deep navy
+     or a warm charcoal, which a literal could not. */
+  --surface: var(--t-surface);
+  --surface-2: color-mix(in srgb, var(--t-ink) 4%, var(--t-surface));
+  --surface-3: color-mix(in srgb, var(--t-ink) 9%, var(--t-surface));
+
+  --text-strong: var(--t-ink);
+  --text-hero: color-mix(in srgb, var(--t-ink) 90%, var(--t-surface));
+  --text-muted: color-mix(in srgb, var(--t-ink) 62%, var(--t-surface));
+
+  /* The upstream's two border alphas, kept as alphas. */
+  --t-border: color-mix(in srgb, var(--t-ink) 15%, transparent);
+  --t-border-faint: color-mix(in srgb, var(--t-ink) 7%, transparent);
+
+  --primary-hover: color-mix(in srgb, var(--t-primary) 84%, var(--t-ink));
+  --on-primary: var(--t-surface);
+
+  --t-radius: var(--radius, 0.75rem);
+
+  /* ── the type scale, DERIVED ──
+     `tokens.css` emits `--site-text-*` only when the brand declares a scale,
+     so each step names its own fallback — which is exactly the contract the
+     section library's stylesheet uses. */
+  --step-sm: var(--site-text-sm, 0.8125rem);
+  --step-base: var(--site-text-base, 1rem);
+  --step-lg: var(--site-text-lg, 1.125rem);
+  --step-xl: var(--site-text-xl, 1.375rem);
+  --step-2xl: var(--site-text-2xl, 1.75rem);
+  --step-3xl: var(--site-text-3xl, 2.25rem);
+  --step-4xl: var(--site-text-4xl, 3rem);
+
+  --shell: 68.75rem;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--step-base);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.shell {
+  width: min(100% - 2.5rem, var(--shell));
+  margin-inline: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--t-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── the type scale ─────────────────────────────────────────────────── */
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--t-accent);
+  font-size: calc(var(--step-sm) * 0.92);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.display {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: clamp(var(--step-3xl), 6vw, calc(var(--step-4xl) * 1.25));
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.display em {
+  font-style: normal;
+  background: linear-gradient(
+    92deg,
+    var(--t-primary),
+    var(--t-accent) 60%,
+    color-mix(in srgb, var(--t-accent) 55%, var(--t-ink))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.title {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: clamp(var(--step-2xl), 3.5vw, var(--step-4xl));
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.subtitle {
+  margin: 1rem 0 0;
+  font-size: var(--step-lg);
+  max-width: 60ch;
+}
+.lead {
+  margin: 1.25rem 0 0;
+  font-size: clamp(var(--step-lg), 2vw, var(--step-xl));
+  color: var(--text-hero);
+  max-width: 52ch;
+}
+
+/* ── the buttons ────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--t-radius);
+  font-weight: 700;
+  font-size: calc(var(--step-base) * 0.94);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+.btn--solid {
+  background: var(--t-primary);
+  color: var(--on-primary);
+}
+.btn--solid:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+.btn--ghost {
+  border: 1px solid var(--t-border);
+  background: var(--surface-2);
+  color: var(--text-strong);
+}
+.btn--ghost:hover {
+  background: var(--surface-3);
+}
+
+/* ── the block rhythm and the glow ──────────────────────────────────── */
+.block {
+  position: relative;
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+.block--tint {
+  background: var(--surface-2);
+}
+.block__head {
+  max-width: 46rem;
+  margin-bottom: 2.5rem;
+}
+.glow {
+  position: absolute;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  width: min(60rem, 120%);
+  aspect-ratio: 2 / 1;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--t-primary) 34%, transparent),
+    transparent 62%
+  );
+  filter: blur(46px);
+  pointer-events: none;
+  z-index: 0;
+}
+.block > .shell {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── the card language ──────────────────────────────────────────────── */
+.card {
+  border: 1px solid var(--t-border-faint);
+  border-radius: var(--t-radius);
+  background: var(--surface-2);
+  padding: 1.75rem;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    transform 200ms ease;
+}
+.card:hover {
+  border-color: var(--t-border);
+  background: var(--surface-3);
+  transform: translateY(-3px);
+}
+.card__title {
+  margin: 0 0 0.5rem;
+  color: var(--text-strong);
+  font-size: var(--step-lg);
+  font-weight: 700;
+}
+.card__body {
+  margin: 0;
+  font-size: calc(var(--step-base) * 0.94);
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── the chrome ─────────────────────────────────────────────────────── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--t-border-faint);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(12px);
+}
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.875rem;
+}
+.header__brand {
+  color: var(--text-strong);
+  font-weight: 800;
+  font-size: var(--step-lg);
+  letter-spacing: -0.01em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-inline-start: auto;
+}
+.header__nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: calc(var(--step-base) * 0.94);
+}
+.header__nav a:hover {
+  color: var(--text-strong);
+}
+
+.footer {
+  border-top: 1px solid var(--t-border-faint);
+  background: var(--surface-2);
+  padding-block: 2.5rem;
+  font-size: calc(var(--step-base) * 0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

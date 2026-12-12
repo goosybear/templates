@@ -1,0 +1,47 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  items: { quote: string; attribution: string; role?: string; avatar?: { slotId: string; alt: string } }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="block">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+    </div>
+    <div class="grid grid--2 grid--3">
+      {items.map((item) => (
+        <figure class="card quote">
+          <svg class="quote__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9.5 5C6.5 6.6 5 9.1 5 12.6V19h6.6v-6.5H8.4c0-2.4.8-4 2.6-5L9.5 5Zm9 0c-3 1.6-4.5 4.1-4.5 7.6V19H20.6v-6.5h-3.2c0-2.4.8-4 2.6-5L18.5 5Z" fill="currentColor" />
+          </svg>
+          <blockquote class="quote__body"><p>{item.quote}</p></blockquote>
+          <figcaption class="quote__by">
+            {item.avatar && <span class="quote__avatar" aria-hidden="true"><SlotImage slot-id={item.avatar.slotId} alt={item.avatar.alt} /></span>}
+            <span>
+              <span class="quote__name">{item.attribution}</span>
+              {item.role && <span class="quote__role">{item.role}</span>}
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .quote { display: flex; flex-direction: column; margin: 0; }
+  .quote__mark { width: 1.75rem; height: 1.75rem; color: var(--t-accent); opacity: 0.8; }
+  .quote__body { margin: 1rem 0 1.5rem; }
+  .quote__body p { margin: 0; color: var(--text-hero); font-size: 0.9375rem; }
+  .quote__by { display: flex; align-items: center; gap: 0.75rem; margin-top: auto; }
+  .quote__avatar { display: block; flex: none; }
+  .quote__avatar :global(img) { width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 1px solid var(--t-border); }
+  .quote__name { display: block; color: var(--text-strong); font-weight: 700; font-size: 0.9375rem; }
+  .quote__role { display: block; font-size: 0.8125rem; }
+</style>

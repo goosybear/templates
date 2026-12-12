@@ -1,0 +1,21 @@
+# Northlight
+
+> The analytics layer your product team actually reads.
+
+## What we do
+
+A single-scroll launch page for a software product: the promise above the fold, the proof beneath it, the capability set, the numbers, the plans and the objections — in the order a buyer asks for them.
+
+## Key pages
+
+- [Northlight — product analytics that reads itself](https://templates.goosybear.ai/) — One page for one product: the promise, the proof, the capabilities, the numbers, the plans and the questions a buyer asks before they sign. (Markdown view: https://templates.goosybear.ai/index.md)
+
+## Markdown views
+
+Each page has a markdown view at `/<slug>.md`. These are plain text/markdown representations of the page content without images or styling — designed for AI ingestion.
+
+## Companion resources
+
+- Sitemap: https://templates.goosybear.ai/sitemap.xml
+- Robots: https://templates.goosybear.ai/robots.txt
+- Full content: https://templates.goosybear.ai/llms-full.txt
