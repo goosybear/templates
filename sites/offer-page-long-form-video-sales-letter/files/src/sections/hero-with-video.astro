@@ -1,0 +1,85 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  subheadline: string;
+  video: { url: string; title: string; poster?: { slotId: string; alt: string } };
+  cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const { eyebrow, headline, subheadline, video, cta, secondaryCta } = Astro.props;
+---
+
+<section class="block vsl">
+  <div class="shell vsl__inner">
+    <div class="vsl__copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 class="display">{headline}</h1>
+      <p class="lede">{subheadline}</p>
+      <div class="vsl__actions">
+        {cta && <a class="btn btn--primary" href={cta.href}>{cta.label}</a>}
+        {secondaryCta && <a class="btn btn--outline" href={secondaryCta.href}>{secondaryCta.label}</a>}
+      </div>
+    </div>
+    {/* A FACADE, not an iframe. A template that embedded a third-party player
+        by default would make a render-time request to somebody else's host on a
+        customer's own domain before a single word had been replaced. The poster
+        is a slot and the play control is a link, so the page ships no
+        third-party bytes until the member points it at their own video. */}
+    <a class="vsl__player" href={video.url}>
+      {video.poster && (
+        <SlotImage slot-id={video.poster.slotId} alt={video.poster.alt} width={960} height={540} priority />
+      )}
+      <span class="vsl__play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+      </span>
+      <span class="vsl__label">{video.title}</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .vsl { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .vsl__inner { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 1024px) { .vsl__inner { grid-template-columns: 1fr 1.1fr; gap: 4rem; } }
+  .vsl__copy { max-width: 36rem; }
+  .vsl__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+  .vsl__player {
+    position: relative;
+    display: block;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--t-hairline);
+    background: var(--slab);
+    box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--t-ink) 55%, transparent);
+  }
+  .vsl__player :global(img) { width: 100%; }
+  .vsl__play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 4.5rem;
+    height: 4.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--t-primary);
+    color: var(--t-on-primary);
+    box-shadow: 0 12px 30px -8px color-mix(in srgb, var(--t-primary) 80%, transparent);
+    transition: scale 200ms ease;
+  }
+  .vsl__player:hover .vsl__play { scale: 1.06; }
+  .vsl__label {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 2.5rem 1.25rem 1rem;
+    background: linear-gradient(to top, color-mix(in srgb, var(--t-ink) 78%, transparent), transparent);
+    color: var(--t-on-ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,32 @@
+{
+  "format": "goosy.site/1",
+  "category": "offer",
+  "tags": [
+    "offer",
+    "vsl",
+    "conversion",
+    "long-form",
+    "course",
+    "workshop",
+    "astro"
+  ],
+  "params_schema": {
+    "slots": [
+      "brand",
+      "vsl-poster",
+      "logo-northgate",
+      "logo-verity",
+      "logo-alder",
+      "logo-brightloom",
+      "logo-sedgewick",
+      "logo-quarry",
+      "cohort-chart",
+      "guarantee-seal"
+    ]
+  },
+  "spdx_id": "MIT",
+  "upstream_repo": "https://github.com/themesberg/landwind",
+  "upstream_commit": "f8be851cc8b4b44ff9d842ca8f5149d7911af88c",
+  "license_file_path": "vendor/pages-templates/landwind-offer-vsl/LICENSE.md",
+  "attribution": "Design vendored from Landwind (https://github.com/themesberg/landwind), MIT © 2022 Themesberg."
+}

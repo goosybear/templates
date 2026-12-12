@@ -1,0 +1,47 @@
+---
+export interface Props {
+  heading?: string;
+  body?: string;
+  endsAt: string;
+  endsAtLabel?: string;
+  expiredText: string;
+}
+
+const { heading, body, endsAt, endsAtLabel, expiredText } = Astro.props;
+// Rendered at BUILD time, as a machine-readable <time>. A live ticking clock
+// needs client JavaScript, and this template ships none — a static deadline is
+// honest where a frozen ticker would not be. `expiredText` travels with the
+// page so the words shown after the window are the member's, never ours.
+const parts = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "full",
+  timeStyle: "short",
+  timeZone: "UTC",
+}).formatToParts(new Date(endsAt));
+const readable = parts.map((part) => part.value).join("");
+---
+
+<section class="block clock">
+  <div class="shell clock__inner">
+    <div>
+      {heading && <h2 class="title clock__title">{heading}</h2>}
+      {body && <p class="clock__body">{body}</p>}
+    </div>
+    <div class="clock__dial">
+      {endsAtLabel && <p class="clock__label">{endsAtLabel}</p>}
+      <time class="clock__time" datetime={endsAt}>{readable}</time>
+      <p class="clock__expired">{expiredText}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .clock { background: var(--slab); color: color-mix(in srgb, var(--t-on-ink) 72%, transparent); }
+  .clock__inner { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 900px) { .clock__inner { grid-template-columns: 1.2fr 1fr; gap: 3rem; } }
+  .clock__title { color: var(--t-on-ink); }
+  .clock__body { margin: 1rem 0 0; max-width: 40ch; }
+  .clock__dial { border: 1px solid color-mix(in srgb, var(--t-on-ink) 18%, transparent); border-radius: 0.75rem; padding: 1.75rem; background: color-mix(in srgb, var(--t-on-ink) 4%, transparent); }
+  .clock__label { margin: 0; color: color-mix(in srgb, var(--t-primary) 60%, var(--t-on-ink)); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .clock__time { display: block; margin-top: 0.75rem; color: var(--t-on-ink); font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .clock__expired { margin: 1rem 0 0; font-size: 0.8125rem; }
+</style>

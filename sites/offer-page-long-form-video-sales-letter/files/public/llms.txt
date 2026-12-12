@@ -1,0 +1,21 @@
+# The Second Hire
+
+> The workshop that shows an owner-operator how to hire their second person without losing the week to it.
+
+## What we do
+
+A long-form offer page in the order a video sales letter is read: the promise and the video, the proof, the method, the case, the stack, the guarantee, the price, the objections, the deadline and the questions.
+
+## Key pages
+
+- [The Second Hire — make your next hire the one that pays for itself](https://templates.goosybear.ai/) — A five-week workshop that takes an owner-operator from doing everything to running a team of two, with the scorecard, the advert, the interview script and the first-ninety-days plan written in the room. (Markdown view: https://templates.goosybear.ai/index.md)
+
+## Markdown views
+
+Each page has a markdown view at `/<slug>.md`. These are plain text/markdown representations of the page content without images or styling — designed for AI ingestion.
+
+## Companion resources
+
+- Sitemap: https://templates.goosybear.ai/sitemap.xml
+- Robots: https://templates.goosybear.ai/robots.txt
+- Full content: https://templates.goosybear.ai/llms-full.txt

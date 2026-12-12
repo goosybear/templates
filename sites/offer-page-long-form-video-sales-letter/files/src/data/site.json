@@ -1,0 +1,431 @@
+{
+  "siteName": "The Second Hire",
+  "tagline": "The workshop that shows an owner-operator how to hire their second person without losing the week to it.",
+  "whatWeDo": "A long-form offer page in the order a video sales letter is read: the promise and the video, the proof, the method, the case, the stack, the guarantee, the price, the objections, the deadline and the questions.",
+  "brand": {
+    "primaryColor": "#6d28d9",
+    "accentColor": "#1d4ed8",
+    "inkColor": "#111827",
+    "surfaceColor": "#ffffff",
+    "radius": "0.5rem",
+    "typeScale": {
+      "baseRem": 1,
+      "ratio": 1.25
+    }
+  },
+  "nav": [
+    {
+      "label": "How it works",
+      "href": "#how"
+    },
+    {
+      "label": "The offer",
+      "href": "#offer"
+    },
+    {
+      "label": "Questions",
+      "href": "#faq"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "title": "The Second Hire — make your next hire the one that pays for itself",
+      "description": "A five-week workshop that takes an owner-operator from doing everything to running a team of two, with the scorecard, the advert, the interview script and the first-ninety-days plan written in the room.",
+      "sections": [
+        {
+          "kind": "hero-with-video",
+          "eyebrow": "Five weeks · Live · Limited to 40 seats",
+          "headline": "Make your next hire the one that pays for itself",
+          "subheadline": "Watch the 12-minute walkthrough, then decide. It shows the exact scorecard, advert and interview script we use to get an owner-operator out of the work and into a team of two.",
+          "video": {
+            "url": "https://www.youtube.com/watch?v=REPLACE-WITH-YOUR-VIDEO-ID",
+            "title": "Replace this with your own video — the poster is an image slot",
+            "poster": {
+              "slotId": "vsl-poster",
+              "alt": "The workshop walkthrough video, showing the hiring scorecard on screen"
+            }
+          },
+          "cta": {
+            "label": "Take a seat — £680",
+            "href": "#offer"
+          },
+          "secondaryCta": {
+            "label": "See how it works",
+            "href": "#how"
+          }
+        },
+        {
+          "kind": "proof-logos",
+          "heading": "Owners from these teams have run it",
+          "intro": "Six of the last twenty cohorts, named with their permission. Replace these with your own.",
+          "logos": [
+            {
+              "name": "Northgate",
+              "image": {
+                "slotId": "logo-northgate",
+                "alt": "Northgate"
+              }
+            },
+            {
+              "name": "Verity",
+              "image": {
+                "slotId": "logo-verity",
+                "alt": "Verity"
+              }
+            },
+            {
+              "name": "Alder",
+              "image": {
+                "slotId": "logo-alder",
+                "alt": "Alder"
+              }
+            },
+            {
+              "name": "Brightloom",
+              "image": {
+                "slotId": "logo-brightloom",
+                "alt": "Brightloom"
+              }
+            },
+            {
+              "name": "Sedgewick",
+              "image": {
+                "slotId": "logo-sedgewick",
+                "alt": "Sedgewick"
+              }
+            },
+            {
+              "name": "Quarry",
+              "image": {
+                "slotId": "logo-quarry",
+                "alt": "Quarry"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Five weeks, four deliverables, one hire",
+          "intro": "Each week ends with something written down. Nobody leaves with notes and good intentions.",
+          "steps": [
+            {
+              "title": "Week one — the scorecard",
+              "body": "Name the outcome the role owns, not the tasks it performs. You leave with one page a candidate can be measured against."
+            },
+            {
+              "title": "Week two — the advert",
+              "body": "Write the advert from the scorecard so the wrong people rule themselves out before you have read a single CV."
+            },
+            {
+              "title": "Week three — the interview",
+              "body": "A structured script, the same questions in the same order, scored the same way. This is where most owners find they were hiring on rapport."
+            },
+            {
+              "title": "Weeks four and five — the first ninety days",
+              "body": "The plan that decides whether the hire works, drafted before the offer goes out rather than in the first week they turn up."
+            }
+          ]
+        },
+        {
+          "kind": "content-split",
+          "eyebrow": "Why the second hire is the hard one",
+          "heading": "Your first hire was a favour. Your second is a system.",
+          "body": [
+            "The first person you hired was somebody you knew, doing the work you could already describe, watched over your shoulder. None of that scales, and none of it is repeatable.",
+            "The second hire is where a business either learns to define a role, or spends three years re-hiring the same mistake at increasing salaries.",
+            "This workshop is the system half. You leave with four written artefacts and a process you can run again in eighteen months without us."
+          ],
+          "image": {
+            "slotId": "cohort-chart",
+            "alt": "A chart of a cohort's time-to-first-productive-week, falling across six intakes"
+          },
+          "cta": {
+            "label": "See the week-by-week",
+            "href": "#how"
+          },
+          "mediaSide": "end"
+        },
+        {
+          "kind": "bonus-stack",
+          "heading": "What comes with a seat",
+          "intro": "The workshop is the thing you came for. The rest is what makes it survive the month after.",
+          "items": [
+            {
+              "title": "The five live sessions",
+              "body": "Ninety minutes a week, recorded, with the recordings yours to keep.",
+              "value": "£680"
+            },
+            {
+              "title": "The scorecard and advert templates",
+              "body": "The same documents used in the room, in a format you can edit rather than admire.",
+              "value": "£120"
+            },
+            {
+              "title": "The structured interview pack",
+              "body": "Question set, scoring rubric and the two reference calls that matter.",
+              "value": "£140"
+            },
+            {
+              "title": "A ninety-day plan review",
+              "body": "One written review of your plan before the offer goes out, turned around in two working days.",
+              "value": "£220"
+            },
+            {
+              "title": "The alumni room",
+              "body": "Where people post the advert that worked and the one that did not. Access does not expire.",
+              "value": "£95"
+            }
+          ],
+          "totalLabel": "Bought separately",
+          "totalValue": "£1,255",
+          "cta": {
+            "label": "Take a seat — £680",
+            "href": "#offer"
+          }
+        },
+        {
+          "kind": "guarantee",
+          "heading": "Finish week two and still think it is not for you? We refund it.",
+          "body": [
+            "Run the first two sessions, write the scorecard, write the advert. If you get to the end of week two and the work has not changed how you would hire, email us and the fee comes back in full.",
+            "We ask for the two documents, because the guarantee is about whether the method works, not whether the week was busy."
+          ],
+          "badge": {
+            "slotId": "guarantee-seal",
+            "alt": "A two-week refund seal"
+          },
+          "termsNote": "Refunds are processed to the original payment method within five working days. Replace this sentence with your own terms before publishing."
+        },
+        {
+          "kind": "testimonials",
+          "heading": "From people who made the hire",
+          "items": [
+            {
+              "quote": "I had written the same job advert four times across two years. Week two took an afternoon and the version we posted got eleven applicants who could all actually do it.",
+              "attribution": "Priya Raman",
+              "role": "Founder, seven-person studio"
+            },
+            {
+              "quote": "The scoring rubric is the part I resisted and the part that mattered. It turned out I had been hiring people I enjoyed talking to.",
+              "attribution": "Daniel Okoro",
+              "role": "Owner, commercial cleaning"
+            },
+            {
+              "quote": "The ninety-day plan meant our new operations lead knew what good looked like on day one. She hit it in six weeks.",
+              "attribution": "Marta Lindqvist",
+              "role": "Managing Director, logistics"
+            }
+          ]
+        },
+        {
+          "kind": "pricing",
+          "heading": "One workshop, three ways to take it",
+          "intro": "Every option includes all five sessions, the recordings and the templates.",
+          "plans": [
+            {
+              "name": "Seat",
+              "price": "£680",
+              "cadence": "one cohort",
+              "description": "One person, one cohort, everything included.",
+              "features": [
+                "Five live sessions plus recordings",
+                "Scorecard, advert and interview pack",
+                "The alumni room"
+              ],
+              "cta": {
+                "label": "Take a seat",
+                "href": "/"
+              }
+            },
+            {
+              "name": "Seat + review",
+              "price": "£880",
+              "cadence": "one cohort",
+              "description": "The seat, plus a written review of your ninety-day plan before the offer goes out.",
+              "features": [
+                "Everything in Seat",
+                "A written ninety-day plan review",
+                "Two working day turnaround",
+                "One follow-up call"
+              ],
+              "cta": {
+                "label": "Take a seat and a review",
+                "href": "/"
+              },
+              "featured": true
+            },
+            {
+              "name": "Two seats",
+              "price": "£1,180",
+              "cadence": "one cohort",
+              "description": "For an owner and the person who will manage the hire day to day.",
+              "features": [
+                "Two seats in the same cohort",
+                "Both plans reviewed",
+                "A shared alumni room thread"
+              ],
+              "cta": {
+                "label": "Take two seats",
+                "href": "/"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "objection-handling",
+          "heading": "What people say before they book",
+          "intro": "All four of these come up in almost every cohort.",
+          "items": [
+            {
+              "objection": "I do not have five weeks spare.",
+              "answer": "It is ninety minutes a week and roughly an hour of writing between sessions. That is less than one bad interview round, and you will run fewer of those afterwards."
+            },
+            {
+              "objection": "I already know how to interview.",
+              "answer": "Most owners do. What almost nobody has is the same questions asked in the same order and scored the same way, which is the only thing that makes two candidates comparable."
+            },
+            {
+              "objection": "My industry is different.",
+              "answer": "The artefacts are the same in every trade we have run this in. What changes is the outcome on the scorecard, and that is the part you write, not us."
+            },
+            {
+              "objection": "I am not hiring for another six months.",
+              "answer": "Then you are in the right cohort. The scorecard written six months early is the one that stops a panic hire in month five."
+            }
+          ]
+        },
+        {
+          "kind": "countdown",
+          "heading": "The next cohort closes when the seats go",
+          "body": "Forty seats, five weeks, one intake a quarter. When the date passes the page tells the truth rather than pretending.",
+          "endsAt": "2027-03-01T17:00:00Z",
+          "endsAtLabel": "Enrolment closes",
+          "expiredText": "This cohort has closed. Join the list and you will hear when the next intake opens."
+        },
+        {
+          "kind": "faq",
+          "heading": "Questions worth answering before you pay",
+          "items": [
+            {
+              "question": "What if I miss a session?",
+              "answer": "Every session is recorded and posted within a day, and the written work is what carries you forward. Two of the last cohort did the whole thing from recordings."
+            },
+            {
+              "question": "Is this for a first hire?",
+              "answer": "It works, but it is not what it was built for. The method assumes you have hired once and watched it go sideways at least a little."
+            },
+            {
+              "question": "Do you help with the actual hiring?",
+              "answer": "We do not source candidates or run the interviews. You leave able to do both, which is the point."
+            },
+            {
+              "question": "Can my company pay?",
+              "answer": "Yes. We invoice, and the invoice carries whatever PO reference your finance team needs."
+            },
+            {
+              "question": "What happens after the five weeks?",
+              "answer": "The alumni room stays open and the templates stay yours. Most people come back to them for the third and fourth hire without paying again."
+            }
+          ]
+        },
+        {
+          "kind": "cta-band",
+          "headline": "Write the scorecard this month, not next year",
+          "body": "Forty seats a quarter, and the guarantee means the decision is reversible until the end of week two.",
+          "cta": {
+            "label": "Take a seat — £680",
+            "href": "#offer"
+          },
+          "secondaryCta": {
+            "label": "Read the questions",
+            "href": "#faq"
+          }
+        },
+        {
+          "kind": "sticky-cta",
+          "message": "Next cohort · 40 seats · two-week guarantee",
+          "cta": {
+            "label": "Take a seat",
+            "href": "#offer"
+          }
+        },
+        {
+          "kind": "footer",
+          "heading": "The Second Hire",
+          "columns": [
+            {
+              "heading": "The workshop",
+              "links": [
+                {
+                  "label": "How it works",
+                  "href": "#how"
+                },
+                {
+                  "label": "The offer",
+                  "href": "#offer"
+                },
+                {
+                  "label": "Questions",
+                  "href": "#faq"
+                }
+              ]
+            },
+            {
+              "heading": "For teams",
+              "links": [
+                {
+                  "label": "Two seats",
+                  "href": "#offer"
+                },
+                {
+                  "label": "Invoicing",
+                  "href": "#faq"
+                },
+                {
+                  "label": "Group bookings",
+                  "href": "/"
+                }
+              ]
+            },
+            {
+              "heading": "About",
+              "links": [
+                {
+                  "label": "Who runs it",
+                  "href": "/"
+                },
+                {
+                  "label": "Past cohorts",
+                  "href": "/"
+                },
+                {
+                  "label": "Contact",
+                  "href": "mailto:hello@example.com"
+                }
+              ]
+            },
+            {
+              "heading": "Legal",
+              "links": [
+                {
+                  "label": "Terms",
+                  "href": "/"
+                },
+                {
+                  "label": "Privacy",
+                  "href": "/"
+                },
+                {
+                  "label": "Refund policy",
+                  "href": "/"
+                }
+              ]
+            }
+          ],
+          "note": "Replace this notice, the company details and the refund terms with your own before the page goes live."
+        }
+      ]
+    }
+  ]
+}

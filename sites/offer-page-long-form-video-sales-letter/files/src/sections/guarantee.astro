@@ -1,0 +1,42 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading: string;
+  body: string[];
+  badge?: { slotId: string; alt: string };
+  termsNote?: string;
+}
+
+const { heading, body, badge, termsNote } = Astro.props;
+---
+
+<section class="block">
+  <div class="shell seal">
+    {badge && (
+      <div class="seal__badge">
+        <SlotImage slot-id={badge.slotId} alt={badge.alt} width={200} height={200} />
+      </div>
+    )}
+    <div class="seal__copy">
+      <h2 class="title">{heading}</h2>
+      {body.map((paragraph) => <p class="seal__p">{paragraph}</p>)}
+      {termsNote && <p class="seal__terms">{termsNote}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .seal {
+    display: grid; gap: 2rem; align-items: center;
+    border: 2px solid color-mix(in srgb, var(--t-primary) 30%, var(--t-surface));
+    border-radius: 1rem;
+    padding: clamp(1.75rem, 4vw, 3rem);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--t-primary) 6%, var(--t-surface)), var(--t-surface));
+  }
+  @media (min-width: 768px) { .seal { grid-template-columns: auto 1fr; gap: 3rem; } }
+  .seal__badge { width: clamp(6rem, 18vw, 9rem); flex: none; }
+  .seal__badge :global(img) { width: 100%; }
+  .seal__p { margin: 1rem 0 0; }
+  .seal__terms { margin: 1.5rem 0 0; font-size: 0.8125rem; color: var(--t-muted); }
+</style>
