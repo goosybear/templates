@@ -1,0 +1,285 @@
+{
+  "siteName": "Fieldnote",
+  "tagline": "Field service software for teams who still answer the phone.",
+  "whatWeDo": "A multi-section marketing page for a service business or product: the promise, what it does, how it works in four steps, one thing explained properly, the voices, the questions, and a closing band.",
+  "brand": {
+    "primaryColor": "#0161ef",
+    "accentColor": "#6d28d9",
+    "inkColor": "#101010",
+    "surfaceColor": "#ffffff",
+    "radius": "0.75rem",
+    "typeScale": {
+      "baseRem": 1.0625,
+      "ratio": 1.25
+    }
+  },
+  "nav": [
+    {
+      "label": "What it does",
+      "href": "/"
+    },
+    {
+      "label": "How it works",
+      "href": "/"
+    },
+    {
+      "label": "Questions",
+      "href": "#faq"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "title": "Fieldnote — field service software that stays out of the way",
+      "description": "Scheduling, job notes and invoicing for a service team, in one place, with nothing your crew has to be trained on twice.",
+      "sections": [
+        {
+          "kind": "hero",
+          "eyebrow": "Field service software",
+          "headline": "Run the whole day from one screen",
+          "subheadline": "Scheduling, job notes, parts and the invoice — in the order the work actually happens, on a phone in a van as readily as on a desk.",
+          "cta": {
+            "label": "Book a walkthrough",
+            "href": "/"
+          },
+          "secondaryCta": {
+            "label": "See the pricing",
+            "href": "/"
+          },
+          "image": {
+            "slotId": "hero-board",
+            "alt": "The scheduling board, with a week of jobs across four crews"
+          }
+        },
+        {
+          "kind": "features",
+          "heading": "What it does on a normal Tuesday",
+          "intro": "Six things your team does every day, each one fewer steps than it is now.",
+          "items": [
+            {
+              "title": "Dispatch in one drag",
+              "body": "Move a job between crews and everyone affected sees it before you have put the phone down.",
+              "image": {
+                "slotId": "icon-dispatch",
+                "alt": "A calendar with a moved block"
+              }
+            },
+            {
+              "title": "Notes that survive",
+              "body": "Photos, readings and what the customer said, attached to the job rather than to somebody's memory.",
+              "image": {
+                "slotId": "icon-notes",
+                "alt": "A note card with two lines"
+              }
+            },
+            {
+              "title": "Parts on the van",
+              "body": "What each van is carrying, what it used, and what needs ordering tonight rather than on Friday.",
+              "image": {
+                "slotId": "icon-parts",
+                "alt": "A stacked inventory glyph"
+              }
+            },
+            {
+              "title": "Invoice on site",
+              "body": "The invoice is built from the job, signed on the doorstep, and in the accounting system before the van moves.",
+              "image": {
+                "slotId": "icon-invoice",
+                "alt": "A document with a currency mark"
+              }
+            },
+            {
+              "title": "Customer history",
+              "body": "Every visit to an address in one thread, so the third call about the same boiler starts from what happened on the first two.",
+              "image": {
+                "slotId": "icon-history",
+                "alt": "A clock over a list"
+              }
+            },
+            {
+              "title": "Works offline",
+              "body": "The van loses signal in a basement and the app keeps taking notes, syncing the moment it comes back.",
+              "image": {
+                "slotId": "icon-offline",
+                "alt": "A cloud with a slash"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "Four steps to a live schedule",
+          "intro": "Most teams are dispatching real jobs inside a week.",
+          "steps": [
+            {
+              "title": "Bring in your customers",
+              "body": "Import the address book you already have. Nothing is re-typed and nothing is lost if the import is wrong the first time."
+            },
+            {
+              "title": "Set up your crews",
+              "body": "Who works which days, which skills each van carries, and the areas each one covers."
+            },
+            {
+              "title": "Dispatch a real week",
+              "body": "Run one week alongside whatever you use now. The comparison is the decision."
+            },
+            {
+              "title": "Turn on invoicing",
+              "body": "Connect the accounting system last, once the schedule is the thing everyone already trusts."
+            }
+          ]
+        },
+        {
+          "kind": "content-split",
+          "eyebrow": "The part that matters",
+          "heading": "Your crew should never be trained on this twice",
+          "body": [
+            "Every screen a technician sees is the job in front of them: what to do, what was found last time, what to charge. There is no second view to learn and no settings page to get wrong.",
+            "The office side is where the complexity lives — rules, rates, areas, recurring work — and none of it leaks onto the phone.",
+            "That split is why a new starter is productive on their first afternoon instead of their second week."
+          ],
+          "image": {
+            "slotId": "crew-view",
+            "alt": "The technician view of a single job, with its history beneath"
+          },
+          "cta": {
+            "label": "See a technician's day",
+            "href": "/"
+          },
+          "mediaSide": "start"
+        },
+        {
+          "kind": "testimonials",
+          "heading": "From teams who switched",
+          "items": [
+            {
+              "quote": "We stopped running the whiteboard three weeks in. Nobody has asked to put it back up, which is the only review that matters.",
+              "attribution": "Helen Carrow",
+              "role": "Operations, eleven vans"
+            },
+            {
+              "quote": "The invoice being done before the van leaves took a fortnight off our payment cycle. That was the whole business case.",
+              "attribution": "Tom Aldridge",
+              "role": "Owner, plumbing and heating"
+            },
+            {
+              "quote": "Our engineers are not software people and none of them needed a second training session. That is not normal.",
+              "attribution": "Sasha Moreno",
+              "role": "Service Manager"
+            }
+          ]
+        },
+        {
+          "kind": "faq",
+          "heading": "What teams ask before they move",
+          "items": [
+            {
+              "question": "How long does the switch take?",
+              "answer": "Most teams import their customers on day one and dispatch a live week by day five. Invoicing is connected last, once the schedule is trusted."
+            },
+            {
+              "question": "What happens where there is no signal?",
+              "answer": "The app keeps working and keeps taking notes. Everything syncs the moment the van has a connection again, and nothing is lost in between."
+            },
+            {
+              "question": "Does it work with our accounting system?",
+              "answer": "The common ones connect directly, and anything else exports in a format your bookkeeper already recognises."
+            },
+            {
+              "question": "What if we have seasonal crews?",
+              "answer": "Crews are added and stood down without losing their history, and you pay for the vans you are running this month."
+            }
+          ]
+        },
+        {
+          "kind": "cta-band",
+          "headline": "See your own week on the board",
+          "body": "A walkthrough uses your jobs, your crews and your areas — not a demo account that always looks tidy.",
+          "cta": {
+            "label": "Book a walkthrough",
+            "href": "/"
+          },
+          "secondaryCta": {
+            "label": "Talk to sales",
+            "href": "/"
+          }
+        },
+        {
+          "kind": "footer",
+          "heading": "Fieldnote",
+          "columns": [
+            {
+              "heading": "Product",
+              "links": [
+                {
+                  "label": "Scheduling",
+                  "href": "/"
+                },
+                {
+                  "label": "Invoicing",
+                  "href": "/"
+                },
+                {
+                  "label": "Mobile app",
+                  "href": "/"
+                }
+              ]
+            },
+            {
+              "heading": "Industries",
+              "links": [
+                {
+                  "label": "Plumbing",
+                  "href": "/"
+                },
+                {
+                  "label": "Electrical",
+                  "href": "/"
+                },
+                {
+                  "label": "Facilities",
+                  "href": "/"
+                }
+              ]
+            },
+            {
+              "heading": "Company",
+              "links": [
+                {
+                  "label": "About",
+                  "href": "/"
+                },
+                {
+                  "label": "Careers",
+                  "href": "/"
+                },
+                {
+                  "label": "Contact",
+                  "href": "/"
+                }
+              ]
+            },
+            {
+              "heading": "Legal",
+              "links": [
+                {
+                  "label": "Privacy",
+                  "href": "/"
+                },
+                {
+                  "label": "Terms",
+                  "href": "/"
+                },
+                {
+                  "label": "Security",
+                  "href": "/"
+                }
+              ]
+            }
+          ],
+          "note": "Replace this notice with your own company details before the site goes live."
+        }
+      ]
+    }
+  ]
+}

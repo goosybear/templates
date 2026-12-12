@@ -1,0 +1,40 @@
+---
+export interface Props {
+  heading?: string;
+  columns: { heading?: string; links: { label: string; href: string }[] }[];
+  note?: string;
+}
+
+const { heading, columns, note } = Astro.props;
+---
+
+<section class="block sitemap">
+  <div class="shell">
+    {heading && <h2 class="eyebrow">{heading}</h2>}
+    <div class="sitemap__cols">
+      {columns.map((column) => (
+        <div>
+          {column.heading && <p class="sitemap__head">{column.heading}</p>}
+          <ul class="sitemap__links" role="list">
+            {column.links.map((link) => (
+              <li><a class="sitemap__link" href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {note && <p class="sitemap__note">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .sitemap { padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .sitemap__cols { display: grid; gap: 2rem; }
+  @media (min-width: 640px) { .sitemap__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .sitemap__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .sitemap__head { margin: 0 0 0.75rem; color: var(--t-heading); font-weight: 700; font-size: 0.9375rem; }
+  .sitemap__links { list-style: none; margin: 0; padding: 0; }
+  .sitemap__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-muted); }
+  .sitemap__link:hover { color: var(--t-primary); }
+  .sitemap__note { margin: 2rem 0 0; color: var(--t-muted); font-size: 0.8125rem; }
+</style>

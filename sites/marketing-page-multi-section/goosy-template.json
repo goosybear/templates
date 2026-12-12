@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "site",
+  "name": "Marketing page, multi-section",
+  "version": "1.0.0",
+  "description": "A light multi-section marketing page for a product or a service business: the promise, what it does, how it works in four numbered steps, one thing explained properly, the voices, the questions and a gradient closing band. Follows the reader's light or dark preference.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

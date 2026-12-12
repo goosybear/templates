@@ -1,0 +1,34 @@
+{
+  "format": "goosy.site/1",
+  "category": "marketing",
+  "tags": [
+    "landing",
+    "marketing",
+    "saas",
+    "services",
+    "light",
+    "dark-mode",
+    "astro"
+  ],
+  "params_schema": {
+    "slots": [
+      "siteName",
+      "tagline",
+      "whatWeDo",
+      "brand",
+      "hero-board",
+      "crew-view",
+      "icon-dispatch",
+      "icon-notes",
+      "icon-parts",
+      "icon-invoice",
+      "icon-history",
+      "icon-offline"
+    ]
+  },
+  "spdx_id": "MIT",
+  "upstream_repo": "https://github.com/arthelokyo/astrowind",
+  "upstream_commit": "14e1a691f80548dcc36370847b1a02c0d0b12821",
+  "license_file_path": "vendor/pages-templates/astrowind-marketing/LICENSE.md",
+  "attribution": "Design vendored from AstroWind (https://github.com/arthelokyo/astrowind), MIT © 2023 onWidget."
+}

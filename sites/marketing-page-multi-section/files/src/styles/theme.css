@@ -1,0 +1,251 @@
+/* THE DERIVED TOKENS FIRST — the import is what makes a Brand Kit rebind reach
+   the page. `tokens.css` is written by the platform's derived pass from the
+   content model's `brand` block and rewritten on every source write; every
+   value below is derived from it, so there is no second palette in this file. */
+@import "./tokens.css";
+
+/* AstroWind's --aw-* ladder, ported from src/components/CustomStyles.astro
+   (arthelokyo/astrowind @ 14e1a69, MIT). The upstream's own values are the
+   FALLBACKS — what the design was drawn in, and what a preview with no derived
+   tokens renders. The RELATIONSHIPS (a 66%-alpha muted text, a 12% hairline, a
+   5% tint, the secondary a darkened primary) are what carry over to a member's
+   own colours. */
+:root {
+  --t-primary: var(--primary, #0161ef);
+  --t-accent: var(--accent, #6d28d9);
+  --t-ink: var(--foreground, #101010);
+  --t-surface: var(--background, #ffffff);
+
+  --t-secondary: color-mix(in srgb, var(--t-primary) 86%, var(--t-ink));
+  --t-heading: color-mix(in srgb, var(--t-ink) 92%, var(--t-surface));
+  --t-muted: color-mix(in srgb, var(--t-ink) 66%, var(--t-surface));
+  --t-hairline: color-mix(in srgb, var(--t-ink) 12%, var(--t-surface));
+  --t-tint: color-mix(in srgb, var(--t-primary) 5%, var(--t-surface));
+  /* The platform emits `--primary-foreground` from the brand's surface colour
+     precisely for text sitting ON a primary-coloured surface. It is NOT swapped
+     in the dark block below: the CTA slab keeps its saturated brand gradient in
+     both schemes, so its foreground follows the brand rather than the scheme. */
+  --t-on-primary: var(--primary-foreground, #ffffff);
+  --t-radius: var(--radius, 0.75rem);
+
+  --step-sm: var(--site-text-sm, 0.875rem);
+  --step-base: var(--site-text-base, 1.0625rem);
+  --step-lg: var(--site-text-lg, 1.25rem);
+  --step-xl: var(--site-text-xl, 1.5rem);
+  --step-2xl: var(--site-text-2xl, 1.875rem);
+  --step-3xl: var(--site-text-3xl, 2.5rem);
+  --step-4xl: var(--site-text-4xl, 3.5rem);
+
+  --shell: 72rem;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  color-scheme: light dark;
+}
+
+/* ⚠️ THE DARK PAGE IS A DERIVATION TOO. The upstream toggles a `.dark` class
+   with client JavaScript; this template ships none, so it follows the reader's
+   own preference. Ink and surface SWAP, and because every other value above is
+   expressed against them, the whole ladder inverts with no second palette. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --t-ink: var(--background, #e5ecf6);
+    --t-surface: var(--foreground, #08090a);
+    --t-hairline: color-mix(in srgb, var(--t-ink) 18%, var(--t-surface));
+    --t-tint: color-mix(in srgb, var(--t-primary) 12%, var(--t-surface));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--t-surface);
+  color: var(--t-ink);
+  font-family: var(--font-sans);
+  font-size: var(--step-base);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--t-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.shell {
+  width: min(100% - 2.5rem, var(--shell));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--t-secondary);
+  font-size: var(--step-sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.display {
+  margin: 0;
+  color: var(--t-heading);
+  font-size: clamp(var(--step-3xl), 6.5vw, calc(var(--step-4xl) * 1.22));
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.display em {
+  font-style: normal;
+  color: var(--t-primary);
+}
+.title {
+  margin: 0;
+  color: var(--t-heading);
+  font-size: clamp(var(--step-2xl), 4vw, calc(var(--step-3xl) * 1.1));
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.subtitle {
+  margin: 1rem 0 0;
+  color: var(--t-muted);
+  font-size: var(--step-lg);
+  max-width: 62ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.8125rem 1.875rem;
+  border-radius: var(--t-radius);
+  font-weight: 600;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    translate 180ms ease;
+}
+.btn--solid {
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+  box-shadow: 0 10px 24px -12px
+    color-mix(in srgb, var(--t-primary) 90%, transparent);
+}
+.btn--solid:hover {
+  background: var(--t-secondary);
+  translate: 0 -1px;
+}
+.btn--ghost {
+  border: 1px solid var(--t-hairline);
+  color: var(--t-heading);
+}
+.btn--ghost:hover {
+  background: var(--t-tint);
+}
+
+.block {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+.block--tint {
+  background: var(--t-tint);
+}
+.block__head {
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.block__head .subtitle {
+  margin-inline: auto;
+}
+
+.grid {
+  display: grid;
+  gap: 2.5rem 2rem;
+}
+@media (min-width: 640px) {
+  .grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.header {
+  border-bottom: 1px solid var(--t-hairline);
+  background: var(--t-surface);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding-block: 0.75rem;
+}
+.header__brand {
+  color: var(--t-heading);
+  font-weight: 800;
+  font-size: var(--step-lg);
+  letter-spacing: -0.02em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-inline-start: auto;
+}
+.header__nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--t-muted);
+  font-weight: 500;
+}
+.header__nav a:hover {
+  color: var(--t-primary);
+}
+
+.footer {
+  border-top: 1px solid var(--t-hairline);
+  padding-block: 2.5rem;
+  color: var(--t-muted);
+  font-size: var(--step-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

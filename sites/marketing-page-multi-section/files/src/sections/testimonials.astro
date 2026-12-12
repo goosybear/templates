@@ -1,0 +1,37 @@
+---
+export interface Props {
+  heading?: string;
+  items: { quote: string; attribution: string; role?: string }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="block">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+    </div>
+    <div class="grid grid--2 grid--3">
+      {items.map((item) => (
+        <figure class="voice">
+          <blockquote class="voice__quote"><p>{item.quote}</p></blockquote>
+          <figcaption class="voice__by">
+            <span class="voice__name">{item.attribution}</span>
+            {item.role && <span class="voice__role">{item.role}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .voice { margin: 0; padding: 2rem; border-radius: 1rem; background: var(--t-tint); display: flex; flex-direction: column; }
+  .voice__quote { margin: 0 0 1.5rem; }
+  .voice__quote p { margin: 0; color: var(--t-heading); font-size: 1.0625rem; }
+  .voice__quote p::before { content: "\201C"; color: var(--t-primary); font-size: 1.5em; line-height: 0; vertical-align: -0.25em; margin-inline-end: 0.15em; }
+  .voice__by { margin-top: auto; }
+  .voice__name { display: block; color: var(--t-heading); font-weight: 700; }
+  .voice__role { display: block; color: var(--t-muted); font-size: 0.875rem; }
+</style>

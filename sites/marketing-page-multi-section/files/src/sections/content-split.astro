@@ -1,0 +1,38 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  eyebrow?: string;
+  heading: string;
+  body: string[];
+  image: { slotId: string; alt: string };
+  cta?: { label: string; href: string };
+  mediaSide?: "start" | "end";
+}
+
+const { eyebrow, heading, body, image, cta, mediaSide } = Astro.props;
+---
+
+<section class="block split" data-media={mediaSide ?? "end"}>
+  <div class="shell split__inner">
+    <div>
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 class="title">{heading}</h2>
+      <div class="split__body">{body.map((paragraph) => <p>{paragraph}</p>)}</div>
+      {cta && <a class="btn btn--ghost split__cta" href={cta.href}>{cta.label}</a>}
+    </div>
+    <div class="split__media">
+      <SlotImage slot-id={image.slotId} alt={image.alt} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .split__inner { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .split__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; } }
+  @media (min-width: 960px) { .split[data-media="start"] .split__media { order: -1; } }
+  .split__body p { margin: 1rem 0 0; color: var(--t-muted); max-width: 54ch; }
+  .split__cta { margin-top: 1.75rem; }
+  .split__media { border-radius: 1.25rem; overflow: hidden; border: 1px solid var(--t-hairline); }
+  .split__media :global(img) { width: 100%; }
+</style>

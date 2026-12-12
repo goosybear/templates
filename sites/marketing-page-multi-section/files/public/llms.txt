@@ -1,0 +1,21 @@
+# Fieldnote
+
+> Field service software for teams who still answer the phone.
+
+## What we do
+
+A multi-section marketing page for a service business or product: the promise, what it does, how it works in four steps, one thing explained properly, the voices, the questions, and a closing band.
+
+## Key pages
+
+- [Fieldnote — field service software that stays out of the way](https://templates.goosybear.ai/) — Scheduling, job notes and invoicing for a service team, in one place, with nothing your crew has to be trained on twice. (Markdown view: https://templates.goosybear.ai/index.md)
+
+## Markdown views
+
+Each page has a markdown view at `/<slug>.md`. These are plain text/markdown representations of the page content without images or styling — designed for AI ingestion.
+
+## Companion resources
+
+- Sitemap: https://templates.goosybear.ai/sitemap.xml
+- Robots: https://templates.goosybear.ai/robots.txt
+- Full content: https://templates.goosybear.ai/llms-full.txt

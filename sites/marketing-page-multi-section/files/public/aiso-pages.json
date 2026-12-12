@@ -1,0 +1,21 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "Fieldnote — field service software that stays out of the way",
+      "description": "Scheduling, job notes and invoicing for a service team, in one place, with nothing your crew has to be trained on twice.",
+      "ogImageUrl": "https://templates.goosybear.ai/__og/home.png",
+      "markdownPath": "index.md",
+      "sectionKinds": [
+        "hero",
+        "features",
+        "steps",
+        "content-split",
+        "testimonials",
+        "faq",
+        "cta-band",
+        "footer"
+      ]
+    }
+  ]
+}
