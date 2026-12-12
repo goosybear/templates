@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "site",
+  "name": "Restaurant and local business",
+  "version": "1.0.0",
+  "description": "A one-page site for a place people walk into: a teal-and-white room with an airy hero, what the kitchen does, the room in pictures, the story behind it, the voices, the opening hours and address as a real contact card, the questions and a booking band.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

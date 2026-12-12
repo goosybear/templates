@@ -1,0 +1,22 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "Saltmarsh Kitchen — a neighbourhood kitchen on the harbour road",
+      "description": "Forty covers, one changing menu, and a kitchen that buys from six growers within an hour of here. Open Wednesday to Sunday.",
+      "ogImageUrl": "https://templates.goosybear.ai/__og/home.png",
+      "markdownPath": "index.md",
+      "sectionKinds": [
+        "hero",
+        "features",
+        "gallery",
+        "content-split",
+        "testimonials",
+        "contact",
+        "faq",
+        "cta-band",
+        "footer"
+      ]
+    }
+  ]
+}

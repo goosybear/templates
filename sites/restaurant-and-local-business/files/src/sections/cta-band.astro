@@ -1,0 +1,32 @@
+---
+export interface Props {
+  headline: string;
+  body?: string;
+  cta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const { headline, body, cta, secondaryCta } = Astro.props;
+---
+
+<section class="block invite">
+  <div class="shell invite__inner">
+    <h2 class="title invite__title">{headline}</h2>
+    {body && <p class="invite__body">{body}</p>}
+    <div class="invite__actions">
+      <a class="btn invite__cta" href={cta.href}>{cta.label}</a>
+      {secondaryCta && <a class="btn invite__ghost" href={secondaryCta.href}>{secondaryCta.label}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .invite { background: var(--t-primary); color: color-mix(in srgb, var(--t-on-primary) 82%, transparent); }
+  .invite__inner { max-width: 44rem; margin-inline: auto; text-align: center; }
+  .invite__title { color: var(--t-on-primary); font-weight: 300; }
+  .invite__body { margin: 1.5rem 0 0; }
+  .invite__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem; }
+  .invite__cta { background: var(--t-on-primary); color: var(--t-primary); }
+  .invite__ghost { border: 2px solid color-mix(in srgb, var(--t-on-primary) 55%, transparent); color: var(--t-on-primary); }
+  .invite__ghost:hover { background: color-mix(in srgb, var(--t-on-primary) 16%, transparent); }
+</style>

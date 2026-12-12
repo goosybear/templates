@@ -1,0 +1,18 @@
+/* GENERATED from src/data/site.json — edit the content model, not this file. */
+:root {
+  --background: #ffffff;
+  --foreground: #222222;
+  --primary: #0aa8a7;
+  --primary-foreground: #ffffff;
+  --accent: #f2994a;
+  --muted: #767676;
+  --border: #e0e0e0;
+  --radius: 0.5rem;
+  --site-text-sm: 0.885rem;
+  --site-text-base: 1.063rem;
+  --site-text-lg: 1.275rem;
+  --site-text-xl: 1.53rem;
+  --site-text-2xl: 1.836rem;
+  --site-text-3xl: 2.203rem;
+  --site-text-4xl: 2.644rem;
+}
