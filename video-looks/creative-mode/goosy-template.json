@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_look",
+  "name": "creative-mode",
+  "version": "1.0.0",
+  "description": "Neo-brutalist editorial — cream canvas, 4px ink borders, hard offset shadows (no blur), four accents rationed two-to-three, Archivo Black uppercase at 0.92 line-height, JetBrains Mono taxonomy, Space Grotesk body, square corners save one pill chip",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
