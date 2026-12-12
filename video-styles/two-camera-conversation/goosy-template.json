@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "two-camera-conversation",
+  "version": "1.0.0",
+  "description": "Two people in a studio, cut between a wide two-shot and a close-up of whoever is speaking.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:two-camera-conversation"
+    ]
+  }
+}
