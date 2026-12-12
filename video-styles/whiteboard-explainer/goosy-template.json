@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "whiteboard-explainer",
+  "version": "1.0.0",
+  "description": "A voice over drawings made on paper as it talks, one idea built up line by line.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:whiteboard-explainer"
+    ]
+  }
+}
