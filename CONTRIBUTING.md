@@ -4,22 +4,20 @@ Thanks for putting one on the shelf. Somebody is about to skip a blank page beca
 
 ## The easy way
 
-Open the automation or connector in [Goosy Bear](https://goosybear.ai) and choose **Share**. Our app opens a pull request here for you, with the template, its version and what it needs already filled in. Share the same template again and it updates the pull request you already have open.
+Open the template in [Goosy Bear](https://goosybear.ai) and choose **Share**, or, for a whole template workspace, **Submit to Goosy Bear** in the Templates tab. Our app opens a pull request here for you, with the template, its version and what it needs already filled in. Share the same template again and it updates the pull request you already have open.
+
+Building templates for yourself or your clients, not for this shelf? That is a different flow: copy the [starter](starter/) into your own private repository (`npx degit goosybear/templates/starter my-templates`).
 
 You can also open a pull request by hand. The rest of this page is what it needs to hold.
 
 ## What a template is
 
-One folder, inside the folder for its kind:
+One folder, inside the folder for its kind, holding `goosy-template.json` and the document for its kind:
 
 ```
 automations/<name>/
 ├── goosy-template.json
 └── automation.json
-
-connectors/<name>/
-├── goosy-template.json
-└── connector.json
 ```
 
 `goosy-template.json` says what the template is:
@@ -27,13 +25,17 @@ connectors/<name>/
 | Field | What goes in it |
 | --- | --- |
 | `format` | `goosy.template/1` |
-| `kind` | `automation` or `connector` |
+| `kind` | The kind, such as `automation`, `site` or `email` |
 | `name` | A plain name a person would search for: "Estimate follow-up", not "Flow 3" |
 | `version` | Like `1.2.0`. A change that someone's copy would notice gets a new version |
 | `description` | One or two sentences: what it does, for whom, and when it stops |
 | `needs` | The `connections`, `connectors` and `settings` a copy must have before it runs. Empty lists are fine |
 
-The second file is the automation or connector itself, exactly as Goosy Bear saves it.
+Every kind, its document and what never travels are in [the template spec](starter/docs/template-spec.md). Before you open the pull request, run the checker on your folder and fix every `FAIL` line:
+
+```bash
+node starter/scripts/check-templates.mjs automations/<name>
+```
 
 ## What we check before listing
 

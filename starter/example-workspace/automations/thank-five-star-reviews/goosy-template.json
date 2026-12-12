@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Thank 5-star reviews",
+  "version": "1.0.0",
+  "description": "Thank each 5-star Google review with a reply Goosy drafted, up to 20 a day.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

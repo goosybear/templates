@@ -1,0 +1,12 @@
+{
+  "format": "goosy.connector/1",
+  "kind": "openapi",
+  "display_name": "Northwind orders",
+  "endpoint_url": "https://api.northwind.example/v1",
+  "spec_url": "https://api.northwind.example/openapi.json",
+  "spec_operation_ids": ["listOrders", "getOrder"],
+  "auth_mode": "api_key",
+  "auth_header_name": "X-Api-Key",
+  "docs_url": "https://docs.northwind.example/orders",
+  "docs_llms_url": null
+}

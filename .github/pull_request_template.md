@@ -4,10 +4,10 @@
 
 ## The template
 
-- **Kind:** automation / connector
+- **Kind:**
 - **Name:**
 - **Version:**
-- **Folder:** `automations/…` or `connectors/…`
+- **Folder:** `<kind folder>/<name>`
 
 ## What it needs
 
@@ -17,4 +17,5 @@
 
 - [ ] It holds no credentials, keys, tokens, customer data or personal data
 - [ ] I ran it, and it did what the description says
+- [ ] `node starter/scripts/check-templates.mjs <folder>` prints `all pass.`
 - [ ] I'm happy for it to be licensed to this library under the MIT licence

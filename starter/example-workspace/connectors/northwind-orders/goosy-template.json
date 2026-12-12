@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "connector",
+  "name": "Northwind orders",
+  "version": "1.0.0",
+  "description": "Read a client's orders from the Northwind order API.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": ["credential:api_key"]
+  }
+}
