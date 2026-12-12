@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "email",
+  "name": "Customer story with photo",
+  "version": "1.0.0",
+  "description": null,
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
