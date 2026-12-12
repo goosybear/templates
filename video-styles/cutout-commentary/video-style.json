@@ -1,0 +1,158 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Cutout commentary",
+  "summary": "The speaker, cut out of their own background by AI, laid over the clip, chart, page or screen they talk about; no green screen needed.",
+  "pick_when": "the member reacts to or explains something on screen (5.5)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 15,
+        "max": 45
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "source",
+          "fraction": 0.6,
+          "base": "footage"
+        },
+        {
+          "name": "cutout speaker",
+          "fraction": 0.4,
+          "base": "presenter",
+          "over": "source"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 7.5,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": null,
+      "silence_trim": "fast"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "the thing commented on, on screen in the first frame",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-highlight"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": []
+      },
+      "overlays": []
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "rare"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "the speaker cut out of their own background and laid over the thing they talk about, with no green screen needed",
+        "the cutout moves with the point: it shrinks, slides, flips or points at what matters"
+      ],
+      "vary": [
+        {
+          "axis": "what is behind the speaker",
+          "options": [
+            "a viral clip",
+            "a trend chart",
+            "a page or a post",
+            "a screen or a site"
+          ]
+        },
+        {
+          "axis": "the cutout's size and place",
+          "options": [
+            "large, bottom corner",
+            "small, moving per beat",
+            "half the frame, beside the subject"
+          ]
+        },
+        {
+          "axis": "the gesture",
+          "options": [
+            "points at the detail",
+            "flips to follow a curve",
+            "holds still and lets the background change"
+          ]
+        },
+        {
+          "axis": "the order",
+          "options": [
+            "react first, then explain",
+            "explain first, then show"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "nnQcgv2rRhU",
+          "shows": "a moving cutout over charts and book pages"
+        },
+        {
+          "youtube_id": "JxVdOgnNR88",
+          "shows": "a reaction face over a screen demo"
+        },
+        {
+          "youtube_id": "e3cvCtCskZw",
+          "shows": "the speaker cut out over a clip"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "bold-poster",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}

@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "cutout-commentary",
+  "version": "1.0.0",
+  "description": "The speaker, cut out of their own background by AI, laid over the clip, chart, page or screen they talk about; no green screen needed.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:cutout-commentary"
+    ]
+  }
+}
