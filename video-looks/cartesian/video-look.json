@@ -1,0 +1,186 @@
+{
+  "format": "goosy.video_look/1",
+  "look": "Museum-catalog editorial — 1px taupe hairline grid, five warm-stone palette (#EDE8E0 / #E2DBD1 / #1A1A1A / #5A5A5A / #8A8178), Playfair Display 400 + Inter, sharp corners, compass-drafted geometric rings, zero shadow / zero fill",
+  "pick_when": "sparse / literary / restrained; a product that wants quiet authority and editorial rigor",
+  "spec": {
+    "colors": {
+      "line": "#B8B0A4",
+      "accent": "#8A8178",
+      "bg-primary": "#EDE8E0",
+      "bg-secondary": "#E2DBD1",
+      "text-primary": "#1A1A1A",
+      "white-overlay": "rgba(255,255,255,0.3)",
+      "text-secondary": "#5A5A5A"
+    },
+    "typography": {
+      "h1": {
+        "cqw": 6.2,
+        "weight": 400,
+        "fontFamily": "Playfair Display",
+        "lineHeight": 1.06
+      },
+      "h2": {
+        "cqw": 4,
+        "weight": 400,
+        "fontFamily": "Playfair Display",
+        "lineHeight": 1.1
+      },
+      "h3": {
+        "cqw": 1.8,
+        "weight": 400,
+        "fontFamily": "Playfair Display",
+        "lineHeight": 1.1
+      },
+      "body": {
+        "cqw": 1,
+        "color": "text-secondary",
+        "weight": 400,
+        "fontFamily": "Inter",
+        "lineHeight": 1.6
+      },
+      "label": {
+        "px": 14,
+        "color": "accent",
+        "upper": true,
+        "weight": 500,
+        "tracking": "3px",
+        "fontFamily": "Inter"
+      },
+      "micro": {
+        "px": 12,
+        "color": "accent",
+        "upper": true,
+        "weight": 400,
+        "tracking": "2px",
+        "fontFamily": "Inter"
+      },
+      "body-sm": {
+        "cqw": 0.85,
+        "weight": 400,
+        "fontFamily": "Inter",
+        "lineHeight": 1.6
+      },
+      "display": {
+        "cqw": 8,
+        "weight": 400,
+        "fontFamily": "Playfair Display",
+        "lineHeight": 1.04
+      },
+      "subtitle": {
+        "cqw": 1.3,
+        "weight": 400,
+        "fontFamily": "Inter",
+        "lineHeight": 1.5
+      },
+      "quote-mark": {
+        "cqw": 9,
+        "color": "line",
+        "weight": 400,
+        "fontFamily": "Playfair Display",
+        "lineHeight": 0.5
+      },
+      "attribution": {
+        "px": 15,
+        "color": "accent",
+        "upper": true,
+        "weight": 400,
+        "tracking": "2px",
+        "fontFamily": "Inter"
+      },
+      "stat-figure": {
+        "cqw": 3,
+        "weight": 400,
+        "fontFamily": "Playfair Display",
+        "lineHeight": 1
+      },
+      "card-headline": {
+        "cqw": 2,
+        "weight": 400,
+        "fontFamily": "Playfair Display",
+        "lineHeight": 1.15
+      },
+      "timeline-headline": {
+        "cqw": 1.9,
+        "weight": 400,
+        "fontFamily": "Playfair Display",
+        "lineHeight": 1.1
+      }
+    },
+    "spacing": {
+      "pad-x": "7cqw",
+      "pad-y": "5cqw",
+      "gap-lg": "5cqw",
+      "gap-xl": "6cqw"
+    },
+    "components": {
+      "card": {
+        "border": "0.07cqw solid {colors.line}",
+        "shadow": "none",
+        "rounded": "0",
+        "description": "Faint white-overlay fill (canvas bleeds through) is what makes a card distinct from a bare region.",
+        "backgroundColor": "{colors.white-overlay}"
+      },
+      "geo-ring": {
+        "size": "10–50cqw",
+        "border": "1px solid {colors.line} (inner dashed ::before ~70–80%)",
+        "opacity": "0.2–0.5",
+        "rounded": "50%",
+        "description": "Compass-construction rings behind content. 1–2 per frame, never more."
+      },
+      "hairline": {
+        "rule": "0.07cqw solid {colors.line}",
+        "description": "The universal structural device — every separator (agenda rule, timeline connector, card border, stats top) is this 1px taupe line. No thick borders exist."
+      },
+      "timeline": {
+        "borderTop": "0.07cqw solid {colors.line}",
+        "typography": "{typography.timeline-headline} + {typography.body-sm}",
+        "description": "A single taupe top rule across items — no nodes, no dots."
+      },
+      "card-icon": {
+        "size": "40px circle",
+        "border": "0.07cqw solid {colors.line}",
+        "rounded": "50%",
+        "textColor": "{colors.accent}",
+        "typography": "Playfair numeral/letter",
+        "description": "Ringed circle mark."
+      },
+      "agenda-row": {
+        "typography": "{typography.h3} (numeral {colors.accent}, label {colors.text-primary})",
+        "description": "Numeral left, label right over a taupe rule.",
+        "borderBottom": "0.07cqw solid {colors.line}"
+      },
+      "team-photo": {
+        "border": "0.07cqw solid {colors.line}",
+        "rounded": "50%",
+        "typography": "Playfair initial in {colors.accent}",
+        "description": "Circular portrait frame.",
+        "backgroundColor": "{colors.bg-secondary}"
+      },
+      "stats-cluster": {
+        "borderTop": "0.07cqw solid {colors.line}",
+        "typography": "{typography.stat-figure} + uppercase {colors.accent} labels",
+        "description": "Inline modest stat figures (no hero numeral)."
+      },
+      "vertical-line": {
+        "size": "1px × full height, ~5cqw from edge",
+        "opacity": "0.3–0.4",
+        "description": "Drafting-paper alignment guide. Optional.",
+        "backgroundColor": "{colors.line}"
+      },
+      "horizontal-accent": {
+        "size": "~18cqw × 1px",
+        "description": "The system's only INK-BLACK rule — a strong terminal accent on cover/closing, sparingly.",
+        "backgroundColor": "{colors.text-primary}"
+      },
+      "image-placeholder": {
+        "mark": "crossed +30°/−30° 1px taupe diagonals (an X)",
+        "typography": "small uppercase {typography.micro}",
+        "description": "The signature image-not-wired mark.",
+        "backgroundColor": "{colors.bg-secondary}"
+      }
+    }
+  },
+  "prose": "# Cartesian — Frame (video / frame layer)\n\n## Overview\n\nCartesian at frame scale is a **quiet museum-catalog editorial system** — restraint through 1px\nlines. Every structural separator is a single 1px taupe hairline; there are no thick borders, no\nfills (save the faint white-overlay card), no shadows, no rounded rectangles. Hierarchy comes from\n**type contrast and negative space**, and atmosphere from **compass-drafted geometric rings**\ndrifting behind content.\n\nThe voice is a literary pairing: **Playfair Display** at weight 400 (the thin-stroke didone, never\nbold, always sentence case) carries every headline, numeral, and quote mark in ink; **Inter**\ncarries body in warm gray and labels in uppercase taupe with 2–3px tracking. The palette is five\nwarm stones plus ink — no populist accent color exists. The correct density is **sparse and\nbreathing**: one clear idea, well-framed, on stone paper.\n\n**Key characteristics at frame scale:**\n\n- **1px taupe hairline** as the universal structural device — every separator is this one line.\n- **Playfair Display 400** (ink, sentence case) for display; **Inter** body (gray) + labels (taupe, tracked).\n- **Five warm stones + ink** — no red/blue/green; the only \"color\" is type contrast.\n- **Compass-drafted geometric rings** (solid + dashed, 20–50% opacity) behind content for mood.\n- **Flat** — zero shadow, zero rounded rectangle (circles only); the lone ink line is the `horizontal-accent`.\n- **Sparse and breathing** — generous negative space; crowding reads as broken.\n\n## The Frame\n\n### Frame Craft Bar\n\nThree eyeball tests gate every frame before any structural check:\n\n- **Squint** — one Playfair element dominates at **3–6× its nearest neighbor**; the serif/sans + size contrast carries hierarchy, not weight.\n- **Silence** — declarative frames read **55–60% empty**; Cartesian has **no dense frame** — even the agenda/index breathes (the system breaks when crowded).\n- **Restraint** — **at most two geo rings** per frame; the single INK-BLACK `horizontal-accent` rule used sparingly; no populist accent color ever.\n- **Reference** — aim at a **Vignelli editorial / Cooper Hewitt catalogue / pencil-and-tracing-paper plan**; failure looks like a **shadowed, rounded-card SaaS deck**.\n\n- **Primary:** 1920×1080 (16:9). Display authored in **`cqw`** (`px ÷ 1920 × 100 = cqw`).\n- **Vertical:** 1080×1920 (9:16). **Square:** 1080×1080 (1:1).\n- **Safe area:** `pad-x` (7cqw) generous gutters; geometry may bleed off an edge.\n\n**The container law (load-bearing).** Every frame ground sets `container-type: size`; ALL\nframe-relative units are `cqw`/`cqh` against it — never `vw`. The 1px hairlines and geo rings hold\ntheir proportion against the frame at any render size.\n\n## Colors\n\nTokens identical to the source. `{colors.bg-primary}` is the ground; `{colors.text-primary}` ink is\nheadlines and the one black accent rule; `{colors.text-secondary}` gray is body; `{colors.accent}`\ntaupe is labels, numerals, small text; `{colors.line}` taupe is every 1px structural border.\n`{colors.bg-secondary}` is the only secondary fill (placeholders, photo frames). **No populist\naccent** — when emphasis is needed, grow the type, switch sans→serif, or add a single\n`horizontal-accent` ink line. Headlines are never taupe; small text is never ink.\n\n## Typography\n\nTwo ramps. The **reading ramp** (Inter body 1.0cqw gray, labels in px taupe) carries copy + chrome;\nthe **display ramp** (Playfair `h3` 1.8cqw → `display` 8.0cqw, all weight 400) carries every headline.\n\n- **Legibility floor:** any load-bearing line ≥ **1.4cqw**; px labels are chrome only.\n- **Fit-to-measure:** size the headline to its length. Cap the block at **≤ 78cqw**; ≤3 words → `display`/`h1`; 4–6 → `h2`; 7+ → `h3`. Cartesian has no hero-stat numeral — stats stay modest (`stat-figure` 3cqw).\n- **Playfair at 400, ink, sentence case** — never bold, never uppercase, never taupe. **Inter labels uppercase, 2–3px tracked, taupe.** Italic via Playfair italic for emphasis only.\n\n## Depth & Surface\n\nThe flat plane is the only technique. Hierarchy from:\n\n- **Type contrast** — Playfair serif vs Inter sans; the 8cqw→0.7cqw scale.\n- **1px taupe hairlines** — every divider, card outline, timeline rule, photo ring.\n- **Tone** — ink vs gray vs taupe.\n- **Negative space** — generous padding.\n- **Geometric atmosphere** — compass rings that suggest depth without creating it.\n\n**Ceiling:** no box-shadow, no elevated card, no gradient, no rounded rectangle. The single ink line\n(`horizontal-accent`) is the only non-taupe rule.\n\n## Shapes\n\n- **50% (circle)** — card-icon, team-photo, nav-dot, every geo ring.\n- **0** — everything else; soft-rounded corners do not exist.\n\n## Components\n\n- **hairline** — the universal 1px taupe separator (the identity).\n- **card** (1px taupe + white-overlay) / **card-icon** (ringed circle) / **agenda-row** / **timeline** (line, no nodes) / **stats-cluster** — all built on the hairline.\n- **geo-ring** — compass decoration (solid + dashed), 1–2 per frame. **horizontal-accent** — the one ink line, sparingly. **vertical-line** — drafting guide.\n- **image-placeholder** (crossed-X) / **team-photo** (ringed initial) — the stone-fill placeholders.\n\n## Frame Treatments\n\n> Recipe: ground · container · composes · focal · chrome · accent · silence · Fixed/Free · density.\n> Every frame is sparse and breathing; 1–2 geo decorations max.\n\n### 1 · Cover (identity · move: serif + compass ring · left)\n\n**Ground** `{colors.bg-primary}`, `pad-x`. **Composes** geo-ring (right, ~34cqw, solid+dashed), vertical-line (left), label, display/h1. **Focal** a 2–3 line Playfair `display`/`h1` headline in ink (italic on the key word), left-anchored, with a taupe `label` above and an Inter subtitle below. **Chrome** optional bottom meta row (Playfair value + taupe label). **Accent** the geo ring; optionally one `horizontal-accent` ink line (if it clears the meta). **Silence** ~55% empty. **Fixed** Playfair 400 ink sentence-case, ≤2 geo elements, 1px lines. **Free** title, ring placement, meta. **Density** sparse.\n\n### 2 · Agenda / Index (index · move: hairline list · left)\n\n**Ground** `{colors.bg-primary}`, `pad-x`. **Composes** label, h2, agenda-rows. **Focal** a Playfair `h2` over 4–6 agenda rows (Playfair numeral in taupe + Playfair label in ink), each on a 1px taupe rule. **Chrome** taupe `label` eyebrow. **Accent** none — taupe numerals carry it. **Silence** moderate; rows generously spaced. **Fixed** 1px taupe rules, Playfair 400. **Free** items, count. **Density** standard (sparse rows).\n\n### 3 · Pull Quote (quote · move: centered statement · compass ring)\n\n**Ground** `{colors.bg-primary}`, centered. **Composes** geo-ring (centered dashed, ~26cqw), quote-mark, h2/display-quote, attribution. **Focal** a 2-line Playfair quote in ink, centered, under a 50%-taupe Playfair quote-mark; a taupe uppercase attribution beneath. **Accent** the faint centered ring. **Silence** ~60% — deliberately open. **Fixed** Playfair 400, one ring, centered. **Free** quote, attribution. **Density** sparse.\n\n### 4 · Closing Plate (closer · move: centered ring · centered)\n\n**Ground** `{colors.bg-primary}`, centered. **Composes** geo-ring (centered, ~40cqw, solid+dashed), label, h1/display, horizontal-accent. **Focal** a 1–2 line Playfair sign-off in ink (italic key word), centered inside the largest compass ring; a short ink `horizontal-accent` beneath. **Accent** the ring + the one ink line. **Silence** ~60%. **Fixed** Playfair 400, centered, ≤2 geo. **Free** sign-off, ring scale. **Density** sparse.\n\n### 5 · Two-Column Editorial (content · move: asymmetric split · left)\n\n**Ground** `{colors.bg-primary}`, `pad-x`, two columns with `gap-xl`. **Composes** label, h2, body, image-placeholder (crossed-X) or card. **Focal** a Playfair `h2` + Inter body in the text column; an image-placeholder or card in the other. **Accent** none. **Silence** generous gutter. **Fixed** 1px taupe card/placeholder borders, white-overlay fill. **Free** which side is text, body copy. **Density** standard.\n\n### 6 · Stats / Timeline (data · move: hairline rail · left)\n\n**Ground** `{colors.bg-primary}`, `pad-x`. **Composes** label, h3, stats-cluster or timeline. **Focal** a modest Playfair stat row (or a 1px-rule timeline with year + headline + body, no nodes), framed by a 1px taupe top rule. **Accent** none. **Silence** moderate. **Fixed** modest stat scale, hairline rule, no nodes. **Free** figures, phases. **Density** standard.\n\n## Composition Rules\n\n### Do\n\n- Use a **single 1px taupe line** for every separator — the hairline is the identity.\n- Set every **Playfair headline at 400, ink, sentence case**; render labels taupe, uppercase, 2–3px tracked.\n- Layer **one or two compass rings** (solid + dashed, 20–50% opacity) behind content for atmosphere.\n- Let frames **breathe** — sparse, generous negative space; 55–60% empty on declarative frames.\n- Lean centered on quote/closer; asymmetric/left on cover/agenda/editorial. Use `bg-secondary` for placeholder fills.\n\n### Don't\n\n- Don't introduce a populist accent color — stone and ink only.\n- Don't bold Playfair, render headlines in taupe, or use thick (2px+) borders.\n- Don't add shadows, elevated cards, or rounded rectangles (circles only).\n- Don't crowd the frame — packed layouts read as broken.\n- Never more than two geo decorations per frame; don't blow a headline edge-to-edge.\n\n## Aspect-Ratio Behavior\n\n| Treatment            | 16:9                       | 9:16                                | 1:1                         |\n| -------------------- | -------------------------- | ----------------------------------- | --------------------------- |\n| Cover                | headline left, ring right  | headline top, ring below            | headline upper, ring behind |\n| Agenda / Index       | h2 + rows                  | h2 + rows (tighter)                 | h2 + rows                   |\n| Pull Quote           | centered, ring behind      | centered, taller                    | centered                    |\n| Closing Plate        | centered in ring           | centered, ring scaled               | centered                    |\n| Two-Column Editorial | text + visual side-by-side | stacked (collapse)                  | stacked                     |\n| Stats / Timeline     | horizontal rail            | vertical stack (drop timeline rule) | compact                     |\n\nGenerous `pad-x` holds on the short edge; re-step display per ratio above the 1.4cqw floor. On\n9:16, the timeline rule loses meaning when stacked — switch to a vertical list (per source).\n\n## Approved Entities\n\nNo real customers, logos, or vendors are defined in the source — render any such mark as a\nplaceholder (the crossed-X image-placeholder, or a ringed initial for portraits).\n\n## Numerals & Claims (hard rule)\n\nNever invent figures, dates, or counts at frame scale. Render slots as `— figure —`, `{metric}`.\nStats and timeline years carry placeholders until the script supplies them. Agenda ordinals\n(01, 02…) are decorative and may be sequential.\n\n## Pre-Render Self-Audit\n\n- **Squint** — one Playfair element dominates; the serif/sans contrast carries hierarchy.\n- **Silence** — declarative frames 55–60% empty; nothing is crowded.\n- **Palette** — five stones + ink only; no populist accent; headlines ink, labels taupe.\n- **Lines** — every separator is a 1px taupe hairline; the only ink line is `horizontal-accent`.\n- **Type** — Playfair 400 sentence-case, fit-to-measure; labels uppercase 2–3px; ≥1.4cqw floor.\n- **Depth** — 0 shadow, 0 rounded rectangle; ≤2 geo rings per frame.\n- **Anchor** — centered on quote/closer, left/asymmetric on cover/agenda/editorial; no 3 in a row alike.\n- **Fabrication** — every numeral traces to the script, else placeholder.\n\n## Known Gaps\n\n- **Motion intentionally out of scope.** frame.md specifies composition only; the 0.6s fade in the source is a deck mechanic.\n- **Playfair Display + Inter via Google Fonts.** CJK pairing (Noto Serif SC 700/400) carries over; Playfair has no Hanzi italic — substitute weight/taupe for emphasis.\n- **9:16 / 1:1 are guidance**; verify the legibility floor and that the timeline collapses to a vertical list.\n- Geo rings, the crossed-X placeholder, and the dashed inner ring are CSS-only; no external imagery is required.\n",
+  "design_md": null,
+  "origin": "custom"
+}
