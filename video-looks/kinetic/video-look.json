@@ -1,0 +1,152 @@
+{
+  "format": "goosy.video_look/1",
+  "look": "Type as the subject — a white page with no object, card or scenery, the spoken key words in Inter 900 ink at 8–12cqw, left-anchored on a 7.3cqw margin, support words in Inter 700 slate, a small tracked slate tag over a 2px hairline, one teal per moment on a large word or a drawn rule only, nothing overlapping, flat and 2D with no shadow and no depth",
+  "pick_when": "a short piece, a title or chapter card, or a list beat — questions, steps, takeaways — where the words are the picture; declarative / rhythmic / calm; never a full lesson's default",
+  "spec": {
+    "colors": {
+      "ink": "#090a0c",
+      "accent": "#0891b2",
+      "support": "#45556c",
+      "surface": "#ffffff"
+    },
+    "borders": {
+      "rule": "0.52cqw solid {colors.accent}",
+      "hairline": "0.1cqw solid {colors.support}"
+    },
+    "typography": {
+      "hit": {
+        "cqw": 18.75,
+        "color": "ink",
+        "weight": 900,
+        "tracking": "-0.04em",
+        "fontFamily": "Inter",
+        "lineHeight": 1
+      },
+      "key": {
+        "cqw": 8.3,
+        "color": "ink",
+        "weight": 900,
+        "tracking": "-0.04em",
+        "fontFamily": "Inter",
+        "lineHeight": 1,
+        "wordSpacing": "0.08em"
+      },
+      "tag": {
+        "cqw": 1.56,
+        "color": "support",
+        "upper": true,
+        "weight": 700,
+        "tracking": "0.14em",
+        "fontFamily": "Inter",
+        "lineHeight": 1
+      },
+      "index": {
+        "cqw": 2.08,
+        "color": "support",
+        "weight": 700,
+        "tracking": "-0.01em",
+        "fontFamily": "Inter",
+        "lineHeight": 1.3
+      },
+      "counter": {
+        "cqw": 13.5,
+        "color": "accent",
+        "weight": 900,
+        "tracking": "-0.04em",
+        "fontFamily": "Inter",
+        "lineHeight": 1
+      },
+      "display": {
+        "cqw": 12,
+        "color": "ink",
+        "weight": 900,
+        "tracking": "-0.04em",
+        "fontFamily": "Inter",
+        "lineHeight": 1,
+        "wordSpacing": "0.08em"
+      },
+      "support": {
+        "cqw": 3.33,
+        "color": "support",
+        "weight": 700,
+        "tracking": "-0.01em",
+        "fontFamily": "Inter",
+        "lineHeight": 1
+      },
+      "statement": {
+        "cqw": 4.8,
+        "color": "ink",
+        "weight": 900,
+        "tracking": "-0.04em",
+        "fontFamily": "Inter",
+        "lineHeight": 1,
+        "wordSpacing": "0.08em"
+      }
+    },
+    "spacing": {
+      "station": "100cqw",
+      "tag-top": "4.79cqw",
+      "margin-x": "7.29cqw",
+      "line-step": "1.0 × the line's own size",
+      "lead-in-gap": "0.4 × the key line's size",
+      "hairline-top": "7.6cqw",
+      "first-line-top": "12.5cqw",
+      "hairline-width": "85.42cqw"
+    },
+    "components": {
+      "page": {
+        "description": "The ground of every frame: one flat field, edge to edge. No panel, no card, no texture, no gradient, no picture.",
+        "backgroundColor": "{colors.surface}"
+      },
+      "rule": {
+        "size": "0.52cqw thick; as long as the line it sits under, or the line it strikes through",
+        "border": "{borders.rule}",
+        "description": "A drawn bar under a title or through a phrase. It is the moment's accent when no word is."
+      },
+      "index": {
+        "placement": "two columns under a {typography.key} heading and a rule",
+        "typography": "{typography.index} (ordinals in {colors.ink})",
+        "description": "The list, whole, once it has been said. The one dense frame."
+      },
+      "counter": {
+        "placement": "on the left edge, above or beside the item it numbers",
+        "typography": "{typography.counter}",
+        "description": "A list item's ordinal, large, in the accent. It is that moment's accent."
+      },
+      "tag-bar": {
+        "border": "{borders.hairline}",
+        "placement": "tag at {spacing.margin-x}, {spacing.tag-top}; hairline at {spacing.hairline-top}, {spacing.hairline-width} wide",
+        "typography": "{typography.tag}",
+        "description": "Names the section. The only chrome. Words never pass under it."
+      },
+      "key-line": {
+        "placement": "left edge on {spacing.margin-x}; lines of one size set {spacing.line-step} apart",
+        "typography": "{typography.display} / {typography.key} / {typography.statement}, by the line's length",
+        "description": "The words the narration stresses. One to four words a line, one to three lines."
+      },
+      "tick-rail": {
+        "size": "one tick an item, at the right margin; the current tick three times as long",
+        "activeColor": "{colors.accent}",
+        "description": "Shows where a list is. Optional, and only on a list of five or more.",
+        "backgroundColor": "{colors.support}"
+      },
+      "word-mask": {
+        "overflow": "hidden, padded 0.1em above and 0.2em below so no ascender or descender is cut",
+        "description": "Every word sits in its own mask, one mask per word, so each word is a unit that can be placed and timed alone."
+      },
+      "accent-word": {
+        "textColor": "{colors.accent}",
+        "typography": "the size and weight of the line it is in — never smaller than {typography.statement}",
+        "description": "The one word the moment turns on. One per moment."
+      },
+      "support-line": {
+        "placement": "on the same left edge, {spacing.lead-in-gap} above the key line it leads into, or the same below",
+        "typography": "{typography.support}",
+        "description": "The words around the key words: the lead-in, the gloss, the tail of the sentence."
+      }
+    }
+  },
+  "prose": "# Kinetic — Frame (video / frame layer)\n\n## Overview\n\nKinetic at frame scale is **a page where the words are the picture.** There is a white field and\nthere is type; there are no objects, no cards, no plates, no icons and no scenery. What the\nnarration stresses is set very large in the heaviest weight, in ink, on a hard left edge; what\nsurrounds it is set smaller, two weights lighter, in the support colour. The register is a poster\nthat is being read aloud: declarative, rhythmic and calm.\n\nThe voice is **one sans family at two weights** — 900 for the key words, tight at −0.04em, and 700\nfor everything else. Hierarchy is size and weight alone: a key line is two and a half to five times\nits support line. **One accent per moment** lands on a single large word or a single rule, never on\nsmall type. The plane is flat: no shadow, no depth, no layering, and nothing overlaps anything.\n\n**Key characteristics at frame scale:**\n\n- **A white field, edge to edge** — no object, card, plate, panel, picture or texture.\n- **Key words in weight 900, ink, 8–12cqw**, tracked −0.04em, **left-anchored on a 7.29cqw margin**.\n- **Support words in weight 700**, the support colour, 2.9–4.2cqw — the frame around the key words.\n- **A tag over a hairline** (1.56cqw uppercase, 0.14em; a 2px rule) — the only chrome.\n- **One accent per moment** — one large word, one counter, or one rule. Never small text.\n- **Flat and 2D** — no shadow, no depth, no blur, no perspective; **nothing overlaps**.\n\n## The Frame\n\n### Frame Craft Bar\n\nThree eyeball tests gate every frame before any structural check:\n\n- **Squint** — one line of key words dominates at **2.5–5× its support line**; squinting, you read the stressed words and nothing else.\n- **Silence** — **one idea a frame**, and **at least 45% of the field empty**, most of it to the right of and below the type; the index is the one dense exception.\n- **Restraint** — **one accent**, on a large word or a rule; one family, two weights; no object of any kind; no shadow.\n- **Reference** — aim at a **Swiss typographic poster / a film's title sequence set in one grotesque**; failure looks like **a slide with a headline and bullet points**, or captions.\n\n- **Primary:** 1920×1080 (16:9). Type authored in **`cqw`** (`px ÷ 1920 × 100 = cqw`).\n- **Vertical:** 1080×1920 (9:16). **Square:** 1080×1080 (1:1).\n- **Safe area:** `margin-x` 7.29cqw left and right; the top band down to the hairline (7.6cqw) belongs to the tag; type starts at 12.5cqw.\n\n**The container law (load-bearing).** Every frame ground sets `container-type: size`; ALL\nframe-relative units are `cqw`/`cqh` against it — never `vw`. Positions and sizes of every line are\n`cqw`, so the page holds its proportions at any render size; the hairline is 0.1cqw (2px at 1080p).\n\n## Colors\n\nFour roles, and the brand fills them. `{colors.surface}` is the whole field. `{colors.ink}` is\nevery key word. `{colors.support}` is the support words, the tag, the hairline and the index.\n`{colors.accent}` is the **one** word, counter or rule the moment turns on.\n\n**Accent is rationed, and it is large.** It sets a word at `statement` size or larger, a `counter`,\nor a `rule`; it never sets a support word, a tag or an index line. Two accents never share a frame:\nwhen a counter is up it is the accent, and the words beside it are ink.\n\n## Typography\n\nTwo ramps, one family. The **key ramp** (weight 900, ink, −0.04em, line-height 1.0): `hit` 18.75cqw\nfor one word or numeral alone, `display` 12cqw for a title, `key` 8.3cqw for a statement,\n`statement` 4.8cqw for a full sentence or a question, and `counter` 13.5cqw in the accent. The\n**support ramp** (weight 700, the support colour): `support` 3.33cqw, `index` 2.08cqw, `tag` 1.56cqw.\n\n- **Legibility floor:** any spoken word ≥ **2.9cqw**; `index` and `tag` are the only smaller type and are never the only thing on screen.\n- **Fit-to-measure:** size the key line to its length. Cap a line at **≤ 78cqw**; 1 word or a numeral → `hit`; 2–3 words → `display`; 4–7 → `key`, broken into two or three lines; a full sentence → `statement`. Break lines where the voice pauses, never to fill the measure.\n- **Weights are a relationship:** key words take the family's heaviest weight and support words sit two steps lighter (900 and 700). Tracking −0.04em on the key ramp and −0.01em on support; word-spacing +0.08em on key lines, so tight letters do not close the gaps between words. Sentence case; uppercase is the tag's alone. No italic, no underline other than a `rule`, no outline type.\n\n## Depth & Surface\n\nThe flat plane is the only technique. Hierarchy comes from:\n\n- **Size** — the 18.75cqw → 1.56cqw ramp; a key line 2.5–5× its support line.\n- **Weight** — 900 against 700.\n- **Tone** — ink against the support colour.\n- **Position** — the one left edge; an indent or a step down the page is a deliberate second voice.\n- **Empty field** — the white around a line is what makes it large.\n\n**Ceiling:** no box-shadow, no text-shadow, no blur, no gradient, no opacity used as a tone, no\nlayer over another, no 3D transform. Nothing overlaps: not two lines, not a word and a rule, not a\nline and the tag.\n\n## Shapes\n\n- **0** — everything is square: the page, the rule, the hairline, the ticks.\n- The only shapes are **bars**: the 2px hairline, the 0.52cqw rule, the ticks of a rail. No circle, pill, card, box, icon or arrow.\n\n## Components\n\n- **page** — the white field: the ground of every frame.\n- **key-line / support-line** — the two voices of the type; **word-mask** — the one-word unit both are built from.\n- **accent-word / rule / counter** — the three forms the moment's one accent can take.\n- **tag-bar** — the section tag over its hairline, the only chrome.\n- **tick-rail** — where a list is; **index** — the list whole, after it has been said.\n\n## Frame Treatments\n\n> Recipe: ground · container · composes · focal · chrome · accent · silence · Fixed/Free · density.\n> Every frame is type on the one field; no treatment adds an object.\n\n### 1 · Title Card (identity · move: two lines over a rule · left)\n\n**Ground** the page. **Composes** support-line (optional lead-in), 2 key-lines at `display`, rule,\nsupport-line. **Focal** the title in two `display` lines on the left edge, a rule the width of the\nlonger line under them, the subtitle in `support` under the rule. **Chrome** none. **Accent** the\nrule. **Silence** ~50%; the right third stays empty. **Fixed** `display` 900 ink, the rule in the\naccent, the left edge. **Free** the title, where it breaks. **Density** low.\n\n### 2 · Statement (declarative · move: lead-in, then the line · left)\n\n**Ground** the page. **Composes** tag-bar (when inside a section), support-line, 1–3 key-lines at\n`key`, optional support-line as the tail. **Focal** the stressed phrase, one to three `key` lines,\nits last or its turning word in the accent. **Chrome** tag-bar. **Accent** one accent-word.\n**Silence** ~50%. **Fixed** one statement a frame, one accent-word, lines on the left edge. **Free**\nthe words, the breaks, a single line stepped right as an answer to the one above. **Density** low.\n\n### 3 · Chapter Card (section · move: tag and one line · left)\n\n**Ground** the page. **Composes** tag-bar, one key-line at `display` or `key`. **Focal** the\nchapter's name alone under its tag and hairline. **Chrome** tag-bar; the hairline is in the accent\non a chapter that turns the argument, in the support colour otherwise. **Accent** the hairline or\none word, never both. **Silence** ~65% — the emptiest frame. **Fixed** one line, the tag-bar.\n**Free** the name, the hairline's colour. **Density** sparse.\n\n### 4 · List Relay (enumeration · move: one item a frame · left)\n\n**Ground** the page. **Composes** tag-bar, counter, 1–2 key-lines at `key` or `statement`, optional\nsupport-line as a gloss, optional tick-rail. **Focal** one item: its `counter` in the accent, its\nname or question beside or under it in ink. Only one item is in frame at a time; the next is a\nframe away. **Chrome** tag-bar; tick-rail on five items or more. **Accent** the counter (and the\nrail's current tick, which is the same accent). **Silence** ~50%. **Fixed** one item a frame, the\ncounter in the accent, the words in ink. **Free** the items, a gloss, the rail. **Density**\nstandard.\n\n### 5 · Numeral (data · move: one number, alone · left)\n\n**Ground** the page. **Composes** optional support-line, one `hit` numeral, 1–2 key-lines naming\nwhat it counts. **Focal** the number at `hit`, in ink or in the accent, with its noun beside or\nunder it at `key`. **Chrome** none. **Accent** the numeral, or a rule struck through number and\nnoun when the script negates them. **Silence** ~45%. **Fixed** one number a frame, said by the\nscript. **Free** the noun's placement, the strike. **Density** low.\n\n### 6 · Index (recap · move: the list, whole · the dense frame)\n\n**Ground** the page. **Composes** one key-line as the heading, rule, index in two columns.\n**Focal** the heading at `key` over a full-measure rule; under it every item in `index`, ordinals in\nink, names in the support colour, two columns filling the measure. **Chrome** none. **Accent** the\nrule. **Silence** tight — the density exception. **Fixed** two columns, `index` type, one rule.\n**Free** the heading, the count. **Density** dense-exception; once a piece, at its close.\n\n## Composition Rules\n\n### Do\n\n- Start every frame on the **white field**; put **only type and bars** on it.\n- Set the **stressed words in 900, ink, 8–12cqw**, on the **one left edge**, lines one size apart.\n- Frame them with **support words in 700**, the support colour, a third to a quarter their size.\n- Put **one accent** on a large word, a counter or a rule, and nowhere else.\n- Keep **one idea a frame**; send the next idea to the next frame.\n- Break lines where the **voice pauses**; fit the size to the line, never the line to the size.\n- Let the right and the bottom of the field stay **empty**.\n\n### Don't\n\n- No objects, cards, plates, panels, icons, pictures, shapes or scenery — nothing but type and bars.\n- No shadow, blur, gradient, outline type, opacity tones, 3D or perspective.\n- No accent on small type; no two accents in one frame; no second family; no third weight.\n- No centred stacks, no justified blocks, no bullet lists, no captions under a picture.\n- Nothing overlapping: no line over a line, no word under the tag, no rule through a word unless it is the strike.\n- Don't blow a line edge to edge (cap 78cqw); don't shrink a line below its role to make it fit.\n\n## Aspect-Ratio Behavior\n\n| Treatment    | 16:9                          | 9:16                                   | 1:1                           |\n| ------------ | ----------------------------- | -------------------------------------- | ----------------------------- |\n| Title Card   | two lines left, rule under    | three lines, one word a line           | two to three lines            |\n| Statement    | lead-in over 1–3 lines        | lead-in over 2–4 shorter lines         | lead-in over 2–3 lines        |\n| Chapter Card | tag-bar over one line         | tag-bar over two lines                 | tag-bar over one to two lines |\n| List Relay   | counter beside or above       | counter above, words below             | counter above                 |\n| Numeral      | number left, noun beside      | number above, noun below               | number above, noun below      |\n| Index        | two columns                   | one column (split in two frames at 8+) | two columns, tighter          |\n\n`margin-x` holds on the short edge. On 9:16 re-step the key ramp against the narrow width —\n`display` at 16–20cqw, `key` at 11–14cqw — one or two words a line, each line ≤ 86cqw.\nThe hairline spans margin to margin at every ratio.\n\n## Approved Entities\n\nNo real customers, logos, or vendors are defined in the source — a name is set as type, like any\nother word. There are no marks, portraits or pictures in this look.\n\n## Numerals & Claims (hard rule)\n\nNever invent figures, counts, dates or names at frame scale. Render slots as `— figure —`,\n`{metric}`. A `hit` numeral is the largest thing this look can put on screen, so it carries a\nnumber only when the script says it. Counters number the script's own items in the script's own\norder; the index lists exactly the items that were said.\n\n## Pre-Render Self-Audit\n\n- **Squint** — one key line dominates at 2.5–5× its support line.\n- **Silence** — one idea a frame; ≥45% of the field empty; only the index runs dense.\n- **Single accent** — one large word, one counter or one rule; never small type; never two.\n- **Type** — one family; 900 key at −0.04em, 700 support; sentence case; uppercase on the tag alone; every spoken word ≥2.9cqw.\n- **Edge** — every line on the 7.29cqw left edge, or deliberately stepped; no centred stack.\n- **Plane** — 0 shadow, 0 blur, 0 object; nothing overlaps; nothing passes under the tag.\n- **Contrast** — measured on the look's own values, re-measured on the brand's: `ink` on `surface` 19.8:1 · `support` on `surface` 7.6:1 · `accent` on `surface` 3.7:1, which passes for large type only, so the accent sets words at `statement` size (4.8cqw) or larger, counters and rules, and nothing smaller.\n- **Fabrication** — every numeral and every list item traces to the script, else placeholder.\n\n## Known Gaps\n\n- **Motion is the motion sheet's.** These rules specify composition. How words enter, hold and hand off on the narration, and the 2D camera, are this look's motion sheet (`STAGE.md`).\n- **For short pieces.** This look is for a short piece, a lesson's title and chapter cards, and list beats. Over a full lesson its one mechanism shows; it is never a full lesson's default.\n- **Authored from one film.** The colours, the weights, the tracking, the margin, the tag and the hairline are run 5's own (its brief and its stylesheet), converted from pixels at 1920 to `cqw`. Chosen here, not given by the run: one size for each role inside the run's ranges; the role names; the 2.5–5× ratio, the 45% empty field and the 78cqw cap; the six treatments, which name the run's shot shapes without its words.\n- **The tag (1.56cqw) and the index (2.08cqw) are small on a phone**, as the run reported. They are chrome and recap, never the message.\n- **Weight 900 is the look.** A brand face with no 900 sets key words in its heaviest weight and support words two steps lighter; with fewer than three weights the look loses its second voice.\n- **Inter is the run's face and is not one of the faces a render ships.** The brand's face replaces it; where a brand names none, load Inter from the Google Fonts stylesheet at weights 700 and 900, or set the look in the nearest shipped family that has a 900.\n- **9:16 / 1:1 are guidance**; verify the floor and that no key line passes 86cqw on the narrow edge.\n- Type and bars are CSS-only; no external imagery is required.\n",
+  "design_md": null,
+  "origin": "custom"
+}

@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_look",
+  "name": "kinetic",
+  "version": "1.0.0",
+  "description": "Type as the subject — a white page with no object, card or scenery, the spoken key words in Inter 900 ink at 8–12cqw, left-anchored on a 7.3cqw margin, support words in Inter 700 slate, a small tracked slate tag over a 2px hairline, one teal per moment on a large word or a drawn rule only, nothing overlapping, flat and 2D with no shadow and no depth",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
