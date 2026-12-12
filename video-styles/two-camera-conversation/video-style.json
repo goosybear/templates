@@ -1,0 +1,123 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Two-camera conversation",
+  "summary": "Two people in a studio, cut between a wide two-shot and a close-up of whoever is speaking.",
+  "pick_when": "a long interview or podcast filmed seated on a set, carried by the conversation itself",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 8.2,
+      "range_s": null,
+      "min_s": 1.4,
+      "cut_on": "sentence",
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 10,
+      "pattern": "the host tells the viewer on camera why this guest matters, then the show's intro",
+      "title_card": {
+        "shown": true,
+        "position": "middle"
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "bottom",
+      "case": "as_spoken",
+      "weight": "regular",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 4,
+        "sources": [
+          "generated"
+        ]
+      },
+      "overlays": [
+        "lower_third",
+        "cta_card"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut",
+        "fade to white"
+      ],
+      "frequency": "rare"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 36,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "the conversation runs long, cut only to show who is speaking",
+        "a name strip the first time each person talks"
+      ],
+      "vary": [
+        {
+          "axis": "the cameras",
+          "options": [
+            "a wide and two close-ups",
+            "a wide and one close-up"
+          ]
+        },
+        {
+          "axis": "the opening",
+          "options": [
+            "the host to camera first",
+            "straight into the best line"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "biennale-yellow",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
