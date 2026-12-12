@@ -1,0 +1,123 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "News recap",
+  "summary": "A presenter running through the week's stories at pace, each with a headline tag and the source on screen.",
+  "pick_when": "a regular roundup of several stories in one field, delivered quickly with a bit of humour",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 3.6,
+      "range_s": null,
+      "min_s": 0.8,
+      "cut_on": "sentence",
+      "silence_trim": "fast"
+    },
+    "hook": {
+      "window_s": 8.5,
+      "pattern": "a cold-open joke, then the first headline",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "bottom",
+      "case": "as_spoken",
+      "weight": "regular",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": 1.3,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 50,
+        "sources": [
+          "screen",
+          "generated"
+        ]
+      },
+      "overlays": [
+        "lower_third"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "rare"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": true,
+        "on_text": true
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "one story after another, each opened with its headline tag",
+        "the article or post on screen as proof, then back to the presenter"
+      ],
+      "vary": [
+        {
+          "axis": "the opening",
+          "options": [
+            "a cold-open joke",
+            "the biggest story first"
+          ]
+        },
+        {
+          "axis": "the proof",
+          "options": [
+            "the article",
+            "the post",
+            "the product shot"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "creative-mode",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
