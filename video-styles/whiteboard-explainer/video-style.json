@@ -1,0 +1,123 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Whiteboard explainer",
+  "summary": "A voice over drawings made on paper as it talks, one idea built up line by line.",
+  "pick_when": "a short explainer of one idea, puzzle or thought experiment, drawn out by hand as it is said",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "animated_stage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 7.5,
+      "range_s": null,
+      "min_s": 1.2,
+      "cut_on": "sentence",
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 7,
+      "pattern": "a hand-drawn title, then the puzzle drawn straight away",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "regular",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 35,
+        "sources": [
+          "generated",
+          "screen"
+        ]
+      },
+      "overlays": [
+        "lower_third",
+        "cta_card"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "between_sections"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 2.5,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "the drawing appears as the voice says it",
+        "one idea, built up on one page before the next"
+      ],
+      "vary": [
+        {
+          "axis": "the drawing",
+          "options": [
+            "marker on a white page",
+            "cut-out paper shapes"
+          ]
+        },
+        {
+          "axis": "the proof",
+          "options": [
+            "a drawing only",
+            "a simulation for the hard part"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "cobalt-grid",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
