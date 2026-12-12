@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_look",
+  "name": "blue-professional",
+  "version": "1.0.0",
+  "description": "Consulting-grade restraint — warm cream canvas, single saturated cobalt (#1e2bfa) accent only, Space Grotesk + Inter typography, soft tinted cards (4% fill / 20% border / 10–14px radius) with NO shadows, pill chrome (100px), 3-step gray text ladder, cobalt progress bar",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

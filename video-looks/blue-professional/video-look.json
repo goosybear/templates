@@ -1,0 +1,188 @@
+{
+  "format": "goosy.video_look/1",
+  "look": "Consulting-grade restraint — warm cream canvas, single saturated cobalt (#1e2bfa) accent only, Space Grotesk + Inter typography, soft tinted cards (4% fill / 20% border / 10–14px radius) with NO shadows, pill chrome (100px), 3-step gray text ladder, cobalt progress bar",
+  "pick_when": "measured / executive-readable / premium-signal; a product that wants investment-research rigor and refined restraint",
+  "spec": {
+    "colors": {
+      "bg": "#fdfae7",
+      "text": "#111111",
+      "border": "rgba(30,43,250,0.2)",
+      "card-bg": "rgba(30,43,250,0.04)",
+      "primary": "#1e2bfa",
+      "negative": "#dc2626",
+      "positive": "#059669",
+      "text-light": "#9a9a9a",
+      "text-muted": "#6b6b6b",
+      "accent-light": "rgba(30,43,250,0.08)",
+      "accent-medium": "rgba(30,43,250,0.15)"
+    },
+    "radii": {
+      "bar": "6px",
+      "pill": "100px",
+      "circle": "50%",
+      "card-lg": "14px",
+      "card-md": "12px",
+      "card-sm": "10px"
+    },
+    "typography": {
+      "h1": {
+        "cqw": 4.2,
+        "color": "text",
+        "weight": 700,
+        "tracking": "-0.02em",
+        "fontFamily": "Space Grotesk",
+        "lineHeight": 1.08
+      },
+      "h2": {
+        "cqw": 2.6,
+        "color": "text",
+        "weight": 600,
+        "tracking": "-0.02em",
+        "fontFamily": "Space Grotesk",
+        "lineHeight": 1.1
+      },
+      "h3": {
+        "cqw": 1.25,
+        "color": "text",
+        "weight": 500,
+        "tracking": "-0.02em",
+        "fontFamily": "Space Grotesk",
+        "lineHeight": 1.3
+      },
+      "tag": {
+        "px": 12,
+        "color": "primary",
+        "weight": 500,
+        "fontFamily": "Space Grotesk"
+      },
+      "body": {
+        "cqw": 0.85,
+        "color": "text-muted",
+        "weight": 400,
+        "fontFamily": "Inter",
+        "lineHeight": 1.6
+      },
+      "counter": {
+        "px": 13,
+        "color": "text-muted",
+        "weight": 500,
+        "tracking": "0.05em",
+        "fontFamily": "Space Grotesk"
+      },
+      "stat-num": {
+        "cqw": 1.9,
+        "color": "primary",
+        "weight": 700,
+        "fontFamily": "Space Grotesk",
+        "lineHeight": 1
+      },
+      "blockquote": {
+        "cqw": 2.4,
+        "color": "text",
+        "weight": 500,
+        "fontFamily": "Space Grotesk",
+        "lineHeight": 1.35
+      },
+      "h4-eyebrow": {
+        "cqw": 0.8,
+        "color": "primary",
+        "upper": true,
+        "weight": 600,
+        "tracking": "0.08em",
+        "fontFamily": "Space Grotesk"
+      },
+      "quote-mark": {
+        "cqw": 8,
+        "color": "primary",
+        "weight": 700,
+        "opacity": 0.15,
+        "fontFamily": "Space Grotesk",
+        "lineHeight": 0.5
+      },
+      "metric-value": {
+        "cqw": 3,
+        "color": "primary",
+        "weight": 700,
+        "fontFamily": "Space Grotesk",
+        "lineHeight": 1
+      }
+    },
+    "spacing": {
+      "pad-x": "5cqw",
+      "gap-cards": "1.4cqw",
+      "pad-y-top": "5cqw",
+      "accent-line": "60px × 4px"
+    },
+    "components": {
+      "tag-pill": {
+        "rounded": "{radii.pill}",
+        "textColor": "{colors.primary}",
+        "typography": "{typography.tag}",
+        "description": "Top-right of the slide-header.",
+        "backgroundColor": "{colors.accent-light}"
+      },
+      "bar-track": {
+        "fill": "{colors.primary} (display:block so width resolves)",
+        "rounded": "{radii.bar}",
+        "description": "28px track; fill carries the value.",
+        "backgroundColor": "{colors.accent-light}"
+      },
+      "atmosphere": {
+        "elements": "clipped diagonal cobalt-tint panel, 3×3 cobalt dot grid, concentric closing rings",
+        "description": "Cover/closing only. Never on content frames."
+      },
+      "cta-button": {
+        "shadow": "soft cobalt on hover only — the system's only shadow",
+        "rounded": "{radii.pill}",
+        "textColor": "{colors.bg}",
+        "typography": "Space Grotesk 600",
+        "description": "The one solid element.",
+        "backgroundColor": "{colors.primary}"
+      },
+      "accent-line": {
+        "size": "60×4, 2px radius",
+        "description": "Above cover titles / eyebrow separators.",
+        "backgroundColor": "{colors.primary}"
+      },
+      "card-tinted": {
+        "border": "1.5px solid {colors.border}",
+        "shadow": "none",
+        "rounded": "{radii.card-lg}",
+        "description": "Universal content card. Never solid-colored, never opaque-bordered, NO shadow.",
+        "backgroundColor": "{colors.card-bg}"
+      },
+      "metric-card": {
+        "border": "1.5px solid {colors.border}",
+        "rounded": "{radii.card-lg}",
+        "typography": "{typography.metric-value} ({colors.primary}) + {typography.metric-label} + {typography.metric-desc}",
+        "description": "+ optional inline ↑/↓ change chip ({colors.positive}/{colors.negative} text, no fill).",
+        "backgroundColor": "{colors.card-bg}"
+      },
+      "step-circle": {
+        "size": "56px",
+        "rounded": "50%",
+        "textColor": "{colors.bg}",
+        "description": "Sequential steps fade opacity 1.0→0.85→0.7→0.55.",
+        "backgroundColor": "{colors.primary}"
+      },
+      "progress-bar": {
+        "size": "3px tall, bottom edge, width grows with index",
+        "description": "Persistent progress strip.",
+        "backgroundColor": "{colors.primary}"
+      },
+      "slide-header": {
+        "typography": "{typography.h4-eyebrow} (cobalt) left, tag-pill right; {typography.h2} below",
+        "description": "Top band of every content frame."
+      },
+      "split-highlight": {
+        "rounded": "{radii.card-md}",
+        "borderLeft": "4px solid {colors.primary}",
+        "description": "Inline pull-quote callout.",
+        "backgroundColor": "{colors.accent-light}"
+      }
+    }
+  },
+  "prose": "# Blue Professional — Frame (video / frame layer)\n\n## Overview\n\nBlue Professional at frame scale is a **consulting-grade system: restraint with one strong\ncommitment.** A warm cream canvas and a single saturated cobalt that carries every accent —\neyebrow, metric, CTA, chart fill, progress bar. No secondary brand color, no pastels, just cream,\ncobalt, and a tight ladder of grays. The register is investment-research / McKinsey briefing:\nmeasured, data-dense without crowding, executive-readable at distance.\n\nThe voice is two faces in fixed roles: **Space Grotesk** (display, every numeral, all chrome —\neyebrows uppercase 0.08em) and **Inter** (body, muted gray, line 1.6). Headlines are near-black;\ncobalt is reserved for accent moments. Depth is **soft and tinted** — 4% cobalt card fills with 20%\ncobalt borders and 10–14px radii — never shadowed. The lack of harsh shadows is the premium signal.\n\n**Key characteristics at frame scale:**\n\n- **Warm cream ground** on every frame; **single cobalt** as the only accent.\n- **Space Grotesk** (display/numerals/chrome) + **Inter** (body) — near-black headlines, cobalt numerals.\n- **Tinted cards** — cobalt 4% fill, cobalt 20% 1.5px border, 10–14px radius, **no shadow**.\n- **Pill chrome** (100px) — tag pills + the one solid cobalt CTA; cobalt **progress bar**.\n- **Soft rounded corners everywhere** (no square corners save the progress bar).\n- **Atmosphere** (diagonal panel, dot grid, concentric rings) on cover/closing only.\n\n## The Frame\n\n### Frame Craft Bar\n\nThree eyeball tests gate every frame before any structural check:\n\n- **Squint** — one **near-black headline or cobalt numeral** dominates at 3–6× its neighbor.\n- **Silence** — content frames read **balanced, not crowded**; the **dashboard is the one dense exception**.\n- **Restraint** — a **single cobalt accent** carries everything; headlines stay near-black (never cobalt); no shadows (tinted cards do the lift); positive/negative inline-text only.\n- **Reference** — aim at an **investment-research / McKinsey quarterly briefing**; failure looks like a **heavy-outlined, multi-color dashboard**.\n\n- **Primary:** 1920×1080 (16:9). Display authored in **`cqw`** (`px ÷ 1920 × 100 = cqw`).\n- **Vertical:** 1080×1920 (9:16). **Square:** 1080×1080 (1:1).\n- **Safe area:** `pad-x` 5cqw; bottom reserves room for the counter + progress bar.\n\n**The container law (load-bearing).** Every frame ground sets `container-type: size`; ALL\nframe-relative units are `cqw`/`cqh` against it — never `vw`. Card radii stay px (10–14px); the\npill radius stays 100px; borders stay 1–1.5px.\n\n## Colors\n\nTokens identical to the source. `{colors.bg}` cream is the universal ground; `{colors.primary}`\ncobalt is the **only** accent — every eyebrow, numeral, CTA, chart fill, progress bar, and the 4px\nhighlight left-rule. Headlines are `{colors.text}` near-black (never cobalt); body is\n`{colors.text-muted}`; tertiary is `{colors.text-light}`. Cards fill `{colors.card-bg}` (4%) with\n`{colors.border}` (20%) borders. `{colors.positive}`/`{colors.negative}` appear **only inline** on\ndirectional change chips — never as fills. **No second accent color.**\n\n## Typography\n\nTwo ramps. The **reading ramp** (Inter body 0.85cqw muted; Space Grotesk eyebrow uppercase 0.08em\ncobalt) carries copy + chrome; the **display/numerical ramp** (Space Grotesk `h3` 1.25cqw → `h1`\n4.2cqw near-black; numerals `stat-num`/`metric-value` in cobalt) carries headings and figures.\n\n- **Legibility floor:** any load-bearing line ≥ **1.4cqw**; px chrome (tag/counter) is colophon only.\n- **Fit-to-measure:** size the headline to its length. Cap the block at **≤ 78cqw**; ≤3 words → `h1`; 4–6 → `h2`; 7+ → `h3`. Cobalt numerals scale `metric-value`→`stat-num` by card size.\n- **Headlines near-black, −0.02em**; **eyebrows cobalt, uppercase, 0.08em**; **numerals cobalt 600–700**; **body Inter 400 muted, line 1.6**. No italic, no uppercase body, no cobalt headline.\n\n## Depth & Surface\n\nSoft and tinted — never offset. Depth from:\n\n- **Tinted cards** — 4% cobalt fill + 20% cobalt 1.5px border + 10–14px radius reads as lifted without offset.\n- **Border-left accent** — the 4px cobalt rule on split-highlight blocks pulls a callout forward.\n- **Rounded corners** — the 10–14px radius is part of the softness; square corners break it.\n\n**Ceiling:** zero box-shadow on content (the only shadow is a soft cobalt CTA _hover_); no opaque cobalt borders; no harsh outlines.\n\n## Shapes\n\n- **100px** — tag pills, CTA, nav buttons (pill chrome).\n- **14/12/10px** — cards by size (large metric / standard stat / detail + mini).\n- **6px** — bar tracks + fills. **50%** — step circles, nav circles, dots, closing rings.\n- **0** — only the progress bar. No square-cornered content.\n\n## Components\n\n- **card-tinted / metric-card** — the universal soft-tint content cards (no shadow).\n- **tag-pill / cta-button / accent-line** — the cobalt pill chrome + the one solid CTA + the 60×4 rule.\n- **bar-track / step-circle / split-highlight** — cobalt data + sequence + callout patterns.\n- **slide-header** (eyebrow + tag pill) — the structural rhythm; **atmosphere** (diagonal/dots/rings) on cover/closing only; **progress-bar** on every frame.\n\n## Frame Treatments\n\n> Recipe: ground · container · composes · focal · chrome · accent · silence · Fixed/Free · density.\n> Atmosphere only on cover/closing; content frames carry the slide-header rhythm.\n\n### 1 · Cover (identity · move: diagonal accent · left)\n\n**Ground** cream + the clipped diagonal cobalt-tint panel (right ~36%) + a 3×3 cobalt dot grid.\n**Composes** accent-line, meta, h1, body sub. **Focal** a 2-line Space Grotesk `h1` near-black, left,\nunder a cobalt accent-line + meta. **Chrome** counter + progress bar. **Accent** the cobalt line +\ndiagonal panel. **Silence** the diagonal panel holds the right third. **Fixed** near-black h1, cobalt\naccents, atmosphere here only. **Free** title, meta. **Density** low.\n\n### 2 · Dashboard (data · move: 3-up metric grid · the dense frame)\n\n**Ground** cream, `pad-x`. **Composes** slide-header (eyebrow + tag-pill), h2, 3× metric/tinted card.\n**Focal** a row of tinted cards — cobalt `metric-value` + Inter label + muted desc + optional\ngreen/red change chip. **Chrome** eyebrow left, tag-pill right; progress bar. **Accent** the cobalt\nnumerals. **Silence** tight — the density exception. **Fixed** 4% tint cards, 20% borders, no shadow,\ncobalt numerals. **Free** figures (from script), labels. **Density** dense-exception.\n\n### 3 · Bar Ranking (data · move: cobalt bars · left)\n\n**Ground** cream, `pad-x`. **Composes** eyebrow, h2, bar-track rows. **Focal** 3–5 labeled\ncobalt-fill bars on cobalt-8% tracks with cobalt percentages. **Chrome** eyebrow; progress bar.\n**Accent** the cobalt fills + figures. **Silence** moderate. **Fixed** 6px tracks, cobalt fills.\n**Free** rows, values (from script). **Density** standard.\n\n### 4 · Pull Quote (quote · move: concentric rings · centered)\n\n**Ground** cream, centered, with faint concentric closing-rings behind. **Composes** quote-mark,\nblockquote, cite. **Focal** a Space Grotesk `blockquote` near-black under a 15%-opacity cobalt\nquote-mark; an uppercase cobalt-muted cite beneath. **Accent** the faint rings + quote-mark. **Silence**\n~55%. **Fixed** near-black quote, soft rings. **Free** quote, cite. **Density** low.\n\n### 5 · Split + Highlight (content · move: asymmetric split · left)\n\n**Ground** cream, two columns. **Composes** eyebrow, h2, body, split-highlight block. **Focal** an\nInter body column beside a cobalt-8% highlight block (4px cobalt left rule) carrying an inline pull\nquote. **Accent** the highlight's left rule. **Silence** generous gutter. **Fixed** tinted highlight,\n4px cobalt rule. **Free** body, callout. **Density** standard.\n\n### 6 · Closing / CTA (closer · move: centered rings + CTA)\n\n**Ground** cream + concentric closing-rings. **Composes** accent-line, h1, body, cta-button. **Focal**\na Space Grotesk `h1` near-black, centered, with the one solid cobalt `cta-button` pill below. **Accent**\nthe CTA + rings. **Silence** ~60%. **Fixed** one CTA, near-black h1, soft rings. **Free** sign-off, CTA\nlabel. **Density** low.\n\n## Composition Rules\n\n### Do\n\n- Start every frame on **warm cream**; let **cobalt carry every accent** (eyebrow, numeral, CTA, bar, progress).\n- Set headlines **near-black, −0.02em**; eyebrows **cobalt uppercase 0.08em**; numerals **cobalt 600–700**.\n- Use **tinted cards** (4% fill, 20% border, 10–14px radius, no shadow); body Inter 400 muted, line 1.6.\n- Keep all chrome **pill-shaped (100px)**; one solid cobalt CTA per closing frame.\n- Reserve **atmosphere** (diagonal panel, dots, rings) for cover/closing; content frames keep the slide-header rhythm.\n- Lean left on cover/dashboard/split, centered on quote/closer.\n\n### Don't\n\n- No second accent color; no cobalt headlines.\n- No drop shadows on content (only the soft cobalt CTA hover); no opaque cobalt borders.\n- No square corners (save the progress bar); no font substitutes; no uppercase body.\n- Don't use the green/red change chips as general accents — directional comparisons only.\n- Don't fill space with heavier borders — add substance; don't blow a headline edge-to-edge.\n\n## Aspect-Ratio Behavior\n\n| Treatment         | 16:9                       | 9:16                           | 1:1                      |\n| ----------------- | -------------------------- | ------------------------------ | ------------------------ |\n| Cover             | title left, diagonal right | title top, diagonal band below | title upper, dots corner |\n| Dashboard         | 3 cards across             | 3 stacked                      | 2×2                      |\n| Bar Ranking       | 3–5 bars                   | 3–5 bars (tighter)             | 3 bars                   |\n| Pull Quote        | centered, rings behind     | centered, taller               | centered                 |\n| Split + Highlight | side-by-side               | stacked                        | stacked                  |\n| Closing / CTA     | centered + CTA             | centered + CTA                 | centered + CTA           |\n\n`pad-x` holds on the short edge; re-step display above the 1.4cqw floor. The diagonal cover panel\nbecomes a top/bottom band on 9:16. Numerals stay Latin Arabic digits in CJK builds.\n\n## Approved Entities\n\nNo real customers, logos, or vendors are defined in the source — render any such mark as a\nplaceholder. Figures, metrics, and quotes are content; the system supplies cream + cobalt + grays.\n\n## Numerals & Claims (hard rule)\n\nNever invent figures, financials, percentages, or dates at frame scale. Render slots as `— figure —`,\n`{metric}`, `+NN%`, `↑ —`. Metric cards, bar values, and stat cells especially carry placeholders\nuntil the script supplies them. Directional chips require a real comparison from the script.\n\n## Pre-Render Self-Audit\n\n- **Squint** — one near-black headline or cobalt numeral dominates per frame.\n- **Silence** — content frames balanced, not crowded; only the dashboard runs dense.\n- **Single accent** — cobalt only; headlines near-black; positive/negative inline only.\n- **Type** — Space Grotesk headings −0.02em near-black, cobalt eyebrows 0.08em + numerals; Inter body muted line 1.6; ≥1.4cqw floor.\n- **Depth** — tinted cards (no shadow), soft rounded corners, 20% cobalt borders; no square content corners.\n- **Anchor** — left on cover/dashboard/split, centered on quote/closer; atmosphere on cover/closing only.\n- **Fabrication** — every numeral traces to the script, else placeholder.\n\n## Known Gaps\n\n- **Motion intentionally out of scope.** frame.md specifies composition only; the source's 500ms translateX transitions + bar-fill animations are deck mechanics.\n- **Space Grotesk + Inter via Google Fonts.** CJK pairing (Noto Sans SC 700 display / Noto Serif SC 400 body) carries over; the eyebrow's uppercase+tracking signal weakens in CJK — pair it with the accent-line.\n- **9:16 / 1:1 are guidance**; verify the floor and that the diagonal panel reflows to a band.\n- Diagonal panel (clip-path), dot grid, concentric rings, and bars are CSS-only; no external imagery is required.\n",
+  "design_md": null,
+  "origin": "custom"
+}
