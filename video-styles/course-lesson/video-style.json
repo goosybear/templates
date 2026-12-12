@@ -1,0 +1,118 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Course lesson",
+  "summary": "A full class filmed as it happens: long takes that follow the teacher, title cards and no music.",
+  "pick_when": "a full-length lesson or lecture, where the teaching itself is the content and nothing should hurry it",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "speaker",
+          "fraction": 1,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 105,
+      "range_s": null,
+      "min_s": 2,
+      "cut_on": null,
+      "silence_trim": "off"
+    },
+    "hook": {
+      "window_s": 8,
+      "pattern": "an intro card and a title card naming the course and lesson, then the room",
+      "title_card": {
+        "shown": true,
+        "position": "middle"
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "bottom",
+      "case": "as_spoken",
+      "weight": "regular",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 2,
+        "sources": []
+      },
+      "overlays": []
+    },
+    "transitions": {
+      "set": [
+        "hard cut",
+        "fade to black"
+      ],
+      "frequency": "rare"
+    },
+    "sound": {
+      "music": {
+        "on": false,
+        "level": null
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 4,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "long takes that follow the teacher, pauses left in",
+        "a title card sets out the lesson before it starts"
+      ],
+      "vary": [
+        {
+          "axis": "the board",
+          "options": [
+            "a whiteboard",
+            "slides"
+          ]
+        },
+        {
+          "axis": "the camera",
+          "options": [
+            "follows the teacher",
+            "fixed on the front of the room"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "kinetic",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}

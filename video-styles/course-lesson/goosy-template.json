@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "course-lesson",
+  "version": "1.0.0",
+  "description": "A full class filmed as it happens: long takes that follow the teacher, title cards and no music.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:course-lesson"
+    ]
+  }
+}
