@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_look",
+  "name": "daisy-days",
+  "version": "1.0.0",
+  "description": "Cheerful picture-book — 3px charcoal outlines, 6/4px hard offset shadows (no blur), nine sunny-garden pastels (cream + turquoise/soft-pink/butter/mint/lavender/peach/sky + coral accent), Fredoka One + Quicksand, generous radii (20–50px), hand-drawn SVG ornament layer (daisies/stars/suns/clouds/rainbows)",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
