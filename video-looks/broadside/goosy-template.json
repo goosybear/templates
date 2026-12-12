@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_look",
+  "name": "broadside",
+  "version": "1.0.0",
+  "description": "Protest-poster system — two-register flat plane (ink-black / fire-orange), massive lowercase Barlow 900 treated as graphic primitive, IBM Plex Mono chrome (uppercase, 0.14em), fire-orange sole accent, 1px hairlines, sharp corners, no shadow",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
