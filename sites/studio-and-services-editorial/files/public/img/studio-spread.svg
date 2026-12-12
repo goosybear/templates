@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-hidden="true" focusable="false">
+  <rect width="1200" height="620" fill="#f5f5f5"/>
+  <rect x="64" y="64" width="470" height="300" rx="10" fill="#ffffff"/>
+  <text x="104" y="205" font-family="Inter, system-ui, sans-serif" font-size="86" font-weight="600" letter-spacing="-4" fill="#171717">Oxbow</text>
+  <rect x="104" y="240" width="220" height="4" fill="#ff4400"/>
+  <text x="104" y="286" font-family="ui-monospace, monospace" font-size="15" letter-spacing="2" fill="#737373">IDENTITY SYSTEM</text>
+  <g>
+    <rect x="566" y="64" width="140" height="140" rx="10" fill="#171717"/>
+    <rect x="722" y="64" width="140" height="140" rx="10" fill="#ff4400"/>
+    <rect x="878" y="64" width="140" height="140" rx="10" fill="#e5e5e5"/>
+    <rect x="1034" y="64" width="102" height="140" rx="10" fill="#ffffff"/>
+  </g>
+  <g>
+    <rect x="566" y="224" width="570" height="140" rx="10" fill="#ffffff"/>
+    <rect x="606" y="264" width="330" height="14" rx="7" fill="#171717" opacity="0.8"/>
+    <rect x="606" y="292" width="430" height="10" rx="5" fill="#737373" opacity="0.5"/>
+    <rect x="606" y="316" width="380" height="10" rx="5" fill="#737373" opacity="0.5"/>
+  </g>
+  <g>
+    <rect x="64" y="396" width="342" height="160" rx="10" fill="#171717"/>
+    <circle cx="150" cy="476" r="42" fill="none" stroke="#ff4400" stroke-width="7"/>
+    <rect x="216" y="458" width="140" height="12" rx="6" fill="#ffffff" opacity="0.85"/>
+    <rect x="216" y="482" width="96" height="10" rx="5" fill="#ffffff" opacity="0.4"/>
+  </g>
+  <g>
+    <rect x="438" y="396" width="342" height="160" rx="10" fill="#ffffff"/>
+    <rect x="478" y="436" width="180" height="16" rx="8" fill="#171717" opacity="0.85"/>
+    <rect x="478" y="468" width="262" height="9" rx="4.5" fill="#737373" opacity="0.45"/>
+    <rect x="478" y="490" width="230" height="9" rx="4.5" fill="#737373" opacity="0.45"/>
+    <rect x="478" y="512" width="198" height="9" rx="4.5" fill="#737373" opacity="0.45"/>
+  </g>
+  <rect x="812" y="396" width="324" height="160" rx="10" fill="#ff4400"/>
+  <text x="852" y="500" font-family="Inter, system-ui, sans-serif" font-size="64" font-weight="600" letter-spacing="-3" fill="#ffffff">&amp;</text>
+</svg>

@@ -1,0 +1,44 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  stats: { value: string; label: string; note?: string }[];
+}
+
+const { heading, intro, stats } = Astro.props;
+---
+
+<section class="block block--rule ledger">
+  <div class="shell">
+    {(heading || intro) && (
+      <div class="block__head">
+        {heading && <h2 class="title">{heading}</h2>}
+        {intro && <p class="lede">{intro}</p>}
+      </div>
+    )}
+    <dl class="ledger__grid">
+      {stats.map((stat) => (
+        <div class="ledger__cell">
+          <dd class="ledger__value">{stat.value}</dd>
+          <dt class="ledger__label">{stat.label}</dt>
+          {stat.note && <dd class="ledger__note">{stat.note}</dd>}
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .ledger { padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .ledger__grid { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--t-hairline); }
+  @media (min-width: 720px) { .ledger__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .ledger__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .ledger__cell { padding: 2rem 0 2rem 1.5rem; border-bottom: 1px solid var(--t-hairline); border-left: 1px solid var(--t-hairline); }
+  @media (max-width: 719px) { .ledger__cell { border-left: 0; padding-left: 0; } }
+  .ledger__value {
+    margin: 0; color: var(--heading);
+    font-size: clamp(2.25rem, 5vw, 3.25rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1;
+  }
+  .ledger__label { margin: 0.75rem 0 0; color: var(--heading); font-size: 0.9375rem; font-weight: 500; }
+  .ledger__note { margin: 0.25rem 0 0; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+</style>

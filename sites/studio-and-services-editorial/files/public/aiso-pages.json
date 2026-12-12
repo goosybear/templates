@@ -1,0 +1,22 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "Oxbow & Field — brand, identity and the site that carries it",
+      "description": "A four-person studio in Bristol working on identity, naming and the websites that have to carry them. Six projects a year, each one finished.",
+      "ogImageUrl": "https://templates.goosybear.ai/__og/home.png",
+      "markdownPath": "index.md",
+      "sectionKinds": [
+        "hero",
+        "stats-strip",
+        "features",
+        "gallery",
+        "content-split",
+        "testimonials",
+        "contact",
+        "cta-band",
+        "footer"
+      ]
+    }
+  ]
+}

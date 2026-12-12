@@ -1,0 +1,31 @@
+---
+import "../styles/theme.css";
+import site from "../data/site.json";
+import SiteHead from "../components/SiteHead.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+export interface Props {
+  route: string;
+}
+
+const { route } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <SiteHead route={route} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader siteName={site.siteName} nav={site.nav} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter siteName={site.siteName} tagline={site.tagline} />
+  </body>
+</html>

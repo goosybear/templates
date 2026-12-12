@@ -1,0 +1,41 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  items: { title: string; body: string }[];
+}
+
+const { heading, intro, items } = Astro.props;
+---
+
+<section class="block block--rule" id="services">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <ol class="index" role="list">
+      {items.map((item, position) => (
+        <li class="index__row">
+          <span class="index__number" aria-hidden="true">{String(position + 1).padStart(2, "0")}</span>
+          <h3 class="index__title">{item.title}</h3>
+          <p class="index__body">{item.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .index { list-style: none; margin: 0; padding: 0; }
+  .index__row {
+    display: grid; gap: 0.5rem 2rem; align-items: baseline;
+    padding-block: 2rem; border-top: 1px solid var(--t-hairline);
+    transition: padding-inline-start 220ms ease;
+  }
+  .index__row:hover { padding-inline-start: 0.75rem; }
+  @media (min-width: 900px) { .index__row { grid-template-columns: 4rem 1fr 1.2fr; gap: 3rem; } }
+  .index__number { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--t-accent); }
+  .index__title { margin: 0; color: var(--heading); font-size: clamp(1.25rem, 2.2vw, 1.625rem); font-weight: 600; letter-spacing: -0.03em; }
+  .index__body { margin: 0; }
+</style>

@@ -1,0 +1,43 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  details: { label: string; value: string; href?: string }[];
+  note?: string;
+}
+
+const { heading, intro, details, note } = Astro.props;
+---
+
+<section class="block block--rule" id="contact">
+  <div class="shell card">
+    <div class="card__copy">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+      {note && <p class="card__note">{note}</p>}
+    </div>
+    <dl class="card__details">
+      {details.map((detail) => (
+        <div class="card__row">
+          <dt class="card__label">{detail.label}</dt>
+          <dd class="card__value">
+            {detail.href ? <a class="card__link" href={detail.href}>{detail.value}</a> : detail.value}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .card { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .card { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+  .card__note { margin: 1.5rem 0 0; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card__details { margin: 0; }
+  .card__row { display: grid; gap: 0.25rem; padding-block: 1.25rem; border-top: 1px solid var(--t-hairline); }
+  @media (min-width: 560px) { .card__row { grid-template-columns: 10rem 1fr; gap: 1.5rem; align-items: baseline; } }
+  .card__label { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card__value { margin: 0; color: var(--heading); font-size: 1.0625rem; }
+  .card__link { border-bottom: 1px solid var(--t-accent); }
+  .card__link:hover { color: var(--t-accent); }
+</style>

@@ -1,0 +1,179 @@
+{
+  "siteName": "Oxbow & Field",
+  "tagline": "A small studio that makes brands legible.",
+  "whatWeDo": "An agency site: the statement, the numbers, the services index, selected work, the way of working, the voices, the contact card and a closing band.",
+  "brand": {
+    "primaryColor": "#171717",
+    "accentColor": "#ff4400",
+    "inkColor": "#171717",
+    "surfaceColor": "#ffffff",
+    "radius": "0.625rem",
+    "typeScale": { "baseRem": 1, "ratio": 1.25 }
+  },
+  "nav": [
+    { "label": "Work", "href": "#work" },
+    { "label": "Services", "href": "#services" },
+    { "label": "Contact", "href": "#contact" }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "title": "Oxbow & Field — brand, identity and the site that carries it",
+      "description": "A four-person studio in Bristol working on identity, naming and the websites that have to carry them. Six projects a year, each one finished.",
+      "sections": [
+        {
+          "kind": "hero",
+          "eyebrow": "Identity · Naming · Web",
+          "headline": "We make brands legible, then we build the thing that carries them.",
+          "subheadline": "A four-person studio taking six projects a year. Every one of them is finished, launched and still standing when we photograph it.",
+          "cta": { "label": "Start a project", "href": "#contact" },
+          "secondaryCta": { "label": "See the work", "href": "#work" },
+          "image": {
+            "slotId": "studio-spread",
+            "alt": "A spread of identity work: a wordmark, a colour system and three printed applications"
+          }
+        },
+        {
+          "kind": "stats-strip",
+          "stats": [
+            { "value": "6", "label": "Projects a year", "note": "By choice" },
+            { "value": "11", "label": "Years running", "note": "Since 2015" },
+            { "value": "4", "label": "People", "note": "No contractors" },
+            { "value": "9 wks", "label": "Median project", "note": "Brief to launch" }
+          ]
+        },
+        {
+          "kind": "features",
+          "heading": "What we do, and what we will not.",
+          "intro": "Four services. We do not run campaigns, we do not do SEO retainers, and we will tell you when the thing you need is not us.",
+          "items": [
+            {
+              "title": "Brand identity",
+              "body": "The wordmark, the system around it, and a set of rules short enough that your team will actually follow them. Delivered as working files, not a 90-page PDF."
+            },
+            {
+              "title": "Naming",
+              "body": "A name, the reasons it works, the trademark screen and the domain. We deliver three candidates and defend all three, rather than forty and a shrug."
+            },
+            {
+              "title": "Websites",
+              "body": "Design and build, on a stack your own developers can take over on the day we hand it across. No proprietary CMS, no lock-in, no monthly fee to us."
+            },
+            {
+              "title": "Editorial systems",
+              "body": "For companies that publish: the type scale, the templates and the rules that keep a hundred pages looking like one publication."
+            }
+          ]
+        },
+        {
+          "kind": "gallery",
+          "heading": "Selected work",
+          "intro": "Six recent projects. Replace these with your own, and keep the captions short — the picture is the argument.",
+          "images": [
+            { "image": { "slotId": "work-meridian", "alt": "A wordmark and colour system for a research institute" }, "caption": "Meridian Institute — identity, 2026" },
+            { "image": { "slotId": "work-halloway", "alt": "Packaging and labels for a drinks company" }, "caption": "Halloway — identity and packaging" },
+            { "image": { "slotId": "work-tessera", "alt": "A publication grid and type scale" }, "caption": "Tessera — editorial system" },
+            { "image": { "slotId": "work-brightpath", "alt": "A website in three states on a desktop frame" }, "caption": "Brightpath — naming and web" },
+            { "image": { "slotId": "work-kestrel", "alt": "A signage system in situ" }, "caption": "Kestrel Yard — wayfinding" },
+            { "image": { "slotId": "work-orrery", "alt": "An icon set and app screens" }, "caption": "Orrery — product identity" }
+          ]
+        },
+        {
+          "kind": "content-split",
+          "eyebrow": "The way of working",
+          "heading": "Four weeks of looking, five weeks of making, and no surprises in either.",
+          "body": [
+            "We start with a fixed-fee discovery: interviews, an audit, and a written position you either agree with or do not. It ends with a document, not a mood board, and you own it whether or not we carry on.",
+            "The making half is weekly. You see work every Thursday, in the state it is actually in, and you say what you think while it is still cheap to change.",
+            "There is no presentation at the end with a big reveal. By then you have seen everything twice."
+          ],
+          "image": {
+            "slotId": "studio-process",
+            "alt": "A wall of pinned printouts showing a project progressing across nine weeks"
+          },
+          "cta": { "label": "Read the full process", "href": "/" },
+          "mediaSide": "end"
+        },
+        {
+          "kind": "testimonials",
+          "heading": "What clients say when we are not in the room.",
+          "items": [
+            {
+              "quote": "The discovery document was worth the whole fee. We would have made three expensive decisions differently without it.",
+              "attribution": "Rowan Metcalfe",
+              "role": "Meridian Institute"
+            },
+            {
+              "quote": "They talked us out of a rebrand and into fixing our type system instead. That cost them money and earned them the next two projects.",
+              "attribution": "Ines Baptista",
+              "role": "Tessera"
+            },
+            {
+              "quote": "Our developers took over the site on handover day without a single question. I have never had that happen before.",
+              "attribution": "Callum Reeve",
+              "role": "Brightpath"
+            }
+          ]
+        },
+        {
+          "kind": "contact",
+          "heading": "Tell us what you are making.",
+          "intro": "One email with what it is, roughly when, and roughly what you can spend. We answer every one within two working days, including the answers that are no.",
+          "details": [
+            { "label": "Email", "value": "hello@example.com", "href": "mailto:hello@example.com" },
+            { "label": "Studio", "value": "12 Old Market Street, Bristol" },
+            { "label": "Next availability", "value": "Two project slots, spring" },
+            { "label": "Typical range", "value": "£18,000 – £60,000" }
+          ],
+          "note": "Replace every detail on this card with your own before publishing."
+        },
+        {
+          "kind": "cta-band",
+          "headline": "Six projects a year. Two slots left.",
+          "body": "If the timing is wrong we will say so and tell you who else to ask.",
+          "cta": { "label": "Start a project", "href": "#contact" },
+          "secondaryCta": { "label": "See the work", "href": "#work" }
+        },
+        {
+          "kind": "footer",
+          "heading": "Oxbow & Field",
+          "columns": [
+            {
+              "heading": "Studio",
+              "links": [
+                { "label": "Work", "href": "#work" },
+                { "label": "Services", "href": "#services" },
+                { "label": "Contact", "href": "#contact" }
+              ]
+            },
+            {
+              "heading": "Practice",
+              "links": [
+                { "label": "Process", "href": "/" },
+                { "label": "Writing", "href": "/" },
+                { "label": "Careers", "href": "/" }
+              ]
+            },
+            {
+              "heading": "Elsewhere",
+              "links": [
+                { "label": "Instagram", "href": "/" },
+                { "label": "LinkedIn", "href": "/" },
+                { "label": "Newsletter", "href": "/" }
+              ]
+            },
+            {
+              "heading": "Legal",
+              "links": [
+                { "label": "Terms", "href": "/" },
+                { "label": "Privacy", "href": "/" },
+                { "label": "Cookies", "href": "/" }
+              ]
+            }
+          ],
+          "note": "Replace this notice and the company details with your own before the site goes live."
+        }
+      ]
+    }
+  ]
+}

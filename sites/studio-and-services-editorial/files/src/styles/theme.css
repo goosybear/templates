@@ -1,0 +1,258 @@
+/* THE DERIVED TOKENS FIRST — this import is the whole reason a Brand Kit
+   rebind reaches the page. `tokens.css` is written by the platform's derived
+   pass from the content model's `brand` block and REWRITTEN on every source
+   write, so the bound values arrive from the member's kit rather than from
+   whoever conformed this template. Everything after it is DERIVED FROM THEM:
+   there is no second palette in this file, and the template's authored colours
+   survive only as the `var(…, …)` FALLBACKS — what a preview with no derived
+   tokens renders, and what the design was drawn in. */
+@import "./tokens.css";
+
+/* Oxbow's oklch ladder, read from src/styles/global.css
+   (michael-andreuzza/oxbow @ 26dca64, MIT) and converted to hex so the four
+   Brand Kit tokens are the only colours the page has. Near-black ink, one hot
+   accent, rules rather than cards, tabular figures everywhere. */
+:root {
+  /* ── the bound tokens, aliased to the names this sheet reads ──
+     `tokens.css` emits the shadcn vocabulary, so ink and surface arrive as
+     `--foreground` / `--background` and the two neutrals as `--muted` /
+     `--border`. Aliasing once here, rather than spelling the fallback at every
+     use, keeps one place to look when a token moves — and the `--t-` prefix
+     keeps this sheet from shadowing a name `tokens.css` owns, which would be a
+     `var()` cycle. */
+  --t-primary: var(--primary, #171717);
+  --t-accent: var(--accent, #ff4400);
+  --t-ink: var(--foreground, #171717);
+  --t-surface: var(--background, #ffffff);
+  --t-muted: var(--muted, #737373);
+  --t-hairline: var(--border, #e5e5e5);
+  --t-radius: var(--radius, 0.625rem);
+
+  /* ── the ON-tokens, BOUND ──
+     `tokens.css` emits `--primary-foreground` from the brand's surface colour
+     precisely for text that sits ON a brand-coloured surface, and the pair of
+     ink — the colour that reads on the near-black slab — is the surface itself.
+     This page inverts a whole section against ink, so the literal that used to
+     sit there would erase the closing headline for any member who binds a dark
+     brand, the bind `tailcast-dark-saas` already proves the platform carries. */
+  --t-on-primary: var(--primary-foreground, #ffffff);
+  --t-on-ink: var(--t-surface);
+
+  /* ── the ladder, DERIVED ── one tinted ground, four per cent of ink. */
+  --heading: var(--t-ink);
+  --tint: color-mix(in srgb, var(--t-ink) 4%, var(--t-surface));
+  --shell: 76rem;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono:
+    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--t-surface);
+  color: var(--t-muted);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--t-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 60;
+  background: var(--t-ink);
+  color: var(--t-surface);
+  padding: 0.75rem 1rem;
+  border-radius: var(--t-radius);
+}
+
+.shell {
+  width: min(100% - 2.5rem, var(--shell));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0 0 1.25rem;
+  color: var(--t-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.display,
+.title {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.display {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+}
+.title {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  line-height: 1.1;
+}
+.lede {
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
+  max-width: 54ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.6875rem 1.375rem;
+  border-radius: var(--t-radius);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.btn--solid {
+  background: var(--t-ink);
+  color: var(--t-surface);
+}
+.btn--solid:hover {
+  background: var(--t-accent);
+}
+.btn--line {
+  border: 1px solid var(--t-hairline);
+  color: var(--heading);
+}
+.btn--line:hover {
+  border-color: var(--t-ink);
+}
+
+.block {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+}
+.block--tint {
+  background: var(--tint);
+}
+.block--rule {
+  border-top: 1px solid var(--t-hairline);
+}
+.block__head {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+@media (min-width: 900px) {
+  .block__head {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+  .block__head .lede {
+    margin: 0;
+  }
+}
+
+.header {
+  border-bottom: 1px solid var(--t-hairline);
+  background: var(--t-surface);
+}
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  padding-block: 1rem;
+}
+.header__brand {
+  color: var(--heading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.header__nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav a:hover {
+  color: var(--t-accent);
+}
+
+.footer {
+  border-top: 1px solid var(--t-hairline);
+  padding-block: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  justify-content: space-between;
+}
+.footer p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,33 @@
+---
+export interface Props {
+  headline: string;
+  body?: string;
+  cta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const { headline, body, cta, secondaryCta } = Astro.props;
+---
+
+<section class="block slab">
+  <div class="shell slab__inner">
+    <h2 class="title slab__title">{headline}</h2>
+    {body && <p class="slab__body">{body}</p>}
+    <div class="slab__actions">
+      <a class="btn slab__cta" href={cta.href}>{cta.label}</a>
+      {secondaryCta && <a class="btn slab__ghost" href={secondaryCta.href}>{secondaryCta.label}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .slab { background: var(--t-ink); color: color-mix(in srgb, var(--t-on-ink) 62%, transparent); }
+  .slab__inner { max-width: 48rem; }
+  .slab__title { color: var(--t-on-ink); font-size: clamp(2rem, 4.5vw, 3.25rem); }
+  .slab__body { margin: 1.5rem 0 0; max-width: 46ch; }
+  .slab__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+  .slab__cta { background: var(--t-accent); color: var(--t-on-primary); }
+  .slab__cta:hover { background: var(--t-on-ink); color: var(--t-ink); }
+  .slab__ghost { border: 1px solid color-mix(in srgb, var(--t-on-ink) 28%, transparent); color: var(--t-on-ink); }
+  .slab__ghost:hover { border-color: var(--t-on-ink); }
+</style>

@@ -1,0 +1,31 @@
+{
+  "format": "goosy.site/1",
+  "category": "agency",
+  "tags": [
+    "agency",
+    "studio",
+    "services",
+    "portfolio",
+    "editorial",
+    "monochrome",
+    "astro"
+  ],
+  "params_schema": {
+    "slots": [
+      "brand",
+      "studio-spread",
+      "work-meridian",
+      "work-halloway",
+      "work-tessera",
+      "work-brightpath",
+      "work-kestrel",
+      "work-orrery",
+      "studio-process"
+    ]
+  },
+  "spdx_id": "MIT",
+  "upstream_repo": "https://github.com/michael-andreuzza/oxbow",
+  "upstream_commit": "26dca641b305a5ee93f57e57a1888a3807c0c273",
+  "license_file_path": "vendor/pages-templates/oxbow-agency-studio/LICENSE.md",
+  "attribution": "Design vendored from Oxbow (https://github.com/michael-andreuzza/oxbow), MIT © 2025 Unwrapped."
+}
