@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_look",
+  "name": "dimensional",
+  "version": "1.0.0",
+  "description": "Bright seamless stage — one near-white floor that fades into fog of its own colour (no wall, no room, no prop), clean white forms with volume, a 1px ink line on every edge and real soft shadows from one key light above-left, slate for secondary parts, one teal accent per moment, Inter 700 words top-left over the stage, a camera that moves in every shot (three.js)",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
