@@ -1,0 +1,157 @@
+{
+  "format": "goosy.video_look/1",
+  "look": "Cheerful picture-book — 3px charcoal outlines, 6/4px hard offset shadows (no blur), nine sunny-garden pastels (cream + turquoise/soft-pink/butter/mint/lavender/peach/sky + coral accent), Fredoka One + Quicksand, generous radii (20–50px), hand-drawn SVG ornament layer (daisies/stars/suns/clouds/rainbows)",
+  "pick_when": "playful / childlike / sticker-sheet kawaii; a product that wants warmth and whimsy",
+  "spec": {
+    "colors": {
+      "sky": "#A8D8F0",
+      "mint": "#A8E6CF",
+      "coral": "#F8635F",
+      "cream": "#F5F0E6",
+      "peach": "#FFCBA4",
+      "white": "#FFFFFF",
+      "butter": "#FDE68A",
+      "lavender": "#D4A5E8",
+      "soft-pink": "#F7C8D4",
+      "text-dark": "#2D2D2D",
+      "turquoise": "#7ECDC0",
+      "text-muted": "#6B6B6B"
+    },
+    "borders": {
+      "thin": "2px solid text-dark",
+      "primary": "3px solid text-dark"
+    },
+    "shadows": {
+      "small": "4px 4px 0 text-dark",
+      "default": "6px 6px 0 text-dark",
+      "text-headline": "3px 3px 0 text-dark",
+      "text-headline-soft": "3px 3px 0 rgba(0,0,0,0.2)"
+    },
+    "typography": {
+      "body": {
+        "cqw": 0.95,
+        "weight": 500,
+        "fontFamily": "Quicksand",
+        "lineHeight": 1.6
+      },
+      "meta": {
+        "cqw": 0.78,
+        "weight": 600,
+        "fontFamily": "Quicksand",
+        "lineHeight": 1.45
+      },
+      "badge": {
+        "cqw": 0.9,
+        "tracking": "0.02em",
+        "fontFamily": "Fredoka One"
+      },
+      "quote": {
+        "cqw": 2.6,
+        "fontFamily": "Fredoka One",
+        "lineHeight": 1.35
+      },
+      "title": {
+        "cqw": 3,
+        "tracking": "0.02em",
+        "fontFamily": "Fredoka One",
+        "lineHeight": 1.15
+      },
+      "display": {
+        "cqw": 6.5,
+        "tracking": "0.02em",
+        "fontFamily": "Fredoka One",
+        "lineHeight": 1.1
+      },
+      "headline": {
+        "cqw": 4.5,
+        "tracking": "0.02em",
+        "fontFamily": "Fredoka One",
+        "lineHeight": 1.1
+      },
+      "subtitle": {
+        "cqw": 1.8,
+        "tracking": "0.02em",
+        "fontFamily": "Fredoka One",
+        "lineHeight": 1.2
+      },
+      "body-strong": {
+        "cqw": 0.95,
+        "weight": 600,
+        "fontFamily": "Quicksand",
+        "lineHeight": 1.5
+      },
+      "label-display": {
+        "cqw": 1.3,
+        "tracking": "0.02em",
+        "fontFamily": "Fredoka One",
+        "lineHeight": 1.3
+      }
+    },
+    "spacing": {
+      "radius": "20px",
+      "pad-slide": "3cqw",
+      "radius-lg": "28px",
+      "radius-pill": "50px",
+      "radius-round": "50%"
+    },
+    "components": {
+      "card": {
+        "border": "3px solid {colors.text-dark}",
+        "shadow": "6px 6px 0 {colors.text-dark}",
+        "rounded": "{spacing.radius} (28px featured)",
+        "description": "The universal container; white-on-pastel is standard.",
+        "backgroundColor": "{colors.white}"
+      },
+      "ornament": {
+        "type": "hand-drawn SVG (daisy, star, sun, cloud, rainbow)",
+        "stroke": "2.1px {colors.text-dark}",
+        "placement": "z-index:1 behind content (z-index:2), cropping past the frame edge",
+        "description": "3–7 per frame, clustered at corners/edges."
+      },
+      "badge-pill": {
+        "border": "3px solid {colors.text-dark}",
+        "shadow": "4px 4px 0 {colors.text-dark}",
+        "rounded": "{spacing.radius-pill}",
+        "typography": "{typography.badge}",
+        "description": "Section tag. white-space:nowrap.",
+        "backgroundColor": "{colors.butter}"
+      },
+      "bullet-dot": {
+        "size": "20px (::before, 4px from line top)",
+        "border": "2px solid {colors.text-dark}",
+        "rounded": "50%",
+        "description": "Lists never use glyph bullets.",
+        "backgroundColor": "{colors.butter}"
+      },
+      "quote-mark": {
+        "color": "{colors.soft-pink} (charcoal stroke)",
+        "typography": "oversized Fredoka quote glyph",
+        "description": "Above a quote body."
+      },
+      "circle-marker": {
+        "size": "bullet 20 / icon 44 / dot 48 / step 90",
+        "border": "3px solid {colors.text-dark}",
+        "rounded": "50%",
+        "textColor": "{colors.white} (dark on butter)",
+        "typography": "Fredoka numeral",
+        "description": "Steps carry a small shadow.",
+        "backgroundColor": "any pastel"
+      },
+      "framed-header": {
+        "border": "3px solid {colors.text-dark} (one continuous)",
+        "shadow": "6px 6px 0 {colors.text-dark}",
+        "rounded": "{spacing.radius-lg}",
+        "description": "Pastel header strip flush above a white body — one unit, one shadow.",
+        "backgroundColor": "pastel cap + {colors.white} body"
+      },
+      "text-headline-shadow": {
+        "shadow": "3px 3px 0 {colors.text-dark} (soft 20% variant on pink/mint)",
+        "appliesTo": "Fredoka headlines on saturated surfaces (cream headlines sit flat)",
+        "description": "Makes the headline read 'outlined' like the shapes."
+      }
+    }
+  },
+  "prose": "# Daisy Days — Frame (video / frame layer)\n\n## Overview\n\nDaisy Days at frame scale is a **cheerful, childlike system** — picture-book illustration meets\nsticker-sheet kawaii. Every shape carries a **3px charcoal outline**, every elevated element a\n**solid hard offset shadow** (no blur), every surface a sunny-garden pastel. The voice is one\npairing: **Fredoka One** (chunky rounded, single weight) for every headline, **Quicksand** for\nevery body and meta line. The signature is the **hand-drawn SVG ornament layer** — daisies, stars,\nsuns, clouds, rainbows clustering at corners and cropping past the edge.\n\nThe palette is **multi-pastel with one warm pop**: cream canvas, seven pastel surfaces, and\n`{colors.coral}` reserved for small high-attention markers only. Headlines on a saturated surface\nget a 3px charcoal text-shadow (so they read \"outlined\" like the shapes) and switch to white;\nheadlines on cream sit flat in charcoal. Depth is 2D and graphic — thick outline + hard offset =\nsticker-on-paper.\n\n**Key characteristics at frame scale:**\n\n- **Cream default + rotating pastel surfaces**; `{colors.coral}` is a marker accent, never a surface.\n- **Fredoka One** headlines + **Quicksand 500/600** body — strict by role, never crossed.\n- **3px charcoal outline + hard offset shadow** (6/4px, zero blur) on every elevated shape.\n- **Generous radii** — 20px cards, 28px featured, pill badges, full-circle markers; no square corners.\n- **Headline text-shadow on saturated surfaces** (white text); flat charcoal on cream.\n- **Dot bullets** (outlined butter discs, never glyphs) + a **3–7 ornament wreath** per frame.\n\n## The Frame\n\n### Frame Craft Bar\n\nThree eyeball tests gate every frame before any structural check:\n\n- **Squint** — one Fredoka headline or content card dominates at 3–6× its neighbor.\n- **Silence** — **one content container per frame** surrounded by an ornament wreath; the **info-card grid is the one dense exception**. Empty corners read as broken.\n- **Restraint** — cream or **one** pastel surface; coral is a small-marker accent (never a surface); charcoal borders + hard offset shadows only; no ninth color.\n- **Reference** — aim at a **children's picture-book / sticker-sheet kawaii zine**; failure looks like a **flat, square-cornered, blurred-shadow corporate slide**.\n\n- **Primary:** 1920×1080 (16:9). Display authored in **`cqw`** (`px ÷ 1920 × 100 = cqw`).\n- **Vertical:** 1080×1920 (9:16). **Square:** 1080×1080 (1:1).\n- **Safe area:** `pad-slide` ~3cqw; ornaments deliberately bleed past the edge.\n\n**The container law (load-bearing).** Every frame ground sets `container-type: size`; ALL\nframe-relative units are `cqw`/`cqh` against it — never `vw`. Borders stay 3px/2px; radii stay\n20/28/50px; shadow offsets scale in `cqw` so the sticker offset holds proportionally.\n\n## Colors\n\nTokens identical to the source. Default ground `{colors.cream}`; rotate saturated pastels\n(turquoise / soft-pink / butter / mint / lavender / peach / sky) for tonal mood. **Cards are white**\non any surface. **Borders + shadows are always `{colors.text-dark}` charcoal** — never colored,\nnever blurred, never `rgba` (save the soft text-shadow variant). `{colors.coral}` is the lone\nhigh-saturation accent — small markers (step circles, dots, headers) **only**, never a surface.\nBody is charcoal/muted; pastels carry **no semantic meaning**. No ninth color.\n\n## Typography\n\nTwo ramps. The **reading ramp** (Quicksand 500 body 0.95cqw, 600 emphasis, meta) carries copy; the\n**display ramp** (Fredoka One `label-display` 1.3cqw → `display` 6.5cqw, single weight) carries\nevery headline, title, quote, and marker numeral.\n\n- **Legibility floor:** any load-bearing line ≥ **1.4cqw**; meta is chrome only.\n- **Fit-to-measure:** size the headline to its length. Cap the block at **≤ 78cqw**; ≤3 words → `display`; 4–6 → `headline`; 7+ → `title`.\n- **Fredoka One for all display, Quicksand for all body — never crossed.** Fredoka is single-weight (no italic, no underline, no alt weights); Quicksand stays 500/600/700. Fredoka tracking 0.02em; Quicksand body never uppercase.\n\n## Depth & Surface\n\n2D graphic depth — hard offset shadow, solid charcoal, zero blur, bottom-right:\n\n- **`shadows.default` 6px** cards, frames, badges, chart containers.\n- **`shadows.small` 4px** small cards, step circles, avatars.\n- **Text-headline shadow** — 3px charcoal on Fredoka headlines over saturated surfaces (20% soft variant on pink/mint); cream headlines flat.\n- **Outline + offset** together are the sticker-on-paper signature.\n\n**Ceiling:** no blurred shadow, no `rgba` (except the soft text-shadow), no gradient, no glow; an element either casts a hard charcoal offset or none.\n\n## Shapes\n\n- **20px** cards, **28px** featured, **50px** pill (badges, counter), **50%** all circles, **4px** legend swatch. Zero square corners — every region is rounded.\n\n## Components\n\n- **card / framed-header** — the white-fill bordered containers (one shadow). **badge-pill** — butter section tag.\n- **circle-marker** family (bullet 20 / icon 44 / dot 48 / step 90) + **bullet-dot** — outlined pastel discs, Fredoka numerals.\n- **ornament** — the hand-drawn SVG sticker layer (3–7 per frame). **quote-mark** — soft-pink Fredoka anchor. **text-headline-shadow** — the on-color headline treatment.\n\n## Frame Treatments\n\n> Recipe: ground · container · composes · focal · chrome · accent · silence · Fixed/Free · density.\n> One content container per frame + a 3–7 ornament wreath; empty corners read as broken.\n\n### 1 · Cover (identity · move: ornament wreath · saturated · centered)\n\n**Ground** a saturated pastel (e.g. `{colors.turquoise}`). **Composes** badge-pill, display, body sub, 3–7 ornaments, counter. **Focal** a 1–2 line Fredoka `display` in **white with the 3px charcoal text-shadow**, centered, under a butter badge-pill. **Chrome** counter pill. **Accent** the ornament wreath (daisies + stars at corners, cropping past edges). **Silence** content centered; ornaments fill the edges. **Fixed** text-shadow on color, 3px outlines, charcoal shadows. **Free** surface color, ornament mix/positions, copy. **Density** full-but-not-crowded.\n\n### 2 · Info Cards (catalog · move: 3-up white cards · cream · the dense frame)\n\n**Ground** `{colors.cream}`, `pad-slide`. **Composes** headline (flat charcoal), 3× card (circle-icon + Fredoka title + Quicksand body), a couple ornaments. **Focal** three white 3px-bordered cards with 6px shadows. **Chrome** flat headline. **Accent** the pastel circle-icons (rotate turquoise/coral/lavender). **Silence** tight — the density exception (fewer ornaments here). **Fixed** white cards, 3px + 6px, 20px radius. **Free** card content, icon hues. **Density** dense-exception.\n\n### 3 · Process Steps (sequence · move: rotating circle markers · peach · centered)\n\n**Ground** `{colors.peach}` (or another pastel). **Composes** headline (white + text-shadow), 3–4 step circles + `→` arrows, ornaments. **Focal** a row of 90px outlined step circles, fills **rotating coral → mint → sky → lavender**, Fredoka white numerals, linked by Fredoka arrows. **Chrome** white headline with text-shadow. **Accent** the rotating circle fills. **Silence** moderate. **Fixed** 3px circles + small shadow, rotating fills, arrow glyphs. **Free** step count, labels. **Density** standard.\n\n### 4 · Quote (quote · move: quote-mark anchor · soft-pink · centered)\n\n**Ground** `{colors.soft-pink}`. **Composes** a white quote card (28px radius, 6px shadow), quote-mark, Fredoka quote, Quicksand attribution, ornaments. **Focal** a Fredoka `quote` in charcoal inside the white card, under an oversized soft-pink quote-mark. **Chrome** Quicksand 700 attribution. **Accent** the quote-mark + a star or two. **Silence** card centered, ornaments at corners. **Fixed** quote-mark anchor, white card. **Free** quote, attribution. **Density** moderate.\n\n### 5 · Framed Section (feature · move: cap+body card · cream)\n\n**Ground** `{colors.cream}`. **Composes** framed-header (pastel cap + white body), bullet-dot list, ornaments. **Focal** a framed-header — a pastel cap strip (Fredoka title, optional text-shadow) above a white body with a butter-dot bullet list. **Accent** the cap color + bullet dots. **Silence** moderate. **Fixed** one continuous 3px border + one shadow, butter dot bullets. **Free** cap color, list. **Density** standard.\n\n### 6 · Closing (closer · move: ornament wreath · saturated · centered)\n\n**Ground** a saturated pastel (e.g. `{colors.lavender}`). **Composes** badge-pill, display (white + text-shadow), 3–7 ornaments. **Focal** a Fredoka `display` sign-off in white with the charcoal text-shadow, centered. **Accent** the ornament wreath. **Silence** content centered. **Fixed** text-shadow on color, ornaments fill corners. **Free** sign-off, surface, ornaments. **Density** full.\n\n## Composition Rules\n\n### Do\n\n- Pair **Fredoka One headlines + Quicksand body** strictly by role.\n- Outline every shape **3px charcoal + a hard offset shadow** (6/4px, no blur); white card fills on any surface.\n- Give Fredoka headlines on **saturated surfaces a 3px charcoal text-shadow + white text**; flat charcoal on cream.\n- Use **outlined butter-disc bullets** (never glyphs); cluster **3–7 hand-drawn ornaments** per frame (corners, cropping past edges).\n- Keep **one content container per frame**; rotate marker colors (coral → mint → sky → lavender → butter); reserve coral for small markers.\n- Center most frames; lean cream for content-dense frames, saturated for cover/closer/quote.\n\n### Don't\n\n- No square corners; no blurred or `rgba` shadows (save the soft text-shadow).\n- No colored borders (charcoal only); no coral surface; no ninth color.\n- No third font; no Quicksand headline or Fredoka body; no italic/underline Fredoka; no uppercase Quicksand body.\n- No glyph bullets; no empty corners (ornaments fill them); no two competing content panels.\n- Don't blow a headline edge-to-edge — fit to measure.\n\n## Aspect-Ratio Behavior\n\n| Treatment      | 16:9                       | 9:16                             | 1:1        |\n| -------------- | -------------------------- | -------------------------------- | ---------- |\n| Cover          | centered, corner ornaments | centered, taller, more ornaments | centered   |\n| Info Cards     | 3 across                   | stacked                          | 2+1        |\n| Process Steps  | horizontal + arrows        | vertical, arrows rotate down     | 2×2        |\n| Quote          | centered card              | centered, taller                 | centered   |\n| Framed Section | cap + body                 | cap + body taller                | cap + body |\n| Closing        | centered, wreath           | centered, wreath                 | centered   |\n\n`pad-slide` holds on the short edge; re-step display above the 1.4cqw floor. On tighter ratios keep\nthe ornament count toward the upper end (5–7) so corners never read empty.\n\n## Approved Real Entities\n\nNo real customers, logos, or vendors are defined in the source — render any such mark as a\nplaceholder. Ornaments and pastels are content-agnostic; counters/badges carry per-deck text.\n\n## Numerals & Claims (hard rule)\n\nNever invent figures, dates, or counts at frame scale. Render slots as `— figure —`, `{metric}`,\n`N`. Step numbers and any chart values carry placeholders until the script supplies them; the slide\ncounter is decorative chrome.\n\n## Pre-Render Self-Audit\n\n- **Squint** — one Fredoka headline or content card dominates per frame.\n- **Silence** — one container per frame surrounded by an ornament wreath; only the info-card grid runs dense.\n- **Color** — cream or one pastel surface; coral markers only; charcoal borders/shadows; no ninth hue.\n- **Type** — Fredoka headlines (text-shadow + white on saturated, flat charcoal on cream), Quicksand body; ≥1.4cqw floor.\n- **Depth** — 3px outline + hard offset (no blur, no rgba save soft text-shadow); rounded corners only.\n- **Ornaments** — 3–7 per frame, cropping past edges; no empty corners. **Bullets** — outlined discs, never glyphs.\n- **Fabrication** — every numeral traces to the script, else placeholder.\n\n## Known Gaps\n\n- **Motion intentionally out of scope.** frame.md specifies composition only; the source uses scroll-snap nav, no transition spec.\n- **Fonts:** the source names _Fredoka One_; Google now serves the **Fredoka** variable family — request `Fredoka:wght@500;600;700` and set display weight 600 (visually equal to Fredoka One), with `Fredoka One` kept first in the stack for environments that still serve it. Quicksand loads normally. CJK: ZCOOL XiaoWei (display) / Yozai (body).\n- **9:16 / 1:1 are guidance**; keep ornament count high so corners stay filled per ratio.\n- Ornaments (daisy/star/sun/cloud/rainbow), markers, and framed headers are CSS/SVG-only; recoloring SVG ornaments requires editing their stroke values.\n- **Contrast:** keep `{colors.text-muted}` off pastel surfaces (cream/white cards only); small text on saturated grounds should be charcoal or white.\n",
+  "design_md": null,
+  "origin": "custom"
+}
