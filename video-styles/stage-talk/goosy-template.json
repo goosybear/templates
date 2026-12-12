@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "stage-talk",
+  "version": "1.0.0",
+  "description": "A speaker on stage, cut between wide, close and the audience, with the slides full screen.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:stage-talk"
+    ]
+  }
+}
