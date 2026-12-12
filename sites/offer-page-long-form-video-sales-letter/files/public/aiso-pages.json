@@ -1,0 +1,27 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "The Second Hire — make your next hire the one that pays for itself",
+      "description": "A five-week workshop that takes an owner-operator from doing everything to running a team of two, with the scorecard, the advert, the interview script and the first-ninety-days plan written in the room.",
+      "ogImageUrl": "https://templates.goosybear.ai/__og/home.png",
+      "markdownPath": "index.md",
+      "sectionKinds": [
+        "hero-with-video",
+        "proof-logos",
+        "steps",
+        "content-split",
+        "bonus-stack",
+        "guarantee",
+        "testimonials",
+        "pricing",
+        "objection-handling",
+        "countdown",
+        "faq",
+        "cta-band",
+        "sticky-cta",
+        "footer"
+      ]
+    }
+  ]
+}

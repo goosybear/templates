@@ -1,0 +1,43 @@
+---
+export interface Props {
+  heading?: string;
+  items: { quote: string; attribution: string; role?: string }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="block block--tint">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+    </div>
+    <div class="cards">
+      {items.map((item) => (
+        <figure class="card">
+          <span class="card__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9.5 5c-3 1.6-4.8 4.4-4.8 7.8V19h6.4v-6.3H7.7c0-2 .9-3.6 2.8-4.6zm9 0c-3 1.6-4.8 4.4-4.8 7.8V19h6.4v-6.3h-3.4c0-2 .9-3.6 2.8-4.6z" fill="currentColor" /></svg>
+          </span>
+          <blockquote class="card__quote"><p>{item.quote}</p></blockquote>
+          <figcaption class="card__by">
+            <span class="card__name">{item.attribution}</span>
+            {item.role && <span class="card__role">{item.role}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cards { display: grid; gap: 1.5rem; }
+  @media (min-width: 720px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .card { margin: 0; display: flex; flex-direction: column; background: var(--t-surface); border: 1px solid var(--t-hairline); border-radius: 0.75rem; padding: 1.75rem; }
+  .card__mark { color: color-mix(in srgb, var(--t-primary) 45%, var(--t-surface)); }
+  .card__quote { margin: 0.75rem 0 1.5rem; }
+  .card__quote p { margin: 0; color: var(--heading); font-weight: 400; }
+  .card__by { margin-top: auto; }
+  .card__name { display: block; color: var(--heading); font-weight: 600; font-size: 0.9375rem; }
+  .card__role { display: block; font-size: 0.8125rem; }
+</style>

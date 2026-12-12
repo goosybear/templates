@@ -1,0 +1,43 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  steps: { title: string; body: string }[];
+}
+
+const { heading, intro, steps } = Astro.props;
+---
+
+<section class="block" id="how">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <ol class="rail" role="list">
+      {steps.map((step, index) => (
+        <li class="rail__item">
+          <span class="rail__number" aria-hidden="true">{index + 1}</span>
+          <h3 class="rail__title">{step.title}</h3>
+          <p class="rail__body">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .rail { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+  @media (min-width: 720px) { .rail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem; } }
+  .rail__item { position: relative; padding-top: 1.75rem; border-top: 3px solid color-mix(in srgb, var(--t-primary) 25%, var(--t-surface)); }
+  .rail__item:first-child { border-top-color: var(--t-primary); }
+  .rail__number {
+    position: absolute; top: -1.125rem; left: 0;
+    width: 2.25rem; height: 2.25rem; display: grid; place-items: center;
+    border-radius: 999px; background: var(--t-primary); color: var(--t-on-primary);
+    font-weight: 700; font-size: 0.875rem;
+  }
+  .rail__title { margin: 0 0 0.5rem; color: var(--heading); font-size: 1.125rem; font-weight: 700; letter-spacing: -0.015em; }
+  .rail__body { margin: 0; font-size: 0.9375rem; }
+</style>

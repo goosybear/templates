@@ -1,0 +1,59 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  items: { title: string; body?: string; value?: string }[];
+  totalLabel?: string;
+  totalValue?: string;
+  cta?: { label: string; href: string };
+}
+
+const { heading, intro, items, totalLabel, totalValue, cta } = Astro.props;
+---
+
+<section class="block block--tint">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <div class="stack">
+      <ul class="stack__list" role="list">
+        {items.map((item) => (
+          <li class="stack__item">
+            <span class="stack__check" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="14" height="14"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </span>
+            <div class="stack__text">
+              <h3 class="stack__title">{item.title}</h3>
+              {item.body && <p class="stack__body">{item.body}</p>}
+            </div>
+            {item.value && <span class="stack__value">{item.value}</span>}
+          </li>
+        ))}
+      </ul>
+      {(totalLabel || totalValue) && (
+        <p class="stack__total">
+          {totalLabel && <span class="stack__total-label">{totalLabel}</span>}
+          {totalValue && <span class="stack__total-value">{totalValue}</span>}
+        </p>
+      )}
+      {cta && <a class="btn btn--primary stack__cta" href={cta.href}>{cta.label}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stack { max-width: 48rem; margin-inline: auto; background: var(--t-surface); border: 1px solid var(--t-hairline); border-radius: 0.75rem; padding: clamp(1.5rem, 4vw, 2.5rem); }
+  .stack__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  .stack__item { display: grid; grid-template-columns: auto 1fr auto; gap: 0.5rem 1rem; align-items: start; padding-bottom: 1.25rem; border-bottom: 1px solid var(--t-hairline); }
+  .stack__item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .stack__check { margin-top: 0.3125rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: 999px; background: color-mix(in srgb, var(--t-primary) 12%, var(--t-surface)); color: var(--t-primary); }
+  .stack__title { margin: 0; color: var(--heading); font-size: 1.0625rem; font-weight: 600; }
+  .stack__body { margin: 0.25rem 0 0; font-size: 0.9375rem; }
+  .stack__value { color: var(--t-muted); font-size: 0.9375rem; font-weight: 500; white-space: nowrap; text-decoration: line-through; }
+  .stack__total { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; align-items: baseline; margin: 2rem 0 0; padding-top: 1.5rem; border-top: 2px solid var(--heading); }
+  .stack__total-label { color: var(--heading); font-weight: 600; }
+  .stack__total-value { color: var(--t-primary); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.03em; }
+  .stack__cta { margin-top: 1.75rem; width: 100%; }
+</style>

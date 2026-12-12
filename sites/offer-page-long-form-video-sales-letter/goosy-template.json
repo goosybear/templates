@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "site",
+  "name": "Offer page, long-form video sales letter",
+  "version": "1.0.0",
+  "description": "A long-form offer page in the order a video sales letter is read: the promise over a video facade, the proof strip, the method in four weeks, the case, the value stack, the guarantee seal, the voices, the price, the objections, the deadline, the questions and a sticky offer bar that never leaves the screen.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

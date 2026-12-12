@@ -1,0 +1,47 @@
+{
+  "vsl-poster": {
+    "src": "/img/vsl-poster.svg",
+    "width": 960,
+    "height": 540
+  },
+  "logo-northgate": {
+    "src": "/img/logo-northgate.svg",
+    "width": 160,
+    "height": 40
+  },
+  "logo-verity": {
+    "src": "/img/logo-verity.svg",
+    "width": 160,
+    "height": 40
+  },
+  "logo-alder": {
+    "src": "/img/logo-alder.svg",
+    "width": 160,
+    "height": 40
+  },
+  "logo-brightloom": {
+    "src": "/img/logo-brightloom.svg",
+    "width": 160,
+    "height": 40
+  },
+  "logo-sedgewick": {
+    "src": "/img/logo-sedgewick.svg",
+    "width": 160,
+    "height": 40
+  },
+  "logo-quarry": {
+    "src": "/img/logo-quarry.svg",
+    "width": 160,
+    "height": 40
+  },
+  "cohort-chart": {
+    "src": "/img/cohort-chart.svg",
+    "width": 900,
+    "height": 640
+  },
+  "guarantee-seal": {
+    "src": "/img/guarantee-seal.svg",
+    "width": 200,
+    "height": 200
+  }
+}

@@ -1,0 +1,256 @@
+/* THE DERIVED TOKENS FIRST — this import is the whole reason a Brand Kit
+   rebind reaches the page. `tokens.css` is written by the platform's derived
+   pass from the content model's `brand` block and REWRITTEN on every source
+   write, so the bound values arrive from the member's kit rather than from
+   whoever conformed this template. Everything after it is DERIVED FROM THEM:
+   there is no second palette in this file, and the template's authored colours
+   survive only as the `var(…, …)` FALLBACKS — what a preview with no derived
+   tokens renders, and what the design was drawn in. */
+@import "./tokens.css";
+
+/* Landwind's Flowbite ladder, ported from index.html
+   (themesberg/landwind @ f8be851, MIT). Purple-700 is the action colour and
+   blue-700 the link colour, exactly as the upstream uses them; everything
+   below derives from the four Brand Kit tokens so a rebind carries the design. */
+:root {
+  /* ── the bound tokens, aliased to the names this sheet reads ──
+     `tokens.css` emits the shadcn vocabulary, so ink and surface arrive as
+     `--foreground` / `--background` and the two neutrals as `--muted` /
+     `--border`. Aliasing once here, rather than spelling the fallback at every
+     use, keeps one place to look when a token moves — and the `--t-` prefix
+     keeps this sheet from shadowing a name `tokens.css` owns, which would be a
+     `var()` cycle. */
+  --t-primary: var(--primary, #6d28d9);
+  --t-accent: var(--accent, #1d4ed8);
+  --t-ink: var(--foreground, #111827);
+  --t-surface: var(--background, #ffffff);
+  --t-muted: var(--muted, #6b7280);
+  --t-hairline: var(--border, #e5e7eb);
+  --t-radius: var(--radius, 0.5rem);
+
+  /* ── the ON-tokens, BOUND ──
+     `tokens.css` emits `--primary-foreground` from the brand's surface colour
+     precisely for text that sits ON a primary-coloured surface, and the pair of
+     ink is the surface itself. Every foreground painted over a rebound surface
+     reads one of these two: a literal there would publish white-on-pale for a
+     member who binds a light primary, and an invisible slab headline for one
+     who binds a light ink. */
+  --t-on-primary: var(--primary-foreground, #ffffff);
+  --t-on-ink: var(--t-surface);
+
+  /* ── the ladder, DERIVED ──
+     The upstream's gray-50 ground and gray-900 slab are ink lifted into the
+     surface, and ink itself. Kept as those RELATIONSHIPS, the page still reads
+     correctly when a member binds a warm paper or a navy ink. */
+  --heading: var(--t-ink);
+  --tint: color-mix(in srgb, var(--t-ink) 3%, var(--t-surface));
+  --slab: var(--t-ink);
+  --primary-strong: color-mix(in srgb, var(--t-primary) 84%, var(--t-ink));
+  --ring: color-mix(in srgb, var(--t-primary) 30%, var(--t-surface));
+  --shell: 80rem;
+  --column: 44rem;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--t-surface);
+  color: var(--t-muted);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.75;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  /* The sticky offer bar is fixed to the bottom edge; without this the last
+     section's final line sits under it on a phone. */
+  padding-bottom: 5.5rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--ring);
+  border-radius: var(--t-radius);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 60;
+  background: var(--t-surface);
+  color: var(--heading);
+  padding: 0.75rem 1rem;
+  border-radius: var(--t-radius);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.shell {
+  width: min(100% - 2rem, var(--shell));
+  margin-inline: auto;
+}
+.column {
+  width: min(100%, var(--column));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--t-primary) 10%, var(--t-surface));
+  color: var(--t-primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.display {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.title {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.lede {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  font-weight: 300;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--t-radius);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.btn--primary {
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+}
+.btn--primary:hover {
+  background: var(--primary-strong);
+}
+.btn--outline {
+  border: 1px solid var(--t-hairline);
+  background: var(--t-surface);
+  color: var(--heading);
+}
+.btn--outline:hover {
+  background: var(--tint);
+  color: var(--t-accent);
+}
+
+.block {
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+.block--tint {
+  background: var(--tint);
+}
+.block__head {
+  max-width: 42rem;
+  margin-bottom: 2.5rem;
+}
+
+.header {
+  background: var(--t-surface);
+  border-bottom: 1px solid var(--t-hairline);
+}
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  padding-block: 0.625rem;
+}
+.header__brand {
+  color: var(--heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin-inline-start: auto;
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+.header__nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav a:hover {
+  color: var(--t-primary);
+}
+
+.footer {
+  border-top: 1px solid var(--t-hairline);
+  padding-block: 2rem;
+  font-size: 0.875rem;
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  justify-content: space-between;
+}
+.footer p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

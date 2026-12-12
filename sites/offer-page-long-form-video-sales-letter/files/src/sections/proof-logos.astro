@@ -1,0 +1,40 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+  logos: { name: string; image: { slotId: string; alt: string }; href?: string }[];
+}
+
+const { heading, intro, logos } = Astro.props;
+---
+
+<section class="block block--tint strip">
+  <div class="shell">
+    {heading && <p class="strip__head">{heading}</p>}
+    {intro && <p class="strip__intro">{intro}</p>}
+    <ul class="strip__row" role="list">
+      {logos.map((logo) => (
+        <li class="strip__item">
+          <SlotImage slot-id={logo.image.slotId} alt={logo.image.alt} width={160} height={40} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .strip { padding-block: clamp(2rem, 4vw, 3rem); }
+  .strip__head { margin: 0; text-align: center; color: var(--heading); font-weight: 600; font-size: 0.9375rem; }
+  .strip__intro { margin: 0.5rem 0 0; text-align: center; font-size: 0.9375rem; }
+  .strip__row {
+    list-style: none; margin: 2rem 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem;
+    align-items: center; justify-items: center;
+  }
+  @media (min-width: 640px) { .strip__row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .strip__row { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .strip__item :global(img) { width: 100%; max-width: 9rem; opacity: 0.55; filter: grayscale(1); transition: opacity 160ms ease, filter 160ms ease; }
+  .strip__item:hover :global(img) { opacity: 1; filter: none; }
+</style>

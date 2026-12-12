@@ -1,0 +1,38 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  items: { objection: string; answer: string }[];
+}
+
+const { heading, intro, items } = Astro.props;
+---
+
+<section class="block block--tint">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <div class="objections">
+      {items.map((item) => (
+        <div class="objection">
+          <p class="objection__said">{item.objection}</p>
+          <p class="objection__answer">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .objections { display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .objections { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; } }
+  .objection { background: var(--t-surface); border-radius: 0.75rem; border: 1px solid var(--t-hairline); padding: 1.75rem; }
+  .objection__said {
+    margin: 0 0 1rem; padding-left: 1rem;
+    border-left: 3px solid color-mix(in srgb, var(--t-accent) 60%, var(--t-surface));
+    color: var(--heading); font-style: italic; font-weight: 400;
+  }
+  .objection__answer { margin: 0; font-size: 0.9375rem; }
+</style>
