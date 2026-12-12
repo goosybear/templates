@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "listicle",
+  "version": "1.0.0",
+  "description": "Numbered points, each its own beat.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:listicle"
+    ]
+  }
+}

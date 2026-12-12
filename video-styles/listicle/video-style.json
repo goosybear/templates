@@ -1,0 +1,142 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Listicle",
+  "summary": "Numbered points, each its own beat.",
+  "pick_when": "the message is a count of tips, mistakes or reasons (5.6)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 30,
+        "max": 55
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "animated_stage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 2.8,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": "sentence",
+      "silence_trim": "off"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "the hook promises the count; the end keeps it",
+      "title_card": {
+        "shown": true,
+        "position": "top"
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-highlight"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": []
+      },
+      "overlays": [
+        "numbered_markers",
+        "hook_title"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "push"
+      ],
+      "frequency": "between_sections"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "the count is on screen: each point gets its own number",
+        "every point is one beat, said and shown"
+      ],
+      "vary": [
+        {
+          "axis": "the device",
+          "options": [
+            "the creator twice, arguing both sides",
+            "a street-question frame",
+            "a plain countdown to camera"
+          ]
+        },
+        {
+          "axis": "the number",
+          "options": [
+            "a 3D number popping beside a picture card",
+            "a stat card with a pop",
+            "a pill in the corner"
+          ]
+        },
+        {
+          "axis": "the order",
+          "options": [
+            "counting down to the best",
+            "counting up"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "0WkHrQkPIWY",
+          "shows": "the creator cloned, with stat cards (closest seen)"
+        },
+        {
+          "youtube_id": "xvvVdp8kJdQ",
+          "shows": "a street question with 3D numbers (closest seen)"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "coral",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
