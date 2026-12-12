@@ -1,0 +1,161 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Designed explainer",
+  "summary": "A speaker beside designed cards (a mock interface, a diagram, a number) that animate in on the words that name them.",
+  "pick_when": "the member explains how something works and the points want designed pictures, not footage",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 30,
+        "max": 60
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "cards",
+          "fraction": 0.55,
+          "base": "animated_stage"
+        },
+        {
+          "name": "speaker",
+          "fraction": 0.45,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 2.1,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": "sentence",
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "the first card already shows the point while the speaker says it",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "karaoke",
+      "band": "middle",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-pill-karaoke"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": [
+          "generated"
+        ]
+      },
+      "overlays": []
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "between_sections"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": true
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "the speaker in one part of the frame, designed cards in the other (a mock interface, a diagram, a number, a thumbnail)",
+        "each card animates in on the word that names it",
+        "captions in a themed box that matches the cards' world"
+      ],
+      "vary": [
+        {
+          "axis": "the world",
+          "options": [
+            "a dark code editor",
+            "an editorial serif on warm off-white",
+            "pixel art",
+            "a chalkboard"
+          ]
+        },
+        {
+          "axis": "where the cards sit",
+          "options": [
+            "a band on top, the speaker below",
+            "floating over the speaker",
+            "a cutout speaker beside the figures"
+          ]
+        },
+        {
+          "axis": "the signposting",
+          "options": [
+            "numbered step pills",
+            "a split-flap word that changes",
+            "none"
+          ]
+        },
+        {
+          "axis": "the sound",
+          "options": [
+            "soft interface clicks on each card",
+            "a quiet ambient bed",
+            "voice only"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "8zF8HeHkzoc",
+          "shows": "dark interface cards with numbered steps"
+        },
+        {
+          "youtube_id": "OMayioRotYo",
+          "shows": "a split-flap word and pixel-art cards"
+        },
+        {
+          "youtube_id": "stenJ1LiVBQ",
+          "shows": "mock outage graphics with highlights on the code"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "dimensional",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
