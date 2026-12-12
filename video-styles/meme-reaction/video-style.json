@@ -1,0 +1,138 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Meme or reaction",
+  "summary": "A quick reaction or meme format with the member's clip.",
+  "pick_when": "a fast, playful reaction to one moment (5.11)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 5,
+        "max": 30
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "moment",
+          "fraction": 1,
+          "base": "footage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 1.5,
+      "range_s": {
+        "min": 1,
+        "max": 2
+      },
+      "min_s": 1,
+      "cut_on": null,
+      "silence_trim": "extra_fast"
+    },
+    "hook": {
+      "window_s": 1,
+      "pattern": "setup, reaction, punchline",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "lower_third",
+      "case": "upper",
+      "weight": "bold",
+      "emoji": true,
+      "keyword_emphasis": true,
+      "treatment": "caption-emoji-pop"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": 1.2,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": []
+      },
+      "overlays": []
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "every_cut"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": true,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": null,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "the moment fills the frame from the first frame, cut fast to its peaks",
+        "a one-line headline over the opening beat says what is being reacted to, then leaves the frame clear"
+      ],
+      "vary": [
+        {
+          "axis": "the framing",
+          "options": [
+            "the clip full frame throughout",
+            "a punch-in on each peak"
+          ]
+        },
+        {
+          "axis": "the order",
+          "options": [
+            "the peak first, then the build to it",
+            "the build, then the peak"
+          ]
+        },
+        {
+          "axis": "the captions",
+          "options": [
+            "none: the moment carries it",
+            "a short phrase at a time over the clip"
+          ]
+        },
+        {
+          "axis": "a pattern break",
+          "options": [
+            "a whip pan into the peak",
+            "a hard cut only"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "blockframe",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}

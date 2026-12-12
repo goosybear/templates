@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "meme-reaction",
+  "version": "1.0.0",
+  "description": "A quick reaction or meme format with the member's clip.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:meme-reaction"
+    ]
+  }
+}
