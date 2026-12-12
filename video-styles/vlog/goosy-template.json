@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "vlog",
+  "version": "1.0.0",
+  "description": "Handheld and personal, cut hard on every pause, with punch-ins for the jokes.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:vlog"
+    ]
+  }
+}
