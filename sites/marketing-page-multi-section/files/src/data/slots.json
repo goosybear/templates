@@ -1,0 +1,42 @@
+{
+  "hero-board": {
+    "src": "/img/hero-board.svg",
+    "width": 960,
+    "height": 560
+  },
+  "crew-view": {
+    "src": "/img/crew-view.svg",
+    "width": 800,
+    "height": 560
+  },
+  "icon-dispatch": {
+    "src": "/img/icon-dispatch.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-notes": {
+    "src": "/img/icon-notes.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-parts": {
+    "src": "/img/icon-parts.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-invoice": {
+    "src": "/img/icon-invoice.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-history": {
+    "src": "/img/icon-history.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-offline": {
+    "src": "/img/icon-offline.svg",
+    "width": 24,
+    "height": 24
+  }
+}

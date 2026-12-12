@@ -1,0 +1,46 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+  items: { title: string; body: string; image?: { slotId: string; alt: string } }[];
+}
+
+const { heading, intro, items } = Astro.props;
+---
+
+<section class="block">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="subtitle">{intro}</p>}
+    </div>
+    <div class="grid grid--2 grid--3">
+      {items.map((item) => (
+        <article class="feature">
+          {item.image && (
+            <span class="feature__icon" aria-hidden="true">
+              <SlotImage slot-id={item.image.slotId} alt={item.image.alt} />
+            </span>
+          )}
+          <h3 class="feature__title">{item.title}</h3>
+          <p class="feature__body">{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature__icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 3rem; height: 3rem; margin-bottom: 1.25rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--t-primary) 12%, var(--t-surface));
+    color: var(--t-primary);
+  }
+  .feature__icon :global(img) { width: 1.5rem; height: 1.5rem; }
+  .feature__title { margin: 0 0 0.5rem; color: var(--t-heading); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; }
+  .feature__body { margin: 0; color: var(--t-muted); }
+</style>

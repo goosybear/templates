@@ -1,0 +1,48 @@
+---
+export interface Props {
+  heading?: string;
+  items: { question: string; answer: string }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="block block--tint" id="faq">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+    </div>
+    <div class="faq">
+      {items.map((item) => (
+        <details class="faq__item">
+          <summary class="faq__q">{item.question}</summary>
+          <p class="faq__a">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { max-width: 46rem; margin-inline: auto; }
+  .faq__item { border-bottom: 1px solid var(--t-hairline); }
+  .faq__q {
+    display: flex; align-items: center; min-height: 44px;
+    padding-block: 1.125rem; cursor: pointer;
+    color: var(--t-heading); font-weight: 600; font-size: 1.0625rem;
+    list-style: none;
+  }
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__q::after {
+    content: "";
+    margin-inline-start: auto;
+    width: 0.625rem; height: 0.625rem;
+    border-right: 2px solid var(--t-primary);
+    border-bottom: 2px solid var(--t-primary);
+    rotate: 45deg;
+    transition: rotate 200ms ease;
+    flex: none;
+  }
+  .faq__item[open] .faq__q::after { rotate: -135deg; }
+  .faq__a { margin: 0; padding-bottom: 1.25rem; color: var(--t-muted); }
+</style>
