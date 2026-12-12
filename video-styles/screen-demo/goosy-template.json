@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "screen-demo",
+  "version": "1.0.0",
+  "description": "A screen recording with its steps.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:screen-demo"
+    ]
+  }
+}

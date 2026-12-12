@@ -1,0 +1,148 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Tutorial or screen demo",
+  "summary": "A screen recording with its steps.",
+  "pick_when": "the member shows how to do something in software (5.10)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 30,
+        "max": 60
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "screen",
+          "fraction": 0.5,
+          "base": "screen"
+        },
+        {
+          "name": "presenter",
+          "fraction": 0.5,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 5.5,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": "sentence",
+      "silence_trim": "off"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "the result first, then the steps",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-highlight"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": [
+          "screen"
+        ]
+      },
+      "overlays": [
+        "step_labels"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "rare"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "the screen is the subject; the narration says what each move does",
+        "the eye is led: a zoom or highlight on the thing being used"
+      ],
+      "vary": [
+        {
+          "axis": "the presenter",
+          "options": [
+            "a face in a corner picture-in-picture",
+            "voice only",
+            "the screen in a band above the speaker"
+          ]
+        },
+        {
+          "axis": "the guidance",
+          "options": [
+            "zooms onto the click",
+            "highlight boxes",
+            "numbered step pills"
+          ]
+        },
+        {
+          "axis": "the capture",
+          "options": [
+            "a clean capture",
+            "a phone filming the monitor, deliberately raw"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "JxVdOgnNR88",
+          "shows": "a reaction face over a screen demo (closest seen)"
+        },
+        {
+          "youtube_id": "iWpJr2A2GRc",
+          "shows": "a webcam beside the screen with proof overlays (closest seen)"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "code-editorial",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
