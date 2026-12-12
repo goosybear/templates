@@ -1,0 +1,158 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Podcast or interview clip",
+  "summary": "A moment from a conversation, each speaker in their own band.",
+  "pick_when": "the source is a conversation between two or more people (5.9)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 20,
+        "max": 60
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "first speaker",
+          "fraction": 0.5,
+          "base": "presenter"
+        },
+        {
+          "name": "second speaker",
+          "fraction": 0.5,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 2.2,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": null,
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "open on the hook line itself",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "middle",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "anchor"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": []
+      },
+      "overlays": []
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "none"
+    },
+    "sound": {
+      "music": {
+        "on": false,
+        "level": null
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "two cameras cut between the speaker and the listener",
+        "the question or the boldest line is the first thing heard",
+        "heavy captions, a short phrase of three or four words at a time"
+      ],
+      "vary": [
+        {
+          "axis": "the opening",
+          "options": [
+            "full frame from the first word",
+            "a 2-second stack of the asker over the answerer, then full frame"
+          ]
+        },
+        {
+          "axis": "the cutaways",
+          "options": [
+            "none: the conversation carries it",
+            "a first-person re-enactment of the story being told",
+            "the real source on screen (the post, the headline, the message)",
+            "one uniform filter over every cutaway"
+          ]
+        },
+        {
+          "axis": "the caption face",
+          "options": [
+            "a short phrase at a time, flashed",
+            "the spoken word in a highlight colour",
+            "white words in a dark pill"
+          ]
+        },
+        {
+          "axis": "the frame furniture",
+          "options": [
+            "a small show bug in a corner",
+            "a closing card with the show's name",
+            "nothing beyond the captions"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "djFJmsiiWn4",
+          "shows": "a bare clip with one-word captions"
+        },
+        {
+          "youtube_id": "b2UOVZjAWbY",
+          "shows": "the same, with a first-person re-enactment at a sprint pace"
+        },
+        {
+          "youtube_id": "23OX-8WU07M",
+          "shows": "white-flash transitions under a tension score"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "broadside",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}

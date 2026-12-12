@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "podcast-clip",
+  "version": "1.0.0",
+  "description": "A moment from a conversation, each speaker in their own band.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:podcast-clip"
+    ]
+  }
+}
