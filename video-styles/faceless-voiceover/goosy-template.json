@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "faceless-voiceover",
+  "version": "1.0.0",
+  "description": "A narrated short over pictures made for it, one treatment over all of them.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:faceless-voiceover"
+    ]
+  }
+}
