@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "ugc-testimonial",
+  "version": "1.0.0",
+  "description": "A real customer in their own words.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:ugc-testimonial"
+    ]
+  }
+}

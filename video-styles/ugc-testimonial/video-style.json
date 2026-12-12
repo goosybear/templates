@@ -1,0 +1,131 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "UGC testimonial",
+  "summary": "A real customer in their own words.",
+  "pick_when": "a customer tells their own story (5.14)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 20,
+        "max": 40
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "customer",
+          "fraction": 1,
+          "base": "footage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 2.1,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": null,
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "the customer's hook line, then the story and the result",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "anchor"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": []
+      },
+      "overlays": [
+        "lower_third"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "none"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "a real customer tells their own story in their own words",
+        "their hook line first, then the story, then the result"
+      ],
+      "vary": [
+        {
+          "axis": "the framing",
+          "options": [
+            "one take to camera",
+            "two angles cut on sentences"
+          ]
+        },
+        {
+          "axis": "the proof",
+          "options": [
+            "the result as a card",
+            "their own clip of it",
+            "words only"
+          ]
+        },
+        {
+          "axis": "the name",
+          "options": [
+            "a lower third",
+            "said aloud only"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "capsule",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
