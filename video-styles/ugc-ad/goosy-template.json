@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "ugc-ad",
+  "version": "1.0.0",
+  "description": "A person to camera with the product, presented as an ad.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:ugc-ad"
+    ]
+  }
+}
