@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "bundle",
+  "name": "Example workspace",
+  "version": "1.0.0",
+  "description": "A connector and the automation that reads a client's reviews: one bundle, installed in rank order.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": ["credential:api_key"]
+  }
+}

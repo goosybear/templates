@@ -1,0 +1,7 @@
+{
+  "format": "goosy.bundle/1",
+  "install": [
+    "connectors/northwind-orders",
+    "automations/thank-five-star-reviews"
+  ]
+}
