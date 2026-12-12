@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "fully-animated",
+  "version": "1.0.0",
+  "description": "Motion graphics authored per scene, no footage.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:fully-animated"
+    ]
+  }
+}

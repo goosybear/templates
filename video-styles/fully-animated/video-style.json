@@ -1,0 +1,148 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Fully animated",
+  "summary": "Motion graphics authored per scene, no footage.",
+  "pick_when": "there is no footage and the idea is best drawn (5.3)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 30,
+        "max": 90
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "animated_stage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 1.9,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": "beat",
+      "silence_trim": "off"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "one of the opening strategies in the first 3 s, then hook, problem, solution, proof, call to action",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-highlight"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": []
+      },
+      "overlays": []
+    },
+    "transitions": {
+      "set": [
+        "match cut",
+        "push"
+      ],
+      "frequency": "between_sections"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": true
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "an animated world carries the whole short, no camera footage",
+        "the world itself is the hook: the format makes the point"
+      ],
+      "vary": [
+        {
+          "axis": "the world",
+          "options": [
+            "pixel art",
+            "an illustrated avatar",
+            "flat motion graphics"
+          ]
+        },
+        {
+          "axis": "the text",
+          "options": [
+            "a dialogue box in the world's own font",
+            "a kinetic typed quote",
+            "plain captions"
+          ]
+        },
+        {
+          "axis": "the transitions",
+          "options": [
+            "curved liquid wipes",
+            "hard cuts on the beat"
+          ]
+        },
+        {
+          "axis": "the sound",
+          "options": [
+            "a lo-fi bed with blips",
+            "chalk squeaks and effects only",
+            "voice only"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "gjDOBdsKIpg",
+          "shows": "a pixel-art classroom with wipes to real files"
+        },
+        {
+          "youtube_id": "AiMOZIEcza0",
+          "shows": "an illustrated avatar with a kinetic quote"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "daisy-days",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
