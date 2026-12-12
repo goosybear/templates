@@ -1,0 +1,39 @@
+---
+export interface Props {
+  label?: string;
+  links: { label: string; href: string }[];
+}
+
+const { label, links } = Astro.props;
+---
+
+{/* A real <nav> with an accessible name, so it is reachable by a screen reader
+    rather than merely visible. Sticky on wide screens only: a bar pinned to a
+    375px viewport eats the reading area it was meant to serve. */}
+<nav class="jump" aria-label={label ?? "On this page"}>
+  <div class="shell jump__inner">
+    {label && <p class="jump__label">{label}</p>}
+    <ul class="jump__list" role="list">
+      {links.map((link) => (
+        <li><a class="jump__link" href={link.href}>{link.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .jump { border-block: 1px solid var(--t-hairline); background: var(--t-surface); }
+  @media (min-width: 900px) { .jump { position: sticky; top: 0; z-index: 30; } }
+  .jump__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; }
+  .jump__label {
+    margin: 0; color: var(--t-muted);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .jump__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+  .jump__link {
+    min-height: 48px; display: inline-flex; align-items: center;
+    color: var(--heading); font-size: 0.9375rem; font-weight: 500;
+    border-bottom: 3px solid transparent;
+  }
+  .jump__link:hover { color: var(--primary-deep); border-bottom-color: var(--t-primary); }
+</style>

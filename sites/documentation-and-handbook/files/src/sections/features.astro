@@ -1,0 +1,56 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+  items: { title: string; body: string; image?: { slotId: string; alt: string } }[];
+}
+
+const { heading, intro, items } = Astro.props;
+---
+
+<section class="block" id="chapters">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <div class="index">
+      {items.map((item) => (
+        <article class="chapter">
+          {item.image && (
+            <span class="chapter__icon" aria-hidden="true">
+              <SlotImage slot-id={item.image.slotId} alt={item.image.alt} width={28} height={28} />
+            </span>
+          )}
+          <h3 class="chapter__title">{item.title}</h3>
+          <p class="chapter__body">{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .index { display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .index { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .chapter {
+    background: var(--t-surface); border: 1px solid var(--t-hairline);
+    border-radius: 1rem; padding: 1.75rem;
+    border-top: 4px solid var(--t-primary);
+    transition: translate 200ms ease, box-shadow 200ms ease;
+  }
+  .chapter:nth-child(3n + 2) { border-top-color: var(--t-accent); }
+  .chapter:nth-child(3n) { border-top-color: var(--t-ink); }
+  .chapter:hover { translate: 0 -3px; box-shadow: 0 20px 40px -32px color-mix(in srgb, var(--t-ink) 70%, transparent); }
+  .chapter__icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 3rem; height: 3rem; margin-bottom: 1.25rem; border-radius: 0.875rem;
+    background: var(--wash);
+  }
+  .chapter__icon :global(img) { width: 1.75rem; height: 1.75rem; }
+  .chapter__title { margin: 0 0 0.5rem; color: var(--heading); font-size: 1.125rem; font-weight: 700; }
+  .chapter__body { margin: 0; font-size: 0.9375rem; }
+</style>

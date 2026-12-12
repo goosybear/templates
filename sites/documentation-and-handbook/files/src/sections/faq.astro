@@ -1,0 +1,43 @@
+---
+export interface Props {
+  heading?: string;
+  items: { question: string; answer: string }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="block" id="faq">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+    </div>
+    <div class="asked column">
+      {items.map((item) => (
+        <details class="asked__item">
+          <summary class="asked__q">{item.question}</summary>
+          <p class="asked__a">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .asked__item { border: 1px solid var(--t-hairline); border-radius: 0.75rem; margin-bottom: 0.75rem; }
+  .asked__item[open] { border-color: var(--t-primary); }
+  .asked__q {
+    display: flex; align-items: center; gap: 1rem; min-height: 48px;
+    padding: 0.875rem 1.25rem; cursor: pointer; list-style: none;
+    color: var(--heading); font-weight: 600;
+  }
+  .asked__q::-webkit-details-marker { display: none; }
+  .asked__q::after {
+    content: ""; margin-inline-start: auto; flex: none;
+    width: 0.625rem; height: 0.625rem;
+    border-right: 2px solid var(--t-primary); border-bottom: 2px solid var(--t-primary);
+    rotate: 45deg; transition: rotate 200ms ease;
+  }
+  .asked__item[open] .asked__q::after { rotate: -135deg; }
+  .asked__a { margin: 0; padding: 0 1.25rem 1.25rem; font-size: 0.9375rem; }
+</style>

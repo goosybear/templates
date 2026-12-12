@@ -1,0 +1,242 @@
+/* THE DERIVED TOKENS FIRST — this import is the whole reason a Brand Kit
+   rebind reaches the page. `tokens.css` is written by the platform's derived
+   pass from the content model's `brand` block and REWRITTEN on every source
+   write, so the bound values arrive from the member's kit rather than from
+   whoever conformed this template. Everything after it is DERIVED FROM THEM:
+   there is no second palette in this file, and the template's authored colours
+   survive only as the `var(…, …)` FALLBACKS. */
+@import "./tokens.css";
+
+/* The Accessible Astro Starter's ladder, read from
+   src/assets/scss/base/_root.scss (incluud/accessible-astro-starter @ 3222645,
+   MIT). The upstream declares four brand colours and derives every step from
+   them; that is the same contract this platform asks for, so the port is
+   close to one-for-one. */
+:root {
+  /* ── the bound tokens, aliased to the names this sheet reads ── */
+  --t-primary: var(--primary, #d648ff);
+  --t-accent: var(--accent, #00d1b7);
+  --t-ink: var(--foreground, #1a1a20);
+  --t-surface: var(--background, #ffffff);
+  --t-muted: var(--muted, #5b616b);
+  --t-hairline: var(--border, #dfe2e6);
+  --t-radius: var(--radius, 0.625rem);
+
+  /* ⚠️ THE FOCUS RING IS ITS OWN COLOUR, and that is the upstream's best idea.
+     `--brand-outline: #ff4500` is declared SEPARATELY from primary and
+     secondary so a focus indicator can never land on a surface of the same
+     colour and vanish. Kept as a literal on purpose: it is a legibility
+     constant, not part of the palette a member rebinds. */
+  --focus: #ff4500;
+
+  /* ── the ladder, DERIVED ── */
+  --heading: var(--t-ink);
+  --tint: color-mix(in srgb, var(--t-ink) 4%, var(--t-surface));
+  --wash: color-mix(in srgb, var(--t-primary) 8%, var(--t-surface));
+  --teal-wash: color-mix(in srgb, var(--t-accent) 12%, var(--t-surface));
+  --primary-deep: color-mix(in srgb, var(--t-primary) 72%, var(--t-ink));
+  --shell: 72rem;
+  --measure: 44rem;
+  --font-sans:
+    "Work Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--t-surface);
+  color: var(--t-muted);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 60;
+  background: var(--t-ink);
+  color: var(--t-surface);
+  padding: 0.75rem 1rem;
+  border-radius: var(--t-radius);
+}
+
+.shell {
+  width: min(100% - 2.5rem, var(--shell));
+  margin-inline: auto;
+}
+.column {
+  width: min(100%, var(--measure));
+}
+
+.label {
+  margin: 0 0 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.875rem;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--primary-deep);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.display,
+.title {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.display {
+  font-size: clamp(2.25rem, 5.5vw, 3.5rem);
+  line-height: 1.1;
+}
+.title {
+  font-size: clamp(1.625rem, 3.2vw, 2.25rem);
+  line-height: 1.2;
+}
+.lede {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  max-width: 60ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--t-radius);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition:
+    background-color 170ms ease,
+    color 170ms ease,
+    border-color 170ms ease;
+}
+.btn--solid {
+  background: var(--t-primary);
+  color: var(--t-surface);
+}
+.btn--solid:hover {
+  background: var(--primary-deep);
+}
+.btn--line {
+  border: 2px solid var(--t-hairline);
+  color: var(--heading);
+}
+.btn--line:hover {
+  border-color: var(--t-accent);
+  color: var(--primary-deep);
+}
+
+.block {
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+.block--tint {
+  background: var(--tint);
+}
+.block--rule {
+  border-top: 1px solid var(--t-hairline);
+}
+.block__head {
+  max-width: 44rem;
+  margin-bottom: 2.75rem;
+}
+
+.header {
+  border-bottom: 1px solid var(--t-hairline);
+  background: var(--t-surface);
+}
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  padding-block: 0.875rem;
+}
+.header__brand {
+  color: var(--heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-inline-start: auto;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.header__nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+}
+.header__nav a:hover {
+  color: var(--primary-deep);
+  border-bottom-color: var(--t-accent);
+}
+
+.footer {
+  border-top: 1px solid var(--t-hairline);
+  padding-block: 1.5rem;
+  font-size: 0.875rem;
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  justify-content: space-between;
+}
+.footer p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

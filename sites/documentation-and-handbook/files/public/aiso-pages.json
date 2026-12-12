@@ -1,0 +1,21 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "The Runbook — how this team works, written down",
+      "description": "Nine chapters covering how decisions get made, how work gets reviewed, how we hire and what happens when something breaks. Written to be read once and searched forever.",
+      "ogImageUrl": "https://templates.goosybear.ai/__og/home.png",
+      "markdownPath": "index.md",
+      "sectionKinds": [
+        "hero",
+        "anchor-nav",
+        "features",
+        "steps",
+        "prose",
+        "faq",
+        "cta-band",
+        "footer"
+      ]
+    }
+  ]
+}

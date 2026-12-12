@@ -1,0 +1,59 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  subheadline: string;
+  cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  image?: { slotId: string; alt: string };
+}
+
+const { eyebrow, headline, subheadline, cta, secondaryCta, image } = Astro.props;
+---
+
+<section class="block cover">
+  <div class="shell cover__inner">
+    <div class="cover__copy">
+      {eyebrow && <p class="label">{eyebrow}</p>}
+      <h1 class="display">{headline}</h1>
+      <p class="lede">{subheadline}</p>
+      <div class="cover__actions">
+        {cta && <a class="btn btn--solid" href={cta.href}>{cta.label}</a>}
+        {secondaryCta && <a class="btn btn--line" href={secondaryCta.href}>{secondaryCta.label}</a>}
+      </div>
+    </div>
+    {image && (
+      <div class="cover__plate">
+        <SlotImage slot-id={image.slotId} alt={image.alt} width={820} height={620} priority />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .cover { position: relative; overflow: hidden; padding-block: clamp(3rem, 6vw, 5rem); }
+  .cover::before {
+    content: ""; position: absolute; inset-block-start: -10rem; inset-inline-start: -6rem;
+    width: 28rem; height: 28rem; border-radius: 999px;
+    background: radial-gradient(circle, var(--wash), transparent 70%);
+    pointer-events: none;
+  }
+  .cover::after {
+    content: ""; position: absolute; inset-block-end: -12rem; inset-inline-end: -8rem;
+    width: 30rem; height: 30rem; border-radius: 999px;
+    background: radial-gradient(circle, var(--teal-wash), transparent 70%);
+    pointer-events: none;
+  }
+  .cover__inner { position: relative; display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .cover__inner { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; } }
+  .cover__copy { max-width: 34rem; }
+  .cover__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
+  .cover__plate {
+    border-radius: 1.25rem; overflow: hidden;
+    border: 1px solid var(--t-hairline); background: var(--t-surface);
+    box-shadow: 0 30px 60px -40px color-mix(in srgb, var(--t-ink) 60%, transparent);
+  }
+  .cover__plate :global(img) { width: 100%; }
+</style>

@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "site",
+  "name": "Documentation and handbook",
+  "version": "1.0.0",
+  "description": "A knowledge site for a product or a team: a violet-and-teal cover, a jump list that never leaves the page, the chapters as a card index, the four steps of getting started, one chapter set as real prose, the questions and a closing band. Drawn to the accessibility bar rather than retro-fitted to it.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

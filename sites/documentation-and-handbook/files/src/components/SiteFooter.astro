@@ -1,0 +1,16 @@
+---
+export interface Props {
+  siteName: string;
+  tagline: string;
+}
+
+const { siteName, tagline } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="shell footer__inner">
+    <p>{tagline}</p>
+    <p>&copy; {year} {siteName}</p>
+  </div>
+</footer>

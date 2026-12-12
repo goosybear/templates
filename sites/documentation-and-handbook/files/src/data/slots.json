@@ -1,0 +1,52 @@
+{
+  "handbook-plate": {
+    "src": "/img/handbook-plate.svg",
+    "width": 820,
+    "height": 620
+  },
+  "icon-decide": {
+    "src": "/img/icon-decide.svg",
+    "width": 28,
+    "height": 28
+  },
+  "icon-review": {
+    "src": "/img/icon-review.svg",
+    "width": 28,
+    "height": 28
+  },
+  "icon-hire": {
+    "src": "/img/icon-hire.svg",
+    "width": 28,
+    "height": 28
+  },
+  "icon-incident": {
+    "src": "/img/icon-incident.svg",
+    "width": 28,
+    "height": 28
+  },
+  "icon-write": {
+    "src": "/img/icon-write.svg",
+    "width": 28,
+    "height": 28
+  },
+  "icon-money": {
+    "src": "/img/icon-money.svg",
+    "width": 28,
+    "height": 28
+  },
+  "icon-time": {
+    "src": "/img/icon-time.svg",
+    "width": 28,
+    "height": 28
+  },
+  "icon-tools": {
+    "src": "/img/icon-tools.svg",
+    "width": 28,
+    "height": 28
+  },
+  "icon-change": {
+    "src": "/img/icon-change.svg",
+    "width": 28,
+    "height": 28
+  }
+}
