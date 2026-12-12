@@ -1,0 +1,127 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Reaction commentary",
+  "summary": "The presenter watches a clip and stops it to explain, the clip in a corner and a card for each term.",
+  "pick_when": "a long expert reaction to someone else's video, a scene or a trend, explained as it plays",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "reactor",
+          "fraction": 0.75,
+          "base": "presenter"
+        },
+        {
+          "name": "clip",
+          "fraction": 0.25,
+          "base": "footage",
+          "over": "reactor"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 7.5,
+      "range_s": null,
+      "min_s": 1.4,
+      "cut_on": "sentence",
+      "silence_trim": "fast"
+    },
+    "hook": {
+      "window_s": 7,
+      "pattern": "straight into the clip, reacting from the first second",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "bottom",
+      "case": "upper",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": 1.15,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 15,
+        "sources": [
+          "screen"
+        ]
+      },
+      "overlays": [
+        "lower_third"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "every_cut"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 8,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "the clip plays and the presenter stops it to explain",
+        "a card names each term the expert uses"
+      ],
+      "vary": [
+        {
+          "axis": "the clip",
+          "options": [
+            "in a corner over the presenter",
+            "full frame, the presenter in a corner"
+          ]
+        },
+        {
+          "axis": "the setting",
+          "options": [
+            "a couch",
+            "a desk"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "capsule",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
