@@ -1,0 +1,123 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Animated explainer",
+  "summary": "A narrated story told entirely in flat animation, each idea its own illustrated scene.",
+  "pick_when": "an explainer or story told with no footage, where every idea becomes a picture",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "animated_stage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 4.8,
+      "range_s": null,
+      "min_s": 1.2,
+      "cut_on": "sentence",
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 5,
+      "pattern": "an animated title card, then straight into the story",
+      "title_card": {
+        "shown": true,
+        "position": "middle"
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "bottom",
+      "case": "as_spoken",
+      "weight": "regular",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": 1.3,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 0,
+        "sources": []
+      },
+      "overlays": [
+        "cta_card"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut",
+        "whip pan",
+        "zoom",
+        "slide"
+      ],
+      "frequency": "rare"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 14,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "every line of the voiceover is drawn as a scene",
+        "scenes flow into each other on camera moves, not cuts"
+      ],
+      "vary": [
+        {
+          "axis": "the characters",
+          "options": [
+            "people",
+            "objects with faces",
+            "no characters, only diagrams"
+          ]
+        },
+        {
+          "axis": "the camera",
+          "options": [
+            "a push into the scene",
+            "a slide to the next one"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "daisy-days",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
