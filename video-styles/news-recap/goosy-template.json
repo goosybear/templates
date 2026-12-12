@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "news-recap",
+  "version": "1.0.0",
+  "description": "A presenter running through the week's stories at pace, each with a headline tag and the source on screen.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:news-recap"
+    ]
+  }
+}
