@@ -1,0 +1,157 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Talking head with B-roll",
+  "summary": "A speaker filling the frame, cut every few seconds with B-roll.",
+  "pick_when": "the member or their avatar speaks to camera and the points want pictures (5.1)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 20,
+        "max": 60
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "speaker",
+          "fraction": 1,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 2.5,
+      "range_s": {
+        "min": 2,
+        "max": 3
+      },
+      "min_s": null,
+      "cut_on": "sentence",
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "the first frame already says the point; a hook title over the speaker",
+      "title_card": {
+        "shown": true,
+        "position": "top"
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "karaoke",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-pill-karaoke"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 50,
+        "sources": [
+          "generated"
+        ]
+      },
+      "overlays": [
+        "hook_title"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "every_cut"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "one person speaks to camera and carries the short",
+        "proof pops in as they say it: the number, the screen, the headline"
+      ],
+      "vary": [
+        {
+          "axis": "how raw",
+          "options": [
+            "clean and lit",
+            "a phone or webcam, deliberately raw"
+          ]
+        },
+        {
+          "axis": "the proof",
+          "options": [
+            "a picture-in-picture beside the speaker",
+            "a card over the speaker",
+            "full frame for a beat, then back"
+          ]
+        },
+        {
+          "axis": "the cameras",
+          "options": [
+            "one angle with punch-ins",
+            "two angles cut on sentences"
+          ]
+        },
+        {
+          "axis": "the cutaways",
+          "options": [
+            "pictures made for each point",
+            "the member's own clips",
+            "floating thumbnails as data points"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "iWpJr2A2GRc",
+          "shows": "a raw webcam with proof overlays"
+        },
+        {
+          "youtube_id": "89cfUKzvJQk",
+          "shows": "a phone filming a monitor, with picture-in-picture"
+        },
+        {
+          "youtube_id": "wIb5xexuStA",
+          "shows": "thumbnails floating as data points"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "blue-professional",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
