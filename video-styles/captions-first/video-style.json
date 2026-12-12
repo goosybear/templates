@@ -1,0 +1,132 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Captions first",
+  "summary": "Meaning carried with the sound off: phrase captions, keyword emphasis, pattern interrupts.",
+  "pick_when": "the short must work muted in the feed (5.4)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 15,
+        "max": 45
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "animated_stage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 1.8,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": null,
+      "silence_trim": "off"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "bold text on the first frame",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "pop",
+      "band": "middle",
+      "case": "upper",
+      "weight": "heavy",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-kinetic-slam",
+      "first": true
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": []
+      },
+      "overlays": []
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "every_cut"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": true
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "the short reads fully with the sound off",
+        "the captions are the design: big, central, the key words marked"
+      ],
+      "vary": [
+        {
+          "axis": "the container",
+          "options": [
+            "bare words with a heavy outline",
+            "a pill behind the words",
+            "a box in the world's own style"
+          ]
+        },
+        {
+          "axis": "a pattern break",
+          "options": [
+            "a colour flip on the turn",
+            "none"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "sUw5OItHssY",
+          "shows": "one word at a time in pink with a white stroke (closest seen)"
+        },
+        {
+          "youtube_id": "ITjUoIP8OdU",
+          "shows": "one-word captions over a post card (closest seen)"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "kinetic",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}

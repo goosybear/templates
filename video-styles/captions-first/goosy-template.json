@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "captions-first",
+  "version": "1.0.0",
+  "description": "Meaning carried with the sound off: phrase captions, keyword emphasis, pattern interrupts.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:captions-first"
+    ]
+  }
+}
