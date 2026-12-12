@@ -1,0 +1,53 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  items: { quote: string; attribution: string; role?: string; avatar?: { slotId: string; alt: string } }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="block block--tint">
+  <div class="shell">
+    <div class="block__head centred">
+      {heading && <h2 class="title">{heading}</h2>}
+    </div>
+    <div class="alumni">
+      {items.map((item) => (
+        <figure class="alumnus">
+          <blockquote class="alumnus__quote"><p>{item.quote}</p></blockquote>
+          <figcaption class="alumnus__by">
+            {item.avatar && (
+              <span class="alumnus__face">
+                <SlotImage slot-id={item.avatar.slotId} alt={item.avatar.alt} width={52} height={52} />
+              </span>
+            )}
+            <span>
+              <span class="alumnus__name">{item.attribution}</span>
+              {item.role && <span class="alumnus__role">{item.role}</span>}
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .alumni { display: grid; gap: 1.5rem; }
+  @media (min-width: 900px) { .alumni { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .alumnus {
+    margin: 0; display: flex; flex-direction: column;
+    background: var(--t-surface); border-radius: var(--t-radius); padding: 2rem 1.75rem;
+    border-left: 4px solid var(--t-accent);
+  }
+  .alumnus__quote { margin: 0 0 1.75rem; }
+  .alumnus__quote p { margin: 0; color: var(--heading); font-size: 1.0625rem; }
+  .alumnus__by { margin-top: auto; display: flex; align-items: center; gap: 0.875rem; }
+  .alumnus__face { flex: none; width: 2.875rem; height: 2.875rem; border-radius: 999px; overflow: hidden; }
+  .alumnus__face :global(img) { width: 100%; height: 100%; }
+  .alumnus__name { display: block; color: var(--heading); font-weight: 800; font-size: 0.9375rem; }
+  .alumnus__role { display: block; color: var(--meta); font-size: 0.8125rem; }
+</style>

@@ -1,0 +1,220 @@
+{
+  "siteName": "Plain Numbers",
+  "tagline": "A live class on reading your own accounts.",
+  "whatWeDo": "A registration page for a live class: the promise, the session details, the teacher, the curriculum, what comes with a seat, the voices, the deadline, the questions and a closing band.",
+  "brand": {
+    "primaryColor": "#e8505b",
+    "accentColor": "#25b1c8",
+    "inkColor": "#222222",
+    "surfaceColor": "#ffffff",
+    "radius": "0.375rem",
+    "typeScale": { "baseRem": 1, "ratio": 1.2 }
+  },
+  "nav": [
+    { "label": "The session", "href": "#session" },
+    { "label": "Curriculum", "href": "#curriculum" },
+    { "label": "Questions", "href": "#faq" }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "title": "Plain Numbers — read your own accounts in six evenings",
+      "description": "A live class for founders and owner-managers who sign off accounts they do not fully understand. Six evenings, forty seats, your own figures on screen.",
+      "sections": [
+        {
+          "kind": "hero",
+          "eyebrow": "Live · Six evenings · 40 seats",
+          "headline": "Stop nodding along in your own finance meeting",
+          "subheadline": "Six evenings with your own accounts open on screen. By the last one you will read a P&L, a balance sheet and a cash flow without anybody translating them for you.",
+          "cta": { "label": "Reserve a seat", "href": "#session" },
+          "secondaryCta": { "label": "See the curriculum", "href": "#curriculum" },
+          "image": {
+            "slotId": "class-screen",
+            "alt": "A shared screen during the class, with a profit and loss statement annotated line by line"
+          }
+        },
+        {
+          "kind": "webinar-registration",
+          "heading": "The next intake",
+          "intro": "Six Tuesday evenings, live, capped at forty so everybody can ask something. Every session is recorded and the recordings are yours to keep.",
+          "startsAt": "2027-01-12T18:30:00Z",
+          "startsAtLabel": "First session",
+          "durationLabel": "90 minutes, six Tuesdays",
+          "bullets": [
+            "Bring your own accounts — we work on real numbers, not a worked example",
+            "Recordings posted within a day, yours permanently",
+            "A workbook per session, and a question thread that stays open",
+            "No accounting background assumed, and none required"
+          ]
+        },
+        {
+          "kind": "bio-credentials",
+          "name": "Dr Ellen Whitcombe",
+          "role": "Who teaches it",
+          "body": [
+            "Ellen spent eleven years as a finance director in manufacturing and healthcare before deciding that most of the job was translation, and that the translation could be taught.",
+            "She has run this class thirty-one times since 2021. The format has changed twice; the principle — your numbers, not a case study — has not."
+          ],
+          "portrait": { "slotId": "teacher-portrait", "alt": "A portrait placeholder for the teacher" },
+          "credentials": [
+            "FD, eleven years",
+            "31 cohorts since 2021",
+            "1,180 people taught",
+            "ICAEW member"
+          ],
+          "cta": { "label": "Read Ellen's full background", "href": "/" }
+        },
+        {
+          "kind": "steps",
+          "heading": "Six evenings, six things you will be able to do",
+          "intro": "Each session ends with something you can do on your own accounts before the next one.",
+          "steps": [
+            {
+              "title": "Where the money actually went",
+              "body": "Read a profit and loss statement top to bottom and say, in one sentence, what happened last quarter and why."
+            },
+            {
+              "title": "What you own and what you owe",
+              "body": "Read a balance sheet as a picture of a moment, and spot the three things that most often hide on one."
+            },
+            {
+              "title": "Profit is not cash",
+              "body": "Follow a cash flow statement and explain why a profitable month can leave you unable to pay a supplier."
+            },
+            {
+              "title": "The numbers behind a price",
+              "body": "Work out contribution, break-even and the real margin on your best-selling thing. Most people are surprised."
+            },
+            {
+              "title": "Reading somebody else's accounts",
+              "body": "Open a competitor's or a supplier's filed accounts and get three useful facts out of them in ten minutes."
+            },
+            {
+              "title": "The conversation with your accountant",
+              "body": "The eight questions worth asking, and how to tell a good answer from a comfortable one."
+            }
+          ]
+        },
+        {
+          "kind": "bonus-stack",
+          "heading": "What a seat includes",
+          "intro": "The class is the thing. The rest is what makes it stick after the sixth Tuesday.",
+          "items": [
+            { "title": "Six live sessions", "body": "Ninety minutes each, recorded, yours to keep.", "value": "£420" },
+            { "title": "The six workbooks", "body": "One per session, built to be filled in with your own figures.", "value": "£90" },
+            { "title": "The annotated example set", "body": "Three real sets of accounts, marked up line by line.", "value": "£75" },
+            { "title": "The question thread", "body": "Open for twelve months after your cohort ends.", "value": "£110" },
+            { "title": "A one-to-one review", "body": "Twenty minutes on your own accounts, booked whenever you are ready.", "value": "£150" }
+          ],
+          "totalLabel": "Bought separately",
+          "totalValue": "£845",
+          "cta": { "label": "Reserve a seat — £420", "href": "#session" }
+        },
+        {
+          "kind": "testimonials",
+          "heading": "From people who took it",
+          "items": [
+            {
+              "quote": "I had signed off five years of accounts I could not have explained. I can now. That is worth more than the fee by a very large multiple.",
+              "attribution": "Gemma Ashworth",
+              "role": "Founder, agency",
+              "avatar": { "slotId": "face-gemma", "alt": "A portrait placeholder" }
+            },
+            {
+              "quote": "Session three is the one. I finally understood why our best month on paper was the month we nearly ran out of money.",
+              "attribution": "Tobias Lindgren",
+              "role": "Owner, manufacturing",
+              "avatar": { "slotId": "face-tobias", "alt": "A portrait placeholder" }
+            },
+            {
+              "quote": "Our accountant noticed. He said the questions got better, which he seemed to find both pleasing and slightly alarming.",
+              "attribution": "Priya Chandrasekaran",
+              "role": "Managing Director",
+              "avatar": { "slotId": "face-priya", "alt": "A portrait placeholder" }
+            }
+          ]
+        },
+        {
+          "kind": "countdown",
+          "heading": "Forty seats, and they have gone early three cohorts running",
+          "body": "Registration closes when the seats do or when the date arrives, whichever is first. When it passes this page says so rather than pretending.",
+          "endsAt": "2027-01-05T23:59:00Z",
+          "endsAtLabel": "Registration closes",
+          "expiredText": "This intake has closed. Join the list and you will hear when the next one opens."
+        },
+        {
+          "kind": "faq",
+          "heading": "Questions worth answering first",
+          "items": [
+            {
+              "question": "Do I need an accounting background?",
+              "answer": "No, and the class assumes none. If you can read a bank statement you have everything the first session needs."
+            },
+            {
+              "question": "What if I cannot make a Tuesday?",
+              "answer": "Every session is recorded and posted within a day, and the workbook carries the exercise. Two or three people in every cohort do the whole thing from recordings."
+            },
+            {
+              "question": "Will my own figures be visible to other people?",
+              "answer": "Never. You work on your own accounts on your own screen. The shared examples are three anonymised real sets we supply."
+            },
+            {
+              "question": "Is this suitable for a team?",
+              "answer": "Yes, and two or three people from the same business often take it together. Email us for a group rate rather than booking separately."
+            },
+            {
+              "question": "Can my company pay?",
+              "answer": "Yes. We invoice, and the invoice carries whatever purchase order reference your finance team needs."
+            }
+          ]
+        },
+        {
+          "kind": "cta-band",
+          "headline": "Six Tuesdays. Your own numbers. No translation.",
+          "body": "Forty seats, recordings included, and a question thread that stays open for a year.",
+          "cta": { "label": "Reserve a seat", "href": "#session" },
+          "secondaryCta": { "label": "Read the questions", "href": "#faq" }
+        },
+        {
+          "kind": "footer",
+          "heading": "Plain Numbers",
+          "columns": [
+            {
+              "heading": "The class",
+              "links": [
+                { "label": "The session", "href": "#session" },
+                { "label": "Curriculum", "href": "#curriculum" },
+                { "label": "What is included", "href": "#included" }
+              ]
+            },
+            {
+              "heading": "For teams",
+              "links": [
+                { "label": "Group rates", "href": "#faq" },
+                { "label": "Invoicing", "href": "#faq" },
+                { "label": "In-house delivery", "href": "/" }
+              ]
+            },
+            {
+              "heading": "About",
+              "links": [
+                { "label": "Ellen Whitcombe", "href": "#teacher" },
+                { "label": "Past cohorts", "href": "/" },
+                { "label": "Contact", "href": "mailto:hello@example.com" }
+              ]
+            },
+            {
+              "heading": "Legal",
+              "links": [
+                { "label": "Terms", "href": "/" },
+                { "label": "Privacy", "href": "/" },
+                { "label": "Refunds", "href": "/" }
+              ]
+            }
+          ],
+          "note": "Replace this notice, the teacher, the dates, the prices and the company details with your own before the page goes live."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "site",
+  "name": "Course and webinar registration",
+  "version": "1.0.0",
+  "description": "A registration page for a live class: a coral-and-cyan hero, the session details as a ticket stub, who is teaching it, the curriculum week by week, what comes with a seat, the voices, the deadline, the questions and a closing band.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

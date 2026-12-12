@@ -1,0 +1,47 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  subheadline: string;
+  cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  image?: { slotId: string; alt: string };
+}
+
+const { eyebrow, headline, subheadline, cta, secondaryCta, image } = Astro.props;
+---
+
+<section class="block opening">
+  <div class="shell opening__inner">
+    <div class="opening__copy">
+      {eyebrow && <p class="meta"><em>{eyebrow}</em></p>}
+      <h1 class="display">{headline}</h1>
+      <p class="lede">{subheadline}</p>
+      <div class="opening__actions">
+        {cta && <a class="btn btn--solid" href={cta.href}>{cta.label}</a>}
+        {secondaryCta && <a class="btn btn--line" href={secondaryCta.href}>{secondaryCta.label}</a>}
+      </div>
+    </div>
+    {image && (
+      <div class="opening__media">
+        <SlotImage slot-id={image.slotId} alt={image.alt} width={780} height={700} priority />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .opening { padding-block: clamp(3rem, 6vw, 5rem); }
+  .opening__inner { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .opening__inner { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; } }
+  .opening__copy { max-width: 34rem; }
+  .opening__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+  .opening__media { position: relative; }
+  .opening__media::before {
+    content: ""; position: absolute; inset-block: 8% -4%; inset-inline: 10% -5%;
+    background: var(--t-accent); opacity: 0.12; border-radius: var(--t-radius);
+  }
+  .opening__media :global(img) { position: relative; width: 100%; border-radius: var(--t-radius); }
+</style>

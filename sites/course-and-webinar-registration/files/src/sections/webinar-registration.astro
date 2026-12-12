@@ -1,0 +1,79 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  startsAt?: string;
+  startsAtLabel?: string;
+  durationLabel?: string;
+  bullets: string[];
+}
+
+const { heading, intro, startsAt, startsAtLabel, durationLabel, bullets } = Astro.props;
+// Formatted at BUILD time, in UTC, so the printed date matches the machine
+// value in the `datetime` attribute rather than the builder's own timezone.
+const when =
+  startsAt === undefined
+    ? null
+    : new Intl.DateTimeFormat("en-GB", {
+        dateStyle: "full",
+        timeStyle: "short",
+        timeZone: "UTC",
+      }).format(new Date(startsAt));
+---
+
+<section class="block block--tint" id="session">
+  <div class="shell">
+    <div class="stub">
+      <div class="stub__body">
+        {heading && <h2 class="title">{heading}</h2>}
+        {intro && <p class="stub__intro">{intro}</p>}
+        <ul class="stub__list" role="list">
+          {bullets.map((bullet) => (
+            <li class="stub__item">
+              <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="stub__tear">
+        {startsAtLabel && <p class="stub__label">{startsAtLabel}</p>}
+        {when !== null && startsAt !== undefined && (
+          <time class="stub__when" datetime={startsAt}>{when}</time>
+        )}
+        {durationLabel && <p class="stub__duration">{durationLabel}</p>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .stub {
+    display: grid; gap: 0;
+    background: var(--t-surface); border: 1px solid var(--t-hairline); border-radius: var(--t-radius);
+    overflow: hidden;
+  }
+  @media (min-width: 860px) { .stub { grid-template-columns: 1.6fr 1fr; } }
+  .stub__body { padding: clamp(1.75rem, 4vw, 3rem); }
+  .stub__intro { margin: 1.5rem 0 0; }
+  .stub__list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+  .stub__item { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; font-size: 0.9375rem; }
+  .stub__item svg { margin-top: 0.5rem; color: var(--t-primary); }
+  /* The perforation: a dashed rule on the seam, horizontal on a phone and
+     vertical once the stub sits beside the body. */
+  .stub__tear {
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    background: var(--t-primary);
+    color: color-mix(in srgb, var(--t-on-primary) 82%, transparent);
+    border-top: 3px dashed var(--t-surface);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  @media (min-width: 860px) { .stub__tear { border-top: 0; border-left: 3px dashed var(--t-surface); } }
+  .stub__label { margin: 0; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+  .stub__when {
+    display: block; margin-top: 0.875rem; color: var(--t-on-primary);
+    font-size: clamp(1.25rem, 2.4vw, 1.625rem); font-weight: 800;
+    letter-spacing: -0.02em; line-height: 1.25; font-variant-numeric: tabular-nums;
+  }
+  .stub__duration { margin: 0.875rem 0 0; font-size: 0.875rem; }
+</style>

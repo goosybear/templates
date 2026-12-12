@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 700" role="img" aria-hidden="true" focusable="false">
+  <rect width="780" height="700" fill="#f8f8f8"/>
+  <rect x="50" y="60" width="680" height="480" rx="10" fill="#ffffff" stroke="#eeeeee" stroke-width="3"/>
+  <rect x="50" y="60" width="680" height="46" rx="10" fill="#222222"/>
+  <circle cx="80" cy="83" r="6" fill="#e8505b"/><circle cx="102" cy="83" r="6" fill="#25b1c8"/><circle cx="124" cy="83" r="6" fill="#ffffff" opacity="0.3"/>
+  <g font-family="Muli, system-ui, sans-serif" font-size="15" fill="#666666">
+    <text x="90" y="160">Revenue</text><text x="90" y="200">Cost of sales</text><text x="90" y="240">Gross profit</text>
+    <text x="90" y="290">Overheads</text><text x="90" y="330">Operating profit</text><text x="90" y="380">Interest</text>
+    <text x="90" y="420">Profit before tax</text>
+  </g>
+  <g font-family="Muli, system-ui, sans-serif" font-size="15" font-weight="700" fill="#222222" text-anchor="end">
+    <text x="470" y="160">1,284,000</text><text x="470" y="200">(742,500)</text><text x="470" y="240">541,500</text>
+    <text x="470" y="290">(398,100)</text><text x="470" y="330">143,400</text><text x="470" y="380">(18,200)</text>
+    <text x="470" y="420">125,200</text>
+  </g>
+  <line x1="90" y1="215" x2="470" y2="215" stroke="#eeeeee" stroke-width="2"/>
+  <line x1="90" y1="345" x2="470" y2="345" stroke="#eeeeee" stroke-width="2"/>
+  <rect x="82" y="312" width="396" height="30" rx="6" fill="#e8505b" opacity="0.14"/>
+  <rect x="82" y="402" width="396" height="30" rx="6" fill="#25b1c8" opacity="0.18"/>
+  <g stroke="#e8505b" stroke-width="3" fill="none">
+    <path d="M500 327 h60 a10 10 0 0 1 10 10 v40" stroke-linecap="round"/>
+  </g>
+  <rect x="520" y="382" width="180" height="90" rx="8" fill="#e8505b"/>
+  <rect x="540" y="404" width="120" height="9" rx="4.5" fill="#ffffff" opacity="0.9"/>
+  <rect x="540" y="424" width="90" height="9" rx="4.5" fill="#ffffff" opacity="0.6"/>
+  <rect x="540" y="444" width="110" height="9" rx="4.5" fill="#ffffff" opacity="0.6"/>
+  <g>
+    <rect x="50" y="580" width="150" height="70" rx="10" fill="#ffffff" stroke="#eeeeee" stroke-width="3"/>
+    <circle cx="90" cy="615" r="16" fill="#25b1c8" opacity="0.4"/>
+    <rect x="118" y="606" width="60" height="8" rx="4" fill="#666666" opacity="0.5"/>
+    <rect x="118" y="622" width="44" height="8" rx="4" fill="#666666" opacity="0.3"/>
+  </g>
+  <g>
+    <rect x="220" y="580" width="150" height="70" rx="10" fill="#ffffff" stroke="#eeeeee" stroke-width="3"/>
+    <circle cx="260" cy="615" r="16" fill="#e8505b" opacity="0.4"/>
+    <rect x="288" y="606" width="60" height="8" rx="4" fill="#666666" opacity="0.5"/>
+    <rect x="288" y="622" width="44" height="8" rx="4" fill="#666666" opacity="0.3"/>
+  </g>
+  <g>
+    <rect x="390" y="580" width="150" height="70" rx="10" fill="#ffffff" stroke="#eeeeee" stroke-width="3"/>
+    <circle cx="430" cy="615" r="16" fill="#25b1c8" opacity="0.25"/>
+    <rect x="458" y="606" width="60" height="8" rx="4" fill="#666666" opacity="0.5"/>
+    <rect x="458" y="622" width="44" height="8" rx="4" fill="#666666" opacity="0.3"/>
+  </g>
+  <rect x="560" y="580" width="170" height="70" rx="10" fill="#222222"/>
+  <rect x="588" y="606" width="80" height="9" rx="4.5" fill="#ffffff" opacity="0.85"/>
+  <rect x="588" y="624" width="56" height="9" rx="4.5" fill="#ffffff" opacity="0.4"/>
+</svg>

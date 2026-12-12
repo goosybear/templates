@@ -1,0 +1,47 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  steps: { title: string; body: string }[];
+}
+
+const { heading, intro, steps } = Astro.props;
+---
+
+<section class="block block--tint" id="curriculum">
+  <div class="shell">
+    <div class="block__head centred">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <ol class="weeks" role="list">
+      {steps.map((step, index) => (
+        <li class="week">
+          <span class="week__badge" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <div class="week__text">
+            <h3 class="week__title">{step.title}</h3>
+            <p class="week__body">{step.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .weeks { list-style: none; margin: 0 auto; padding: 0; max-width: 48rem; display: grid; gap: 1rem; }
+  .week {
+    display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start;
+    background: var(--t-surface); border: 1px solid var(--t-hairline); border-radius: var(--t-radius);
+    padding: 1.75rem; transition: border-color 200ms ease, translate 200ms ease;
+  }
+  .week:hover { border-color: var(--t-primary); translate: 0 -2px; }
+  .week__badge {
+    width: 3rem; height: 3rem; display: grid; place-items: center; border-radius: 999px;
+    background: color-mix(in srgb, var(--t-primary) 10%, var(--t-surface));
+    color: var(--t-primary); font-weight: 800; font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .week__title { margin: 0 0 0.5rem; color: var(--heading); font-size: 1.125rem; font-weight: 800; }
+  .week__body { margin: 0; font-size: 0.9375rem; }
+</style>

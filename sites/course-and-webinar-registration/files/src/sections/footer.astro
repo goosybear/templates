@@ -1,0 +1,41 @@
+---
+export interface Props {
+  heading?: string;
+  columns: { heading?: string; links: { label: string; href: string }[] }[];
+  note?: string;
+}
+
+const { heading, columns, note } = Astro.props;
+---
+
+<section class="block ends">
+  <div class="shell">
+    {heading && <p class="ends__brand">{heading}</p>}
+    <div class="ends__cols">
+      {columns.map((column) => (
+        <div>
+          {column.heading && <p class="ends__head">{column.heading}</p>}
+          <ul class="ends__links" role="list">
+            {column.links.map((link) => (
+              <li><a class="ends__link" href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {note && <p class="ends__note">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .ends { padding-block: clamp(2.75rem, 5vw, 4rem); background: var(--tint); }
+  .ends__brand { margin: 0 0 2.5rem; color: var(--heading); font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; }
+  .ends__cols { display: grid; gap: 2rem; }
+  @media (min-width: 640px) { .ends__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .ends__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .ends__head { margin: 0 0 0.75rem; color: var(--t-primary); font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
+  .ends__links { list-style: none; margin: 0; padding: 0; }
+  .ends__link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; }
+  .ends__link:hover { color: var(--t-primary); }
+  .ends__note { margin: 2.5rem 0 0; color: var(--meta); font-size: 0.8125rem; }
+</style>
