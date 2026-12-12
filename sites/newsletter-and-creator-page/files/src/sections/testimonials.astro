@@ -1,0 +1,39 @@
+---
+export interface Props {
+  heading?: string;
+  items: { quote: string; attribution: string; role?: string }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="block block--rule">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+    </div>
+    <div class="replies">
+      {items.map((item) => (
+        <figure class="reply">
+          <blockquote class="reply__quote"><p>{item.quote}</p></blockquote>
+          <figcaption class="reply__by">
+            <span class="reply__name">{item.attribution}</span>
+            {item.role && <span class="reply__role">{item.role}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Set as replies to a letter, not as marketing cards: a dim header line, the
+     text, and a rule. It looks like a mailbox because that is the product. */
+  .replies { display: grid; gap: 1.5rem; }
+  .reply { margin: 0; background: var(--tint); border-radius: var(--t-radius); padding: 1.5rem; }
+  .reply__quote { margin: 0 0 1rem; }
+  .reply__quote p { margin: 0; font-size: 0.9375rem; }
+  .reply__quote p::before { content: "> "; color: var(--t-accent); }
+  .reply__by { display: flex; flex-wrap: wrap; gap: 0 0.75rem; font-size: 0.8125rem; color: var(--t-muted); }
+  .reply__name { color: var(--heading); font-weight: 700; }
+</style>

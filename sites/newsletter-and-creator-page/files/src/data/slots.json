@@ -1,0 +1,12 @@
+{
+  "letter-plate": {
+    "src": "/img/letter-plate.svg",
+    "width": 760,
+    "height": 340
+  },
+  "writer-portrait": {
+    "src": "/img/writer-portrait.svg",
+    "width": 96,
+    "height": 96
+  }
+}

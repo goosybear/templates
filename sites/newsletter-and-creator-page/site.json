@@ -1,0 +1,25 @@
+{
+  "format": "goosy.site/1",
+  "category": "creator",
+  "tags": [
+    "newsletter",
+    "creator",
+    "writing",
+    "subscribe",
+    "editorial",
+    "monospace",
+    "astro"
+  ],
+  "params_schema": {
+    "slots": [
+      "brand",
+      "letter-plate",
+      "writer-portrait"
+    ]
+  },
+  "spdx_id": "MIT",
+  "upstream_repo": "https://github.com/satnaing/astro-paper",
+  "upstream_commit": "35cfa7fbe0b897306d27670d3819e55d5205f3dd",
+  "license_file_path": "vendor/pages-templates/astropaper-creator-letter/LICENSE.md",
+  "attribution": "Design vendored from AstroPaper (https://github.com/satnaing/astro-paper), MIT © 2023 Sat Naing."
+}

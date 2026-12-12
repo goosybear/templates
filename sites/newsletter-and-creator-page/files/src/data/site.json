@@ -1,0 +1,173 @@
+{
+  "siteName": "The Margin",
+  "tagline": "One letter a week about the parts of a working life nobody puts on a slide.",
+  "whatWeDo": "A newsletter and creator page: the pitch, who writes it, what is in each letter, a sample, what readers say, the questions and a subscribe band.",
+  "brand": {
+    "primaryColor": "#006cac",
+    "accentColor": "#006cac",
+    "inkColor": "#282728",
+    "surfaceColor": "#fdfdfd",
+    "radius": "0.25rem",
+    "typeScale": { "baseRem": 1, "ratio": 1.2 }
+  },
+  "nav": [
+    { "label": "Inside", "href": "#inside" },
+    { "label": "Sample", "href": "#sample" },
+    { "label": "Questions", "href": "#faq" }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "title": "The Margin — one letter a week, on the parts of the work nobody slides",
+      "description": "A Thursday letter for people who run something small: what went wrong this week, what it cost, and what would have caught it. Roughly 1,400 words, no sponsors.",
+      "sections": [
+        {
+          "kind": "hero",
+          "eyebrow": "Thursdays · ~1,400 words · No sponsors",
+          "headline": "One letter a week about the work nobody writes down",
+          "subheadline": "What went wrong this week, what it actually cost, and the thing that would have caught it a month earlier. Written for people who run something small enough to feel every decision.",
+          "cta": { "label": "Subscribe — free", "href": "/" },
+          "secondaryCta": { "label": "Read a sample first", "href": "#sample" },
+          "image": {
+            "slotId": "letter-plate",
+            "alt": "A letter laid out as a single reading column with a marked-up margin"
+          }
+        },
+        {
+          "kind": "bio-credentials",
+          "name": "Ruth Kellaway",
+          "role": "Who writes it",
+          "body": [
+            "I have run a six-person studio since 2016, badly for the first three years and then somewhat less badly. The letter is the notebook I kept during the badly part, continued.",
+            "There are no sponsors, no affiliate links and no course at the end of it. If that changes I will say so in the letter before it changes, not after."
+          ],
+          "portrait": { "slotId": "writer-portrait", "alt": "A portrait placeholder for the writer" },
+          "credentials": [
+            "Writing weekly since March 2021",
+            "214 letters, none missed",
+            "9,400 readers, no paid acquisition",
+            "Studio of six, running since 2016"
+          ],
+          "cta": { "label": "The full archive", "href": "/" }
+        },
+        {
+          "kind": "features",
+          "heading": "What is actually in a letter",
+          "intro": "The same four parts every week, which is the only reason I have never missed one.",
+          "items": [
+            {
+              "title": "The thing that went wrong",
+              "body": "Named, dated and costed. Not a parable with the details filed off — the actual invoice, the actual conversation, the actual number."
+            },
+            {
+              "title": "What it cost",
+              "body": "In money where it was money, in hours where it was hours, and in the thing nobody costs, which is the week afterwards where nobody can concentrate."
+            },
+            {
+              "title": "The earlier signal",
+              "body": "Almost every expensive mistake was visible a month before it landed. This is the part readers say they reread."
+            },
+            {
+              "title": "One thing worth stealing",
+              "body": "A template, a question, a rule. Short enough to use this week rather than to file for a quarter when things calm down."
+            }
+          ]
+        },
+        {
+          "kind": "prose",
+          "heading": "A paragraph from last Thursday",
+          "body": [
+            "The invoice we did not send in April cost us eleven thousand pounds, and it did not cost us that because the client refused to pay. It cost us that because by the time we noticed, the person who had done the work had left, the notes were in a chat thread nobody could search, and we had to negotiate down to a number we could actually defend.",
+            "The signal was there in the first week of April: our billing spreadsheet had one row with no date in it. One row. I looked at that spreadsheet at least six times that month and the empty cell never once registered as a thing that meant anything.",
+            "So the thing worth stealing this week is not a billing system. It is a rule: any row in any spreadsheet that has a blank where every other row has a value gets a red cell, automatically, and somebody's name against it by Friday. That is a ten-minute change and it is the cheapest eleven thousand pounds I have ever spent."
+          ]
+        },
+        {
+          "kind": "testimonials",
+          "heading": "What readers write back",
+          "items": [
+            {
+              "quote": "The only newsletter I read the week it arrives rather than in a batch six weeks later when I am clearing my inbox out of guilt.",
+              "attribution": "Devon Aramide",
+              "role": "Reader since 2022"
+            },
+            {
+              "quote": "I forwarded the one about the billing spreadsheet to my co-founder and we changed how we do invoicing the same afternoon.",
+              "attribution": "Sylvie Barthe",
+              "role": "Reader since 2023"
+            },
+            {
+              "quote": "It is the only writing about running a business I have found that does not end by trying to sell me the solution.",
+              "attribution": "Mo Hassanein",
+              "role": "Reader since 2021"
+            }
+          ]
+        },
+        {
+          "kind": "faq",
+          "heading": "Reasonable questions",
+          "items": [
+            {
+              "question": "How often, and how long?",
+              "answer": "Thursday mornings, around 1,400 words. Long enough to say something, short enough that you can read it before the day starts."
+            },
+            {
+              "question": "Is it free?",
+              "answer": "Yes, entirely, and there is no paid tier waiting behind it. Replace this answer if that is not true of your own letter."
+            },
+            {
+              "question": "Will you sell my email address?",
+              "answer": "No. It goes into one list, that list is used for this letter, and unsubscribing takes one click at the bottom of any issue."
+            },
+            {
+              "question": "Can I read the archive first?",
+              "answer": "All 214 issues are public and always will be. Start with the sample above and follow the archive link if the voice suits you."
+            },
+            {
+              "question": "Do you take sponsors?",
+              "answer": "Not today. If that changes it will be announced in the letter before the first sponsored issue, not alongside it."
+            }
+          ]
+        },
+        {
+          "kind": "cta-band",
+          "headline": "Thursday, then. Roughly 1,400 words.",
+          "body": "One click to unsubscribe, and the archive stays public whether you subscribe or not.",
+          "cta": { "label": "Subscribe — free", "href": "/" },
+          "secondaryCta": { "label": "Read the archive", "href": "/" }
+        },
+        {
+          "kind": "footer",
+          "heading": "The Margin",
+          "columns": [
+            {
+              "heading": "Read",
+              "links": [
+                { "label": "Archive", "href": "/" },
+                { "label": "Sample issue", "href": "#sample" },
+                { "label": "What is inside", "href": "#inside" }
+              ]
+            },
+            {
+              "heading": "About",
+              "links": [
+                { "label": "Who writes it", "href": "#who" },
+                { "label": "Questions", "href": "#faq" },
+                { "label": "Contact", "href": "mailto:hello@example.com" }
+              ]
+            },
+            {
+              "heading": "Legal",
+              "links": [
+                { "label": "Privacy", "href": "/" },
+                { "label": "Terms", "href": "/" },
+                { "label": "Unsubscribe", "href": "/" }
+              ]
+            }
+          ],
+          "note": "Replace this notice, the writer, the figures and the subscribe links with your own before the page goes live. The subscribe controls are links, not a form — point them at whatever list you actually run."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+---
+export interface Props {
+  heading?: string;
+  items: { question: string; answer: string }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="block block--rule" id="faq">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+    </div>
+    <div class="asked">
+      {items.map((item) => (
+        <details class="asked__item">
+          <summary class="asked__q">{item.question}</summary>
+          <p class="asked__a">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .asked__item { border-bottom: 1px solid var(--t-hairline); }
+  .asked__item:first-child { border-top: 1px solid var(--t-hairline); }
+  .asked__q {
+    display: flex; align-items: center; gap: 0.75rem; min-height: 48px;
+    padding-block: 1rem; cursor: pointer; list-style: none;
+    color: var(--heading); font-weight: 700; font-size: 0.9375rem;
+  }
+  .asked__q::-webkit-details-marker { display: none; }
+  .asked__q::before { content: "+"; color: var(--t-accent); font-weight: 700; }
+  .asked__item[open] .asked__q::before { content: "\2212"; }
+  .asked__a { margin: 0; padding: 0 0 1.25rem 1.5rem; color: var(--t-muted); font-size: 0.9375rem; }
+</style>

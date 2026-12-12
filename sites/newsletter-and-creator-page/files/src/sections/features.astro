@@ -1,0 +1,41 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  items: { title: string; body: string }[];
+}
+
+const { heading, intro, items } = Astro.props;
+---
+
+<section class="block block--rule" id="inside">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <ol class="parts" role="list">
+      {items.map((item, index) => (
+        <li class="part">
+          <span class="part__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <div>
+            <h3 class="part__title">{item.title}</h3>
+            <p class="part__body">{item.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .part {
+    display: grid; grid-template-columns: auto 1fr; gap: 1.25rem;
+    padding-block: 1.5rem; border-bottom: 1px solid var(--t-hairline);
+  }
+  .part:first-child { border-top: 1px solid var(--t-hairline); }
+  .part__number { color: var(--t-accent); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .part__title { margin: 0 0 0.375rem; color: var(--heading); font-size: 1.0625rem; font-weight: 700; }
+  .part__body { margin: 0; color: var(--t-muted); font-size: 0.9375rem; }
+</style>

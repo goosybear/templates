@@ -1,0 +1,232 @@
+/* THE DERIVED TOKENS FIRST — this import is the whole reason a Brand Kit
+   rebind reaches the page. `tokens.css` is written by the platform's derived
+   pass from the content model's `brand` block and REWRITTEN on every source
+   write, so the bound values arrive from the member's kit rather than from
+   whoever conformed this template. Everything after it is DERIVED FROM THEM:
+   there is no second palette in this file, and the template's authored colours
+   survive only as the `var(…, …)` FALLBACKS. */
+@import "./tokens.css";
+
+/* AstroPaper's token ladder, read from src/styles/theme.css
+   (satnaing/astro-paper @ 35cfa7f, MIT): a near-white ground, near-black text,
+   one blue accent, and a monospace face across the whole document. The design
+   is a reading column, so almost every rule here is about measure and rhythm
+   rather than colour. */
+:root {
+  /* ── the bound tokens, aliased to the names this sheet reads ── */
+  --t-primary: var(--primary, #006cac);
+  --t-accent: var(--accent, #006cac);
+  --t-ink: var(--foreground, #282728);
+  --t-surface: var(--background, #fdfdfd);
+  --t-muted: var(--muted, #6b7280);
+  --t-hairline: var(--border, #ece9e9);
+  --t-radius: var(--radius, 0.25rem);
+
+  /* ── the ladder, DERIVED ── */
+  --heading: var(--t-ink);
+  --tint: color-mix(in srgb, var(--t-ink) 4%, var(--t-surface));
+  --rule: color-mix(in srgb, var(--t-ink) 12%, var(--t-surface));
+  --primary-deep: color-mix(in srgb, var(--t-primary) 78%, var(--t-ink));
+  --measure: 48rem;
+  --font-mono:
+    "Google Sans Code", ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+    Consolas, "Liberation Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--t-surface);
+  color: var(--t-ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+/* The upstream's focus treatment: a DASHED outline at an offset, which is
+   unmistakable against a page with no other dashed line on it. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px dashed var(--t-accent);
+  outline-offset: 2px;
+  border-radius: var(--t-radius);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 60;
+  background: var(--t-accent);
+  color: var(--t-surface);
+  padding: 0.75rem 1rem;
+}
+
+/* ONE column, always. The measure is the design. */
+.shell {
+  width: min(100% - 2.5rem, var(--measure));
+  margin-inline: auto;
+}
+
+.label {
+  margin: 0 0 1rem;
+  color: var(--t-accent);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+.label::before {
+  content: "// ";
+  opacity: 0.6;
+}
+.display,
+.title {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.display {
+  font-size: clamp(2rem, 5vw, 2.875rem);
+  line-height: 1.2;
+}
+.title {
+  font-size: clamp(1.375rem, 2.8vw, 1.75rem);
+  line-height: 1.3;
+}
+/* The theme's signature: a wavy underline, used where a heading wants a mark
+   rather than a rule. It is the one flourish on the page. */
+.wavy {
+  text-decoration: underline wavy var(--t-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+.lede {
+  margin: 1.25rem 0 0;
+  color: var(--t-muted);
+  font-size: 1.0625rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--t-radius);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.btn--solid {
+  background: var(--t-accent);
+  color: var(--t-surface);
+}
+.btn--solid:hover {
+  background: var(--primary-deep);
+}
+.btn--line {
+  border: 1px solid var(--rule);
+  color: var(--heading);
+}
+.btn--line:hover {
+  border-color: var(--t-accent);
+  color: var(--t-accent);
+}
+
+.block {
+  padding-block: clamp(2.5rem, 5vw, 3.75rem);
+}
+.block--rule {
+  border-top: 1px solid var(--t-hairline);
+}
+.block__head {
+  margin-bottom: 2rem;
+}
+
+.header {
+  border-bottom: 1px solid var(--t-hairline);
+}
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1rem;
+}
+.header__brand {
+  color: var(--heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+}
+.header__nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--t-muted);
+}
+.header__nav a:hover {
+  color: var(--t-accent);
+  text-decoration: underline wavy var(--t-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.footer {
+  border-top: 1px solid var(--t-hairline);
+  padding-block: 1.5rem;
+  color: var(--t-muted);
+  font-size: 0.8125rem;
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  justify-content: space-between;
+}
+.footer p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
