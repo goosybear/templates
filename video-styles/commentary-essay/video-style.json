@@ -1,0 +1,126 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Commentary essay",
+  "summary": "A narrator off camera, cut fast over archive footage, stills and graphics that move with the music.",
+  "pick_when": "a long video that argues one idea in voiceover over footage, photos and diagrams, with no one on camera",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "footage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 3.1,
+      "range_s": null,
+      "min_s": 0.8,
+      "cut_on": "sentence",
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 10,
+      "pattern": "a fast teaser montage of the strongest footage, then the title",
+      "title_card": {
+        "shown": true,
+        "position": "middle"
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "regular",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": 1.2,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 100,
+        "sources": [
+          "generated"
+        ]
+      },
+      "overlays": [
+        "lower_third",
+        "hook_title",
+        "cta_card"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut",
+        "fade to black",
+        "cross dissolve"
+      ],
+      "frequency": "rare"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "medium"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 14,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "the voice carries it; the picture is always proving the line being said",
+        "archive clips, photos with slow moves and drawn diagrams, cut on the sentence"
+      ],
+      "vary": [
+        {
+          "axis": "the evidence",
+          "options": [
+            "archive footage",
+            "photos with a slow push or pan",
+            "a drawn diagram or waveform"
+          ]
+        },
+        {
+          "axis": "the ground",
+          "options": [
+            "dark and textured",
+            "full-bleed footage"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "broadside",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
