@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "talking-head-broll",
+  "version": "1.0.0",
+  "description": "A speaker filling the frame, cut every few seconds with B-roll.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:talking-head-broll"
+    ]
+  }
+}
