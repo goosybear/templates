@@ -1,0 +1,42 @@
+---
+export interface Props {
+  heading?: string;
+  items: { quote: string; attribution: string; role?: string }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="block block--rule">
+  <div class="shell">
+    {heading && <h2 class="title said__heading">{heading}</h2>}
+    <div class="said">
+      {items.map((item) => (
+        <figure class="said__item">
+          <blockquote class="said__quote"><p>{item.quote}</p></blockquote>
+          <figcaption class="said__by">
+            <span class="said__name">{item.attribution}</span>
+            {item.role && <span class="said__role">{item.role}</span>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .said__heading { margin-bottom: 3.5rem; max-width: 20ch; }
+  .said { display: grid; gap: 0; }
+  @media (min-width: 900px) { .said { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .said__item {
+    margin: 0; padding: 2rem 0;
+    border-top: 1px solid var(--t-hairline);
+    display: flex; flex-direction: column;
+  }
+  @media (min-width: 900px) { .said__item { padding: 2rem 2rem 2rem 0; } }
+  .said__quote { margin: 0 0 2rem; }
+  .said__quote p { margin: 0; color: var(--heading); font-size: 1.125rem; letter-spacing: -0.01em; }
+  .said__by { margin-top: auto; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .said__name { display: block; color: var(--t-accent); }
+  .said__role { display: block; }
+</style>

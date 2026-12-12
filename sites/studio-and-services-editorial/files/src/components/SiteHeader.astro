@@ -1,0 +1,17 @@
+---
+export interface Props {
+  siteName: string;
+  nav: { label: string; href: string }[];
+}
+
+const { siteName, nav } = Astro.props;
+---
+
+<header class="header">
+  <div class="shell header__inner">
+    <a class="header__brand" href="/">{siteName}</a>
+    <nav class="header__nav" aria-label="Primary">
+      {nav.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+  </div>
+</header>

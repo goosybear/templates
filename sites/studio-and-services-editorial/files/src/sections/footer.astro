@@ -1,0 +1,41 @@
+---
+export interface Props {
+  heading?: string;
+  columns: { heading?: string; links: { label: string; href: string }[] }[];
+  note?: string;
+}
+
+const { heading, columns, note } = Astro.props;
+---
+
+<section class="block colophon">
+  <div class="shell">
+    {heading && <p class="colophon__brand">{heading}</p>}
+    <div class="colophon__cols">
+      {columns.map((column) => (
+        <div>
+          {column.heading && <p class="colophon__head">{column.heading}</p>}
+          <ul class="colophon__links" role="list">
+            {column.links.map((link) => (
+              <li><a class="colophon__link" href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {note && <p class="colophon__note">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .colophon { padding-block: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--t-hairline); }
+  .colophon__brand { margin: 0 0 3rem; color: var(--heading); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 600; letter-spacing: -0.04em; }
+  .colophon__cols { display: grid; gap: 2.5rem; }
+  @media (min-width: 640px) { .colophon__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .colophon__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .colophon__head { margin: 0 0 1rem; color: var(--t-accent); font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .colophon__links { list-style: none; margin: 0; padding: 0; }
+  .colophon__link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; }
+  .colophon__link:hover { color: var(--heading); }
+  .colophon__note { margin: 3rem 0 0; font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.06em; }
+</style>

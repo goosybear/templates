@@ -1,0 +1,42 @@
+{
+  "studio-spread": {
+    "src": "/img/studio-spread.svg",
+    "width": 1200,
+    "height": 620
+  },
+  "work-meridian": {
+    "src": "/img/work-meridian.svg",
+    "width": 900,
+    "height": 620
+  },
+  "work-halloway": {
+    "src": "/img/work-halloway.svg",
+    "width": 900,
+    "height": 620
+  },
+  "work-tessera": {
+    "src": "/img/work-tessera.svg",
+    "width": 900,
+    "height": 620
+  },
+  "work-brightpath": {
+    "src": "/img/work-brightpath.svg",
+    "width": 900,
+    "height": 620
+  },
+  "work-kestrel": {
+    "src": "/img/work-kestrel.svg",
+    "width": 900,
+    "height": 620
+  },
+  "work-orrery": {
+    "src": "/img/work-orrery.svg",
+    "width": 900,
+    "height": 620
+  },
+  "studio-process": {
+    "src": "/img/studio-process.svg",
+    "width": 820,
+    "height": 900
+  }
+}

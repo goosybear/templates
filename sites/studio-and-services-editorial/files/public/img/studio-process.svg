@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 900" role="img" aria-hidden="true" focusable="false">
+  <rect width="820" height="900" fill="#ffffff"/>
+  <g stroke="#e5e5e5" stroke-width="1">
+    <line x1="0" y1="150" x2="820" y2="150"/><line x1="0" y1="300" x2="820" y2="300"/>
+    <line x1="0" y1="450" x2="820" y2="450"/><line x1="0" y1="600" x2="820" y2="600"/>
+    <line x1="0" y1="750" x2="820" y2="750"/>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="13" letter-spacing="2" fill="#737373">
+    <text x="40" y="112">WK 01</text><text x="40" y="262">WK 03</text><text x="40" y="412">WK 05</text>
+    <text x="40" y="562">WK 07</text><text x="40" y="712">WK 09</text>
+  </g>
+  <rect x="140" y="52" width="180" height="76" rx="6" fill="#f5f5f5"/>
+  <rect x="340" y="52" width="120" height="76" rx="6" fill="#f5f5f5"/>
+  <rect x="160" y="202" width="250" height="76" rx="6" fill="#171717"/>
+  <rect x="430" y="202" width="130" height="76" rx="6" fill="#f5f5f5"/>
+  <rect x="140" y="352" width="160" height="76" rx="6" fill="#f5f5f5"/>
+  <rect x="320" y="352" width="220" height="76" rx="6" fill="#ff4400"/>
+  <rect x="200" y="502" width="300" height="76" rx="6" fill="#f5f5f5"/>
+  <rect x="520" y="502" width="110" height="76" rx="6" fill="#171717"/>
+  <rect x="140" y="652" width="360" height="76" rx="6" fill="#f5f5f5"/>
+  <rect x="520" y="652" width="160" height="76" rx="6" fill="#ff4400"/>
+  <rect x="140" y="802" width="540" height="10" rx="5" fill="#171717" opacity="0.85"/>
+  <rect x="140" y="830" width="420" height="10" rx="5" fill="#737373" opacity="0.4"/>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "site",
+  "name": "Studio and services, editorial",
+  "version": "1.0.0",
+  "description": "A studio site for people who sell work rather than software: a near-black editorial page with one hot accent, a tabular-figure statistics rule, the services list as a numbered index, a work gallery, the way of working, the voices, the contact card and a closing band.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
