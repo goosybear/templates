@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "stacked-split",
+  "version": "1.0.0",
+  "description": "A speaker in one band and the thing being discussed in the other, a header pinned on the divider.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:stacked-split"
+    ]
+  }
+}
