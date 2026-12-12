@@ -1,0 +1,154 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Faceless voiceover",
+  "summary": "A narrated short over pictures made for it, one treatment over all of them.",
+  "pick_when": "nobody is on camera and the voice carries it (5.8)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 30,
+        "max": 60
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "visuals",
+          "fraction": 1,
+          "base": "generated_clip"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 2.5,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": "sentence",
+      "silence_trim": "off"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "the hook line over the strongest visual, then three beats and a close",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-highlight"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": [
+          "generated"
+        ]
+      },
+      "overlays": []
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "every_cut"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "narration over pictures, nobody on camera",
+        "one treatment over every picture so mixed sources read as one film",
+        "a score under the story rather than a beat"
+      ],
+      "vary": [
+        {
+          "axis": "the treatment",
+          "options": [
+            "a blurred mirror fill around wide pictures",
+            "scanlines",
+            "a halftone print",
+            "liquid wipes between pictures"
+          ]
+        },
+        {
+          "axis": "the voice",
+          "options": [
+            "first person",
+            "third person, documentary"
+          ]
+        },
+        {
+          "axis": "the pictures",
+          "options": [
+            "generated footage of each beat",
+            "the real sources as cards (a post, a headline)",
+            "illustration that follows the narration"
+          ]
+        },
+        {
+          "axis": "a pattern break",
+          "options": [
+            "a news-alert sting midway",
+            "none"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "eTC90wKVxXg",
+          "shows": "a fast archive montage"
+        },
+        {
+          "youtube_id": "gYCDyz2X-4U",
+          "shows": "a news sting and wide pictures in a mirrored fill"
+        },
+        {
+          "youtube_id": "nC7Q1KJQZUQ",
+          "shows": "a historical montage under a post card"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "creative-mode",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
