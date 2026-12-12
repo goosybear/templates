@@ -1,0 +1,170 @@
+{
+  "format": "goosy.video_look/1",
+  "look": "Populist editorial poster — Shrikhand display tilted −6°..+2°, Libre Baskerville serif body, Space Grotesk mono chrome, four colors only (white / brown-black ink / tomato red / off-white), double-border grids (3px+1.5px), red leftbar cards, red em-dash bullets, stacked text-shadow on red display, square corners",
+  "pick_when": "powerful / printed / restrained; a product that wants editorial authority and vintage gravitas",
+  "spec": {
+    "colors": {
+      "bg": "#FFFFFF",
+      "red": "#D8000F",
+      "dark": "#1C1410",
+      "light": "#F5F2EF"
+    },
+    "typography": {
+      "body": {
+        "cqw": 0.85,
+        "color": "dark",
+        "weight": 400,
+        "fontFamily": "Libre Baskerville",
+        "lineHeight": 1.75
+      },
+      "label": {
+        "px": 10,
+        "color": "red",
+        "upper": true,
+        "weight": 600,
+        "tracking": "2px",
+        "fontFamily": "Space Grotesk"
+      },
+      "stat-big": {
+        "cqw": 22,
+        "color": "red",
+        "rotate": "-6deg",
+        "weight": 400,
+        "fontFamily": "Shrikhand",
+        "lineHeight": 0.82
+      },
+      "body-cell": {
+        "cqw": 0.7,
+        "weight": 400,
+        "fontFamily": "Libre Baskerville",
+        "lineHeight": 1.55
+      },
+      "close-big": {
+        "cqw": 13.5,
+        "color": "red",
+        "rotate": "-5deg",
+        "weight": 400,
+        "fontFamily": "Shrikhand",
+        "lineHeight": 0.88
+      },
+      "red-quote": {
+        "cqw": 4.7,
+        "color": "bg",
+        "shadow": "stacked",
+        "weight": 400,
+        "fontFamily": "Shrikhand",
+        "lineHeight": 1.15
+      },
+      "card-title": {
+        "cqw": 1.9,
+        "color": "dark",
+        "weight": 400,
+        "fontFamily": "Shrikhand",
+        "lineHeight": 1.1
+      },
+      "hero-title": {
+        "cqw": 11.5,
+        "color": "dark",
+        "weight": 400,
+        "fontFamily": "Shrikhand",
+        "lineHeight": 0.88
+      },
+      "bullet-body": {
+        "cqw": 0.62,
+        "weight": 400,
+        "fontFamily": "Space Grotesk",
+        "lineHeight": 1.45
+      },
+      "cell-number": {
+        "cqw": 2.7,
+        "color": "red",
+        "weight": 400,
+        "fontFamily": "Shrikhand",
+        "lineHeight": 1
+      },
+      "hero-title-red": {
+        "cqw": 13.5,
+        "color": "red",
+        "rotate": "-4deg",
+        "weight": 400,
+        "fontFamily": "Shrikhand",
+        "lineHeight": 0.85
+      },
+      "section-header": {
+        "cqw": 3.3,
+        "color": "dark",
+        "weight": 400,
+        "fontFamily": "Shrikhand",
+        "lineHeight": 1
+      },
+      "hero-title-bottom": {
+        "cqw": 10.4,
+        "color": "dark",
+        "rotate": "2deg",
+        "weight": 400,
+        "fontFamily": "Shrikhand",
+        "lineHeight": 0.9
+      }
+    },
+    "spacing": {
+      "gap-grid": "1.5cqw 2cqw",
+      "pad-slide": "3cqw 3.6cqw"
+    },
+    "components": {
+      "bullet": {
+        "color": "{colors.red}",
+        "marker": "red em-dash (—) or round (•) glyph at absolute-left",
+        "description": "No default disc bullets; capped at three."
+      },
+      "fin-grid": {
+        "rule": "0.15cqw solid {colors.dark} inner (touching at intersections)",
+        "border": "0.3cqw solid {colors.dark} outer",
+        "rounded": "0",
+        "typography": "{typography.cell-number} ({colors.red}) + {typography.label} + {typography.body-cell}",
+        "description": "The double-border tabular signature."
+      },
+      "stat-big": {
+        "color": "{colors.red} (or {colors.bg} on red with stacked shadow)",
+        "transform": "rotate(-6deg)",
+        "typography": "{typography.stat-big}",
+        "description": "Hero numeral at poster scale."
+      },
+      "red-panel": {
+        "textColor": "{colors.bg}",
+        "description": "Full-bleed statement surface; display carries the stacked text-shadow.",
+        "backgroundColor": "{colors.red}"
+      },
+      "dark-panel": {
+        "textColor": "{colors.bg}",
+        "description": "Full-bleed dark statement surface; red accents.",
+        "backgroundColor": "{colors.dark}"
+      },
+      "progress-bar": {
+        "size": "0.5cqw tall, bottom edge, width grows with index",
+        "description": "The most prominent chrome.",
+        "backgroundColor": "{colors.red}"
+      },
+      "hero-title-stack": {
+        "transform": "≥4 tilt (−4°/+2°), ≥1 line in {colors.red}",
+        "typography": "{typography.hero-title} + {typography.hero-title-red} + {typography.hero-title-bottom}",
+        "description": "A 3-line Shrikhand composition — the signature opener."
+      },
+      "red-leftbar-card": {
+        "shadow": "none",
+        "padding": "0 0 0 ~1cqw",
+        "rounded": "0",
+        "borderLeft": "4px solid {colors.red}",
+        "typography": "{typography.card-title} + {typography.body} + red em-dash bullets",
+        "description": "Editorial card cantilevered off a red left rule — no outline."
+      },
+      "stacked-text-shadow": {
+        "shadow": "2px 2px 0 rgba(28,20,16,.25), 4px 4px 0 rgba(28,20,16,.2), 6px 6px 0 rgba(28,20,16,.15)",
+        "appliesTo": "red display text on red panels only",
+        "description": "The ONLY shadow in the system — text-shadow, not box-shadow."
+      }
+    }
+  },
+  "prose": "# Bold Poster — Frame (video / frame layer)\n\n## Overview\n\nBold Poster at frame scale is a **populist editorial poster** — vintage Italian sports-magazine\ndisplay, classical serif body, one saturated tomato red, grids ruled in ink. Every frame should\nfeel _printed_: heavy display type at poster scale, locked to one red accent, on a white/off-white\nsheet (or a full red/dark statement panel), with decoration kept to a strict minimum.\n\nThe voice is a three-face stack: **Shrikhand** (heavy slab-script, weight 400 only, routinely\ntilted −6°..+2°) carries every hero title, section header, stat, and card title; **Libre\nBaskerville** (literary serif) carries every body paragraph — it's what makes the system feel\nprinted; **Space Grotesk** (uppercase, 2–3px tracked) is chrome only — labels, eyebrows, counters,\nbullet bodies. The plane is flat; the _only_ shadow is the stacked text-shadow on red display.\n\n**Key characteristics at frame scale:**\n\n- **Four colors only** — white / brown-black ink / tomato red / off-white. Red is the lone accent.\n- **Shrikhand display, tilted** (−6° stat, −5° close, −4° hero-red, +2° hero-bottom) — the signature movement.\n- **Libre Baskerville serif body** (line 1.75); **Space Grotesk** chrome (uppercase tracked).\n- **Double-border grids** (3px outer + 1.5px inner ink); **red leftbar cards**; **red em-dash bullets** (max 3).\n- **Stacked text-shadow** on red display — the only shadow; flat plane otherwise; square corners.\n- **Red progress bar** at the bottom edge of every frame.\n\n## The Frame\n\n### Frame Craft Bar\n\nThree eyeball tests gate every frame before any structural check:\n\n- **Squint** — **one display moment dominates** at 3–6× everything else (the hero stack, `stat-big`, or `close-big`); nothing competes.\n- **Silence** — statement frames reserve **~50–60% negative space**; the **financial grid is the one dense exception**.\n- **Restraint** — **four colors only**, red the lone accent; one display moment per frame; the stacked text-shadow on red is the only shadow; bullets capped at three.\n- **Reference** — aim at a **vintage Italian sports-magazine cover / mid-century European annual report**; failure looks like a **rounded, soft-shadowed multi-accent slide**.\n\n- **Primary:** 1920×1080 (16:9). Display authored in **`cqw`** (`px ÷ 1920 × 100 = cqw`).\n- **Vertical:** 1080×1920 (9:16). **Square:** 1080×1080 (1:1).\n- **Safe area:** `pad-slide` ~3cqw — deliberately tight so the poster type crowds the frame.\n\n**The container law (load-bearing).** Every frame ground sets `container-type: size`; ALL\nframe-relative units are `cqw`/`cqh` against it — never `vw`. Borders stay px; rotation transforms hold.\n\n## Colors\n\nTokens identical to the source. `{colors.bg}` white is the default ground; `{colors.dark}` is body,\nborders, headers; `{colors.red}` is the only accent — every numeral, section rule, eyebrow,\nleftbar, bullet, progress bar, and the full statement-panel ground. `{colors.light}` off-white\nstripes alternating panels. **No fifth color** (no green/blue/yellow); categorical difference comes\nfrom position, label, and tilt. Red is never body text, never a tint, never an untexted fill.\n\n## Typography\n\nTwo ramps. The **reading/chrome ramp** (Baskerville body 0.85cqw, Space Grotesk labels in px)\ncarries copy + chrome; the **display ramp** (Shrikhand `section-header` 3.3cqw → `stat-big` 22cqw)\ncarries every statement and numeral.\n\n- **Legibility floor:** any load-bearing line ≥ **1.4cqw**; mono labels are chrome only.\n- **Fit-to-measure:** size the headline to its length. Cap the block at **≤ 78cqw**; ≤2 words → `stat-big`/`hero-title-red`; 3–4 → `hero-title`; 5+ → `section-header`. The hero is a stacked 3-line composition.\n- **Shrikhand is weight 400, tilted on statement/hero elements, red on numerals**; **Baskerville body at line ≥1.5**; **Space Grotesk chrome uppercase, 2–3px**. Inline `<strong>` switches face to Space Grotesk 600. No italic display, no untilted red hero.\n\n## Depth & Surface\n\nFlat plane. Depth from:\n\n- **Heavy borders** — 3px+1.5px double-border grids, 2px global-card outline, 4px red leftbar rules.\n- **Surface inversion** — full-bleed red or dark statement panels.\n- **Tilt** — rotated Shrikhand breaks the baseline for perceived dimension.\n- **The single shadow** — stacked text-shadow on red display only (text-shadow, three steps).\n\n**Ceiling:** no box-shadow, no rounded surface (square corners; only the hint pill is 4px), no gradient.\n\n## Shapes\n\n- **0 radius everywhere** except the hint pill (4px). Cards, cells, panels, callouts — sharp rectangles.\n\n## Components\n\n- **hero-title-stack** — the 3-line tilted opener. **stat-big** — the poster numeral.\n- **fin-grid** — the double-border tabular signature. **red-leftbar-card** — the cantilevered editorial card.\n- **red-panel / dark-panel** — statement surfaces. **stacked-text-shadow** — the one shadow.\n- **bullet** — red em-dash (max 3). **progress-bar** — the red bottom strip.\n\n## Frame Treatments\n\n> Recipe: ground · register · composes · focal · chrome · accent · silence · Fixed/Free · density.\n> One display moment per frame; statement frames reserve massive negative space.\n\n### 1 · Hero Stack (identity · move: 3-line tilted stack · left)\n\n**Ground** white. **Composes** hero-title-stack, label, body tagline, progress-bar. **Focal** a\n3-line Shrikhand stack (e.g. ink / red-tilted / paper) — one red line, one+ tilted. **Chrome** mono\neyebrow + Baskerville tagline; bottom progress bar + counter. **Accent** the red line. **Silence**\nright half open. **Fixed** Shrikhand 400, ≥1 tilt + ≥1 red, square. **Free** the words, line sizes.\n**Density** low.\n\n### 2 · Hero Stat (statement · move: poster numeral · red panel · centered)\n\n**Ground** full `{colors.red}`. **Composes** stat-big, label, body sub. **Focal** a `stat-big`\nnumeral rotated −6° in white with the stacked shadow, centered, with a mono label above + Baskerville\nsub below. **Accent** the ink stacked-shadow on white. **Silence** ~60%. **Fixed** white-on-red +\nstacked shadow, −6° tilt. **Free** the figure (from script), label. **Density** low.\n\n### 3 · Financial Grid (data · move: double-border matrix · the dense frame)\n\n**Ground** white, `pad-slide`. **Composes** label, section-header, fin-grid. **Focal** a 3px-outer/\n1.5px-inner ink grid of cells (red Shrikhand numeral + mono label + Baskerville body). **Chrome** mono\neyebrow; progress bar. **Accent** the red numerals. **Silence** tight — the density exception.\n**Fixed** double-border, red numerals, serif body. **Free** figures (from script), labels. **Density** dense-exception.\n\n### 4 · Pull Quote (quote · move: tilted/stacked display · red panel · left)\n\n**Ground** full `{colors.red}`. **Composes** red-quote, Baskerville cite. **Focal** a 2-line Shrikhand\nquote in white with the stacked shadow; a Baskerville cite beneath. **Accent** the stacked shadow.\n**Silence** ~50%. **Fixed** white-on-red + stacked shadow. **Free** quote, cite. **Density** low.\n\n### 5 · Editorial Cards (content · move: red leftbar cards · left)\n\n**Ground** white (or alternating off-white stripes). **Composes** label, section-header, 2–3×\nred-leftbar-card. **Focal** cards cantilevered off 4px red rules — Shrikhand title + Baskerville body\n\n- red em-dash bullets (max 3). **Accent** the red left rules + bullets. **Silence** moderate. **Fixed**\n  4px red leftbar, em-dash bullets, no outline. **Free** card content. **Density** standard.\n\n### 6 · Closing Statement (closer · move: tilted close-big · centered/left)\n\n**Ground** white or `{colors.dark}`. **Composes** close-big, label, body sub, progress-bar. **Focal**\na Shrikhand `close-big` (rotated −5°, red) sign-off; mono eyebrow + Baskerville contact line. **Accent**\nthe red tilted title. **Silence** ~60%. **Fixed** −5° tilt, red close-big. **Free** sign-off, contact.\n**Density** low.\n\n## Composition Rules\n\n### Do\n\n- Stack hero titles in 3 Shrikhand lines — at least one tilted, at least one red.\n- Make every numeral **red Shrikhand**; tilt statement display **−5° to −6°**.\n- Set eyebrows in **Space Grotesk 600 uppercase, 2–3px**, red; body in **Baskerville, line 1.75**.\n- Build data grids with the **3px outer + 1.5px inner double border**; use red leftbar cards elsewhere.\n- Use **red em-dash bullets, capped at three**; apply the stacked text-shadow on red display.\n- One display moment per frame; reserve negative space on statement frames.\n\n### Don't\n\n- No second accent color; no rounded corners (square only, save the hint pill).\n- No drop shadow — the stacked text-shadow on red is the only one.\n- No font substitutes; no Shrikhand body, no Baskerville labels, no Space Grotesk headlines.\n- No default disc bullets; no untilted red statement display.\n- Don't crowd a statement frame; don't blow a long line edge-to-edge (step down).\n\n## Aspect-Ratio Behavior\n\n| Treatment       | 16:9                      | 9:16                     | 1:1                  |\n| --------------- | ------------------------- | ------------------------ | -------------------- |\n| Hero Stack      | stack left, tagline below | stack centered, taller   | stack, tagline below |\n| Hero Stat       | numeral centered          | numeral centered, taller | centered             |\n| Financial Grid  | 3 cells across            | 2 across / stacked       | 2×2                  |\n| Pull Quote      | quote left                | quote stacked            | centered             |\n| Editorial Cards | 2–3 across                | stacked                  | stacked              |\n| Closing         | close-big centered        | close-big stacked        | centered             |\n\n`pad-slide` stays tight on the short edge; re-step display so the line stays ≤78cqw above the floor.\nTilts hold; the progress bar spans the bottom on every ratio.\n\n## Approved Entities\n\nNo real customers, logos, or vendors are defined in the source — render any such mark as a\nplaceholder. The system supplies type, one red, and ink rules, not brands.\n\n## Numerals & Claims (hard rule)\n\nNever invent figures, financials, percentages, or dates at frame scale. Render slots as `— figure —`,\n`{metric}`, `+NN%`. Fin-grid cells and stat-big especially carry placeholders until the script\nsupplies them. Catalogue numbers / progress are decorative.\n\n## Pre-Render Self-Audit\n\n- **Squint** — one display moment dominates; nothing competes.\n- **Silence** — statement frames reserve ~50–60% negative space; only the fin-grid runs dense.\n- **Color** — four colors only; red is the lone accent; no red body text.\n- **Type** — Shrikhand 400 tilted on statements, red numerals, fit-to-measure; Baskerville body line 1.75; mono chrome uppercase 2–3px; ≥1.4cqw floor.\n- **Depth** — flat; the stacked text-shadow on red display is the only shadow; square corners.\n- **Bullets** — red em-dash, capped at three.\n- **Fabrication** — every numeral traces to the script, else placeholder.\n\n## Known Gaps\n\n- **Motion intentionally out of scope.** frame.md specifies composition only; the source's 550ms slide transitions are deck mechanics.\n- **Shrikhand + Libre Baskerville + Space Grotesk via Google Fonts.** CJK: Noto Serif SC 900/400 + Noto Sans SC; Shrikhand's slab-script has no Hanzi equal — keep tilts + red + double-borders to carry the identity.\n- **9:16 / 1:1 are guidance**; verify the one big line ≤78cqw per ratio and that tilts don't clip.\n- Grids, leftbar cards, and the stacked shadow are CSS-only; no external imagery is required.\n",
+  "design_md": null,
+  "origin": "custom"
+}
