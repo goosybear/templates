@@ -1,0 +1,21 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "The Margin — one letter a week, on the parts of the work nobody slides",
+      "description": "A Thursday letter for people who run something small: what went wrong this week, what it cost, and what would have caught it. Roughly 1,400 words, no sponsors.",
+      "ogImageUrl": "https://templates.goosybear.ai/__og/home.png",
+      "markdownPath": "index.md",
+      "sectionKinds": [
+        "hero",
+        "bio-credentials",
+        "features",
+        "prose",
+        "testimonials",
+        "faq",
+        "cta-band",
+        "footer"
+      ]
+    }
+  ]
+}

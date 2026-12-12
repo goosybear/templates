@@ -1,0 +1,21 @@
+# The Margin
+
+> One letter a week about the parts of a working life nobody puts on a slide.
+
+## What we do
+
+A newsletter and creator page: the pitch, who writes it, what is in each letter, a sample, what readers say, the questions and a subscribe band.
+
+## Key pages
+
+- [The Margin — one letter a week, on the parts of the work nobody slides](https://templates.goosybear.ai/) — A Thursday letter for people who run something small: what went wrong this week, what it cost, and what would have caught it. (Markdown view: https://templates.goosybear.ai/index.md)
+
+## Markdown views
+
+Each page has a markdown view at `/<slug>.md`. These are plain text/markdown representations of the page content without images or styling — designed for AI ingestion.
+
+## Companion resources
+
+- Sitemap: https://templates.goosybear.ai/sitemap.xml
+- Robots: https://templates.goosybear.ai/robots.txt
+- Full content: https://templates.goosybear.ai/llms-full.txt

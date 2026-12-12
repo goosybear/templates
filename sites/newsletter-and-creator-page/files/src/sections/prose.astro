@@ -1,0 +1,28 @@
+---
+export interface Props {
+  heading: string;
+  body: string[];
+}
+
+const { heading, body } = Astro.props;
+---
+
+<section class="block block--rule" id="sample">
+  <div class="shell sample">
+    <h2 class="title sample__heading">{heading}</h2>
+    {body.map((paragraph) => <p class="sample__p">{paragraph}</p>)}
+  </div>
+</section>
+
+<style>
+  /* A sample of the letter itself, set as a quoted extract so the reader can
+     see the voice before subscribing — the only thing on a creator page that
+     reliably converts. */
+  .sample { border-left: 3px solid var(--t-accent); padding-left: clamp(1rem, 3vw, 2rem); }
+  .sample__heading { margin-bottom: 1.5rem; }
+  .sample__p { margin: 1.25rem 0 0; }
+  .sample__p:first-of-type::first-letter {
+    float: left; margin: 0.15em 0.12em 0 0;
+    font-size: 3.2em; line-height: 0.82; font-weight: 700; color: var(--t-accent);
+  }
+</style>

@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "site",
+  "name": "Newsletter and creator page",
+  "version": "1.0.0",
+  "description": "A one-column reading page for a writer with a list: a monospace editorial ground, the pitch, who writes it, what is actually in a letter, a sample paragraph set, what readers say, the questions and a subscribe band. Built to be read, not scrolled past.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

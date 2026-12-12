@@ -1,0 +1,42 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  subheadline: string;
+  cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  image?: { slotId: string; alt: string };
+}
+
+const { eyebrow, headline, subheadline, cta, secondaryCta, image } = Astro.props;
+// The wavy underline marks the LAST word, so the flourish travels with the copy
+// rather than being pinned to a phrase the member will rewrite.
+const words = headline.split(" ");
+const tail = words.pop() ?? "";
+---
+
+<section class="block masthead">
+  <div class="shell">
+    {eyebrow && <p class="label">{eyebrow}</p>}
+    <h1 class="display">{words.join(" ")} <span class="wavy">{tail}</span></h1>
+    <p class="lede">{subheadline}</p>
+    <div class="masthead__actions">
+      {cta && <a class="btn btn--solid" href={cta.href}>{cta.label}</a>}
+      {secondaryCta && <a class="btn btn--line" href={secondaryCta.href}>{secondaryCta.label}</a>}
+    </div>
+    {image && (
+      <div class="masthead__plate">
+        <SlotImage slot-id={image.slotId} alt={image.alt} width={760} height={340} priority />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .masthead { padding-block: clamp(3rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem); }
+  .masthead__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .masthead__plate { margin-top: 3rem; border: 1px solid var(--t-hairline); border-radius: var(--t-radius); overflow: hidden; }
+  .masthead__plate :global(img) { width: 100%; }
+</style>

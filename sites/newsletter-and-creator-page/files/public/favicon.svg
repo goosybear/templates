@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Site icon">
+  <rect width="32" height="32" rx="4" fill="#fdfdfd" stroke="#282728" stroke-width="2" />
+  <path d="M8 12h16M8 17h16M8 22h9" stroke="#282728" stroke-width="2" stroke-linecap="round" />
+  <path d="M24 22c1.2-2 2.8-2 4 0" stroke="#006cac" stroke-width="2" fill="none" stroke-linecap="round" />
+</svg>
