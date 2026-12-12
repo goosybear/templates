@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_look",
+  "name": "capsule",
+  "version": "1.0.0",
+  "description": "Playful editorial — every container a pill (2px ink outline), cream canvas, nine candy accents, Bodoni Moda + Space Grotesk, soft offset shadows, floating-pill wallpaper",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
