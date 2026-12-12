@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_look",
+  "name": "editorial-forest",
+  "version": "1.0.0",
+  "description": "Serif-led literary-editorial — green / pink / cream editorial triad, Source Serif 4 weight 500 (opsz) for display + JetBrains Mono 500 uppercase chrome, flat paper depth (no shadows), 2px hairline rules, 6/8px card radii, monogram circle stamp",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
