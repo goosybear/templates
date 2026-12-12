@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "email",
+  "name": "Thank you",
+  "version": "1.0.0",
+  "description": null,
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
