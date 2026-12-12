@@ -1,0 +1,43 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+  images: { image: { slotId: string; alt: string }; caption?: string }[];
+}
+
+const { heading, intro, images } = Astro.props;
+---
+
+<section class="block block--rule" id="range">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <ul class="range" role="list">
+      {images.map((entry) => (
+        <li class="good">
+          <div class="good__plate">
+            <SlotImage slot-id={entry.image.slotId} alt={entry.image.alt} width={640} height={720} />
+          </div>
+          {entry.caption && <p class="good__caption">{entry.caption}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .range { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 1.5rem; }
+  @media (min-width: 560px) { .range { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .range { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .good__plate { background: var(--plate); border: 1px solid var(--t-hairline); overflow: hidden; }
+  .good__plate :global(img) { width: 100%; transition: scale 450ms ease; }
+  .good:hover .good__plate :global(img) { scale: 1.04; }
+  .good__caption {
+    margin: 1rem 0 0; color: var(--heading);
+    font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+</style>

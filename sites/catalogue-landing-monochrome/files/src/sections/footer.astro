@@ -1,0 +1,44 @@
+---
+export interface Props {
+  heading?: string;
+  columns: { heading?: string; links: { label: string; href: string }[] }[];
+  note?: string;
+}
+
+const { heading, columns, note } = Astro.props;
+---
+
+<section class="block shelf">
+  <div class="shell">
+    {heading && <p class="shelf__brand">{heading}</p>}
+    <div class="shelf__cols">
+      {columns.map((column) => (
+        <div>
+          {column.heading && <p class="shelf__head">{column.heading}</p>}
+          <ul class="shelf__links" role="list">
+            {column.links.map((link) => (
+              <li><a class="shelf__link" href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {note && <p class="shelf__note">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .shelf { padding-block: clamp(2.75rem, 5vw, 4rem); border-top: 1px solid var(--t-hairline); }
+  .shelf__brand {
+    margin: 0 0 2.5rem; color: var(--heading);
+    font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .shelf__cols { display: grid; gap: 2rem; }
+  @media (min-width: 640px) { .shelf__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .shelf__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .shelf__head { margin: 0 0 0.75rem; color: var(--heading); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+  .shelf__links { list-style: none; margin: 0; padding: 0; }
+  .shelf__link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; }
+  .shelf__link:hover { color: var(--t-ink); }
+  .shelf__note { margin: 2.5rem 0 0; color: var(--meta); font-size: 0.8125rem; }
+</style>

@@ -1,0 +1,52 @@
+{
+  "plate-desk": {
+    "src": "/img/plate-desk.svg",
+    "width": 900,
+    "height": 1000
+  },
+  "good-tray": {
+    "src": "/img/good-tray.svg",
+    "width": 640,
+    "height": 720
+  },
+  "good-rule": {
+    "src": "/img/good-rule.svg",
+    "width": 640,
+    "height": 720
+  },
+  "good-book": {
+    "src": "/img/good-book.svg",
+    "width": 640,
+    "height": 720
+  },
+  "good-stand": {
+    "src": "/img/good-stand.svg",
+    "width": 640,
+    "height": 720
+  },
+  "good-pot": {
+    "src": "/img/good-pot.svg",
+    "width": 640,
+    "height": 720
+  },
+  "good-clip": {
+    "src": "/img/good-clip.svg",
+    "width": 640,
+    "height": 720
+  },
+  "good-box": {
+    "src": "/img/good-box.svg",
+    "width": 640,
+    "height": 720
+  },
+  "good-weight": {
+    "src": "/img/good-weight.svg",
+    "width": 640,
+    "height": 720
+  },
+  "plate-bench": {
+    "src": "/img/plate-bench.svg",
+    "width": 800,
+    "height": 900
+  }
+}

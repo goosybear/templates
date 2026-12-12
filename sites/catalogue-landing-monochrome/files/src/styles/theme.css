@@ -1,0 +1,240 @@
+/* THE DERIVED TOKENS FIRST — this import is the whole reason a Brand Kit
+   rebind reaches the page. `tokens.css` is written by the platform's derived
+   pass from the content model's `brand` block and REWRITTEN on every source
+   write, so the bound values arrive from the member's kit rather than from
+   whoever conformed this template. Everything after it is DERIVED FROM THEM:
+   there is no second palette in this file, and the template's authored colours
+   survive only as the `var(…, …)` FALLBACKS. */
+@import "./tokens.css";
+
+/* Storeplate's theme.json ladder, read from src/config/theme.json
+   (zeon-studio/storeplate @ 533ffe4, MIT): a MONOCHROME front — primary is
+   #121212, not a brand hue — over white, with #eaeaea hairlines, an #f2f2f2
+   band and Karla at base 16. The goods are the only colour on the page. */
+:root {
+  /* ── the bound tokens, aliased to the names this sheet reads ── */
+  --t-primary: var(--primary, #121212);
+  --t-accent: var(--accent, #121212);
+  --t-ink: var(--foreground, #000000);
+  --t-surface: var(--background, #ffffff);
+  --t-muted: var(--muted, #444444);
+  --t-hairline: var(--border, #eaeaea);
+  --t-radius: var(--radius, 0);
+
+  /* ── the ladder, DERIVED ── every step is ink lifted into the surface, which
+     is what lets this design survive a member binding a bone or a slate. */
+  --heading: var(--t-ink);
+  --meta: color-mix(in srgb, var(--t-ink) 58%, var(--t-surface));
+  --tint: color-mix(in srgb, var(--t-ink) 5%, var(--t-surface));
+  --plate: color-mix(in srgb, var(--t-ink) 3%, var(--t-surface));
+  --primary-soft: color-mix(in srgb, var(--t-primary) 88%, var(--t-surface));
+  --shell: 78rem;
+  --font-sans:
+    Karla, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--t-surface);
+  color: var(--t-muted);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--t-ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 60;
+  background: var(--t-ink);
+  color: var(--t-surface);
+  padding: 0.75rem 1rem;
+}
+
+.shell {
+  width: min(100% - 2.5rem, var(--shell));
+  margin-inline: auto;
+}
+
+.label {
+  margin: 0 0 1.25rem;
+  color: var(--meta);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+.display,
+.title {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.display {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.02;
+}
+.title {
+  font-size: clamp(1.625rem, 3.2vw, 2.25rem);
+  line-height: 1.15;
+}
+.lede {
+  margin: 1.5rem 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  max-width: 54ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--t-radius);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    background-color 170ms ease,
+    color 170ms ease,
+    border-color 170ms ease;
+}
+.btn--solid {
+  background: var(--t-primary);
+  color: var(--t-surface);
+}
+.btn--solid:hover {
+  background: var(--primary-soft);
+}
+.btn--line {
+  border: 1px solid var(--t-ink);
+  color: var(--heading);
+}
+.btn--line:hover {
+  background: var(--t-ink);
+  color: var(--t-surface);
+}
+
+.block {
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+.block--tint {
+  background: var(--tint);
+}
+.block--rule {
+  border-top: 1px solid var(--t-hairline);
+}
+.block__head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+@media (min-width: 900px) {
+  .block__head {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+  .block__head .lede {
+    margin: 0;
+  }
+}
+
+.header {
+  border-bottom: 1px solid var(--t-hairline);
+  background: var(--t-surface);
+}
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  padding-block: 1.125rem;
+}
+.header__brand {
+  color: var(--heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin-inline-start: auto;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.header__nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav a:hover {
+  color: var(--t-ink);
+}
+
+.footer {
+  border-top: 1px solid var(--t-hairline);
+  padding-block: 1.5rem;
+  color: var(--meta);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  justify-content: space-between;
+}
+.footer p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

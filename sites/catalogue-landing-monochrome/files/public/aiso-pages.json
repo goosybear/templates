@@ -1,0 +1,22 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "Vellum & Board — eleven things for a desk, made to last",
+      "description": "A small range of desk objects made from materials that age rather than wear out. Made in batches of two hundred, sold until they are gone.",
+      "ogImageUrl": "https://templates.goosybear.ai/__og/home.png",
+      "markdownPath": "index.md",
+      "sectionKinds": [
+        "hero",
+        "gallery",
+        "features",
+        "content-split",
+        "stats-strip",
+        "testimonials",
+        "faq",
+        "cta-band",
+        "footer"
+      ]
+    }
+  ]
+}

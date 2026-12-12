@@ -1,0 +1,193 @@
+{
+  "siteName": "Vellum & Board",
+  "tagline": "Eleven things for a desk, made to last a working life.",
+  "whatWeDo": "A catalogue landing page for a small range: the front, the range as a grid, how the things are made, the figures, the voices, the questions and a closing band.",
+  "brand": {
+    "primaryColor": "#121212",
+    "accentColor": "#121212",
+    "inkColor": "#000000",
+    "surfaceColor": "#ffffff",
+    "radius": "0",
+    "typeScale": { "baseRem": 1, "ratio": 1.2 }
+  },
+  "nav": [
+    { "label": "The range", "href": "#range" },
+    { "label": "How it is made", "href": "#made" },
+    { "label": "Questions", "href": "#faq" }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "title": "Vellum & Board — eleven things for a desk, made to last",
+      "description": "A small range of desk objects made from materials that age rather than wear out. Made in batches of two hundred, sold until they are gone.",
+      "sections": [
+        {
+          "kind": "hero",
+          "eyebrow": "Autumn batch · 200 of each",
+          "headline": "Eleven things for a desk, and nothing else",
+          "subheadline": "Made from brass, oak and bookbinder's board, in batches of two hundred. When a batch is gone we make it again in the spring, or we do not make it again.",
+          "cta": { "label": "See the range", "href": "#range" },
+          "secondaryCta": { "label": "How it is made", "href": "#made" },
+          "image": {
+            "slotId": "plate-desk",
+            "alt": "The full range laid out on a desk, seen from above"
+          }
+        },
+        {
+          "kind": "gallery",
+          "heading": "The range",
+          "intro": "Eight of the eleven. Replace these plates with photographs of your own goods — on a catalogue page they are the entire argument.",
+          "images": [
+            { "image": { "slotId": "good-tray", "alt": "A shallow brass and oak desk tray" }, "caption": "Desk tray — £48" },
+            { "image": { "slotId": "good-rule", "alt": "A brass rule with an engraved scale" }, "caption": "Brass rule — £26" },
+            { "image": { "slotId": "good-book", "alt": "A bound notebook with a board cover" }, "caption": "Bound notebook — £22" },
+            { "image": { "slotId": "good-stand", "alt": "A folding oak book stand" }, "caption": "Book stand — £64" },
+            { "image": { "slotId": "good-pot", "alt": "A turned oak pen pot" }, "caption": "Pen pot — £34" },
+            { "image": { "slotId": "good-clip", "alt": "A set of six brass bulldog clips" }, "caption": "Clips, six — £16" },
+            { "image": { "slotId": "good-box", "alt": "A lidded board box for correspondence" }, "caption": "Letter box — £58" },
+            { "image": { "slotId": "good-weight", "alt": "A solid brass paperweight" }, "caption": "Paperweight — £38" }
+          ]
+        },
+        {
+          "kind": "features",
+          "heading": "Three decisions everything here follows",
+          "intro": "We make the same eleven things from the same three materials, which is why they cost what they cost and why they last.",
+          "items": [
+            {
+              "title": "Materials that age",
+              "body": "Brass, oak and bookbinder's board all look better after five years than they did new. Nothing here is coated to hide what it is made of."
+            },
+            {
+              "title": "Made in batches",
+              "body": "Two hundred of each, twice a year. We do not carry stock through a season, and we do not discount what is left."
+            },
+            {
+              "title": "Repairable by hand",
+              "body": "Everything is screwed or stitched, never glued shut. Send a broken one back and we mend it, whenever you bought it."
+            }
+          ]
+        },
+        {
+          "kind": "content-split",
+          "eyebrow": "The workshop",
+          "heading": "Two people, one bench, and a very short list of things we can make.",
+          "body": [
+            "The range is eleven items because that is what two people can make properly in a six-month batch. Every addition takes something else off the list.",
+            "The brass is cast in Birmingham and finished here. The oak is English and comes from one yard we have used since 2017. The board is Dutch and there is no substitute for it that we have found.",
+            "None of that is a story we tell to justify the price. It is the reason for the price."
+          ],
+          "image": {
+            "slotId": "plate-bench",
+            "alt": "The workbench, with tools and a part-finished tray"
+          },
+          "cta": { "label": "Read about the materials", "href": "/" },
+          "mediaSide": "start"
+        },
+        {
+          "kind": "stats-strip",
+          "heading": "The answers to the obvious doubt",
+          "intro": "Replace every figure here with your own before publishing. They are the reason a first-time buyer clicks.",
+          "stats": [
+            { "value": "11", "label": "Items in the range", "note": "Since 2019" },
+            { "value": "200", "label": "Made per batch", "note": "Twice a year" },
+            { "value": "10 yr", "label": "Repair promise", "note": "Whenever you bought it" },
+            { "value": "3 days", "label": "Median despatch", "note": "UK and EU" }
+          ]
+        },
+        {
+          "kind": "testimonials",
+          "heading": "From people who bought one",
+          "items": [
+            {
+              "quote": "The tray has been on my desk for four years and looks better than the day it arrived. I have bought three more as presents.",
+              "attribution": "Marianne Delacroix",
+              "role": "Bought the desk tray"
+            },
+            {
+              "quote": "A hinge went on the book stand after two years. They mended it and sent it back inside a fortnight, and would not take any money.",
+              "attribution": "Adam Sørensen",
+              "role": "Bought the book stand"
+            },
+            {
+              "quote": "It is a pen pot. It is also the nicest object I own, which I did not expect to be saying about a pen pot.",
+              "attribution": "Fiona Okonkwo",
+              "role": "Bought the pen pot"
+            }
+          ]
+        },
+        {
+          "kind": "faq",
+          "heading": "Before you order",
+          "items": [
+            {
+              "question": "When does the next batch go on sale?",
+              "answer": "Spring and autumn, and we email the list a week before. Replace this with your own dates before publishing."
+            },
+            {
+              "question": "Do you ship outside the UK?",
+              "answer": "Yes, to the EU, the US, Canada, Australia and New Zealand. Duty is not included and is charged on delivery."
+            },
+            {
+              "question": "What is the repair promise?",
+              "answer": "If something we made breaks, send it back and we mend it. There is no time limit and no receipt required — our work is identifiable enough."
+            },
+            {
+              "question": "Can I return something I simply did not like?",
+              "answer": "Within thirty days, unused, and we pay the return postage. We would rather have it back than have you keep something you do not want."
+            },
+            {
+              "question": "Do you make anything bespoke?",
+              "answer": "No. Two people and eleven items is the whole capacity, and a bespoke queue would come out of the batch."
+            }
+          ]
+        },
+        {
+          "kind": "cta-band",
+          "headline": "The autumn batch is on sale now",
+          "body": "Two hundred of each, and no restock until spring.",
+          "cta": { "label": "See the range", "href": "#range" },
+          "secondaryCta": { "label": "Join the list", "href": "/" }
+        },
+        {
+          "kind": "footer",
+          "heading": "Vellum & Board",
+          "columns": [
+            {
+              "heading": "Shop",
+              "links": [
+                { "label": "The range", "href": "#range" },
+                { "label": "Gift cards", "href": "/" },
+                { "label": "Join the list", "href": "/" }
+              ]
+            },
+            {
+              "heading": "Made",
+              "links": [
+                { "label": "Materials", "href": "#made" },
+                { "label": "The workshop", "href": "/" },
+                { "label": "Repairs", "href": "#faq" }
+              ]
+            },
+            {
+              "heading": "Orders",
+              "links": [
+                { "label": "Shipping", "href": "#faq" },
+                { "label": "Returns", "href": "#faq" },
+                { "label": "Contact", "href": "mailto:hello@example.com" }
+              ]
+            },
+            {
+              "heading": "Legal",
+              "links": [
+                { "label": "Terms", "href": "/" },
+                { "label": "Privacy", "href": "/" },
+                { "label": "Cookies", "href": "/" }
+              ]
+            }
+          ],
+          "note": "Replace this notice, the company details, the prices and every product plate with your own before the shop goes live."
+        }
+      ]
+    }
+  ]
+}

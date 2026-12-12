@@ -1,0 +1,33 @@
+{
+  "format": "goosy.site/1",
+  "category": "commerce",
+  "tags": [
+    "ecommerce",
+    "catalogue",
+    "shop",
+    "product",
+    "monochrome",
+    "editorial",
+    "astro"
+  ],
+  "params_schema": {
+    "slots": [
+      "brand",
+      "plate-desk",
+      "good-tray",
+      "good-rule",
+      "good-book",
+      "good-stand",
+      "good-pot",
+      "good-clip",
+      "good-box",
+      "good-weight",
+      "plate-bench"
+    ]
+  },
+  "spdx_id": "MIT",
+  "upstream_repo": "https://github.com/zeon-studio/storeplate",
+  "upstream_commit": "533ffe46f5bb2bd52c71715819cff06891783f22",
+  "license_file_path": "vendor/pages-templates/storeplate-catalogue/LICENSE.md",
+  "attribution": "Design vendored from Storeplate (https://github.com/zeon-studio/storeplate), MIT © 2023 - Present, Zeon Studio."
+}
