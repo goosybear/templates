@@ -1,0 +1,122 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Stage talk",
+  "summary": "A speaker on stage, cut between wide, close and the audience, with the slides full screen.",
+  "pick_when": "a talk, keynote or lecture given to an audience, with slides that carry the ideas",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 6,
+      "range_s": null,
+      "min_s": 1.5,
+      "cut_on": "sentence",
+      "silence_trim": "off"
+    },
+    "hook": {
+      "window_s": 8,
+      "pattern": "an animated logo, then the speaker's opening story",
+      "title_card": {
+        "shown": true,
+        "position": "middle"
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "bottom",
+      "case": "as_spoken",
+      "weight": "regular",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": 1.4,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 35,
+        "sources": [
+          "screen"
+        ]
+      },
+      "overlays": [
+        "lower_third"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "none"
+    },
+    "sound": {
+      "music": {
+        "on": false,
+        "level": null
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 3,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "the speaker on stage, the audience heard and seen reacting",
+        "the slide fills the frame when it is the point"
+      ],
+      "vary": [
+        {
+          "axis": "the cameras",
+          "options": [
+            "wide, medium and close on the speaker",
+            "with cutaways to the audience"
+          ]
+        },
+        {
+          "axis": "the slides",
+          "options": [
+            "drawings",
+            "words",
+            "photos"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "bold-poster",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
