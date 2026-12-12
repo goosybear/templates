@@ -1,0 +1,137 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "UGC ad",
+  "summary": "A person to camera with the product, presented as an ad.",
+  "pick_when": "a casual, feed-native ad with a person and the product (5.13)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 15,
+        "max": 45
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "person",
+          "fraction": 1,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 6,
+      "range_s": {
+        "min": 4,
+        "max": 8
+      },
+      "min_s": null,
+      "cut_on": null,
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "a hook inside 3 s, a repeatable body, a close",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-highlight"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": []
+      },
+      "overlays": []
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "none"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "a person to camera, casual and feed-native, presented as an ad",
+        "the product in hand within the first beats"
+      ],
+      "vary": [
+        {
+          "axis": "the frame",
+          "options": [
+            "a straight review to camera",
+            "a short scripted sketch"
+          ]
+        },
+        {
+          "axis": "the setting",
+          "options": [
+            "at home",
+            "at a desk",
+            "on the move"
+          ]
+        },
+        {
+          "axis": "the close",
+          "options": [
+            "one clear ask",
+            "a call-to-action card"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "6F3iD0ITWZg",
+          "shows": "a scripted sketch (closest seen; not a review)"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "capsule",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
