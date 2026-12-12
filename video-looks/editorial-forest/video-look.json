@@ -1,0 +1,172 @@
+{
+  "format": "goosy.video_look/1",
+  "look": "Serif-led literary-editorial — green / pink / cream editorial triad, Source Serif 4 weight 500 (opsz) for display + JetBrains Mono 500 uppercase chrome, flat paper depth (no shadows), 2px hairline rules, 6/8px card radii, monogram circle stamp",
+  "pick_when": "spacious / restrained / editorial; a product that wants quiet confidence and literary tone",
+  "spec": {
+    "colors": {
+      "ink": "#1a1a17",
+      "pink": "#e89cb1",
+      "cream": "#efe7d4",
+      "green": "#2e4a2a",
+      "cream-2": "#e6dcc4",
+      "pink-deep": "#d27e96",
+      "green-deep": "#243a21",
+      "green-lite": "#3a5a36"
+    },
+    "typography": {
+      "body": {
+        "cqw": 1.56,
+        "weight": 400,
+        "fontFamily": "Source Serif 4",
+        "lineHeight": 1.38
+      },
+      "name": {
+        "cqw": 2.3,
+        "weight": 600,
+        "fontFamily": "Source Serif 4",
+        "lineHeight": 1
+      },
+      "label": {
+        "px": 26,
+        "cqw": 1.35,
+        "upper": true,
+        "weight": 500,
+        "tracking": "0.18em",
+        "fontFamily": "JetBrains Mono"
+      },
+      "display": {
+        "cqw": 7.3,
+        "weight": 500,
+        "tracking": "-0.02em",
+        "fontFamily": "Source Serif 4",
+        "lineHeight": 1.02
+      },
+      "headline": {
+        "cqw": 4.4,
+        "weight": 500,
+        "tracking": "-0.02em",
+        "fontFamily": "Source Serif 4",
+        "lineHeight": 1
+      },
+      "body-card": {
+        "cqw": 1.35,
+        "weight": 400,
+        "fontFamily": "Source Serif 4",
+        "lineHeight": 1.34
+      },
+      "title-card": {
+        "cqw": 3.5,
+        "weight": 500,
+        "tracking": "-0.01em",
+        "fontFamily": "Source Serif 4",
+        "lineHeight": 0.96
+      },
+      "headline-xl": {
+        "cqw": 5,
+        "weight": 500,
+        "tracking": "-0.02em",
+        "fontFamily": "Source Serif 4",
+        "lineHeight": 0.96
+      },
+      "stat-figure": {
+        "cqw": 11.5,
+        "weight": 500,
+        "tracking": "-0.03em",
+        "fontFamily": "Source Serif 4",
+        "lineHeight": 0.92
+      },
+      "caption-mono": {
+        "px": 24,
+        "cqw": 1.25,
+        "upper": true,
+        "weight": 500,
+        "tracking": "0.14em",
+        "fontFamily": "JetBrains Mono"
+      },
+      "display-hero": {
+        "cqw": 11.5,
+        "weight": 500,
+        "tracking": "-0.02em",
+        "fontFamily": "Source Serif 4",
+        "lineHeight": 0.92
+      },
+      "title-card-sm": {
+        "cqw": 2.9,
+        "weight": 500,
+        "tracking": "-0.01em",
+        "fontFamily": "Source Serif 4",
+        "lineHeight": 0.98
+      },
+      "stat-figure-unit": {
+        "cqw": 5.7,
+        "weight": 500,
+        "fontFamily": "Source Serif 4",
+        "lineHeight": 0.92
+      }
+    },
+    "spacing": {
+      "rule": "2px",
+      "rule-card": "2.5px",
+      "slide-pad": "5cqw",
+      "radius-card": "6px",
+      "radius-step": "8px"
+    },
+    "components": {
+      "bar": {
+        "size": "56px wide",
+        "rounded": "3px 3px 0 0",
+        "typography": "mono value above",
+        "description": "Vertical chart bar.",
+        "backgroundColor": "{colors.pink} / {colors.cream} / {colors.green}"
+      },
+      "topbar": {
+        "placement": "top edge, label left, mark right",
+        "typography": "{typography.label} (JetBrains Mono) + monogram-circle or counter",
+        "description": "On EVERY frame — the system's spine; a frame without it reads untreated."
+      },
+      "meta-dl": {
+        "borderTop": "2px solid {colors.green}",
+        "typography": "{typography.caption-mono} dt + {typography.meta-value} dd",
+        "description": "3-column dt/dd grid."
+      },
+      "footline": {
+        "placement": "absolute bottom edge",
+        "typography": "{typography.caption-mono} ×2, space-between",
+        "description": "On cover/data/summary frames."
+      },
+      "kpi-block": {
+        "rule": "2px accent rule above",
+        "typography": "{typography.caption-mono} tag → {typography.stat-figure} (+{typography.stat-figure-unit}) → {typography.body}",
+        "description": "Oversized serif figure."
+      },
+      "rule-thin": {
+        "rule": "2px solid (green on cream / pink on green / green-deep on pink)",
+        "description": "The only separator. Never 1px, never 3px+."
+      },
+      "step-tile": {
+        "border": "2.5px solid",
+        "rounded": "{spacing.radius-step}",
+        "typography": "mono ordinal + {typography.title-card} + {typography.body-card} + mono marker over a top rule",
+        "description": "Framework/process card.",
+        "backgroundColor": "{colors.cream} + green border / {colors.green} / {colors.pink}"
+      },
+      "topic-tile": {
+        "shadow": "none",
+        "rounded": "{spacing.radius-card}",
+        "typography": "{typography.caption-mono} ordinal + {typography.title-card-sm} + mono foot",
+        "description": "Fills rotate; never repeat one across a grid.",
+        "backgroundColor": "{colors.green} (pink text) / {colors.pink} (green-deep) / {colors.green-lite} (pink) / {colors.cream-2} + 2px {colors.green} border (green)"
+      },
+      "monogram-circle": {
+        "size": "130px",
+        "border": "2px solid {colors.pink}",
+        "rounded": "50%",
+        "typography": "mono monogram",
+        "description": "The identity stamp. Cover/summary only."
+      }
+    }
+  },
+  "prose": "# Editorial Forest — Frame (video / frame layer)\n\n## Overview\n\nEditorial Forest at frame scale is a **serif-led literary-editorial system** — the register of a\nPenguin classic or a quiet annual report. One confident voice, **Source Serif 4 at weight 500**\n(optical-size axis engaged), carries every headline and stat up to ~12cqw; **JetBrains Mono** at\nweight 500 uppercase is the editorial chrome (labels, captions, axis ticks, footlines). Three\nsurfaces — forest green, dusty rose, oat cream — and nothing else. Depth is **flat and paper-based**:\nno shadows, no gradients; elevation is color-block contrast + 2px hairlines + border-vs-fill.\n\nThe unmistakable signature is **weight 500** (never 400 display, never 700) and the **mono/serif\nrole inversion** (mono for chrome, serif for body and display). Body text drops to serif weight\n400 — that 500→400 step is the reading rhythm. Every frame carries a mono topbar; the monogram\ncircle is the identity stamp.\n\n**Key characteristics at frame scale:**\n\n- **Green / pink / cream triad** — two surface tones per frame is typical, three is loud.\n- **Source Serif 4 weight 500** (opsz, negative tracking) for all display; **serif 400** body; **JetBrains Mono 500** uppercase chrome.\n- **Flat — no shadows, no gradients**; elevation is color-block + 2px hairline + border-vs-fill.\n- **2px hairline rules** are the only separator (2.5px on step tiles); 6/8px card radii; the monogram circle is the only full round.\n- **Topbar on every frame** (mono label + monogram/counter); footline on data/cover frames.\n- **Spacious & committed** — one subject per frame in deep negative space; fewer elements at larger sizes.\n\n## The Frame\n\n### Frame Craft Bar\n\nThree eyeball tests gate every frame before any structural check:\n\n- **Squint** — one Source Serif 4 moment dominates at 3–6× its neighbor; the surface block centers the eye.\n- **Silence** — one subject per frame in deep negative space; the **topic-tile and step grids are the one dense exception**.\n- **Restraint** — **two surface tones max** per frame (three is loud); serif **weight 500** display / **400** body; green ground reserved for gravity moments.\n- **Reference** — aim at a **Penguin classic / quiet annual report / art-book spread**; failure looks like a **shadowed, multi-color web dashboard**.\n\n- **Primary:** 1920×1080 (16:9). Display authored in **`cqw`** (`px ÷ 1920 × 100 = cqw`).\n- **Vertical:** 1080×1920 (9:16). **Square:** 1080×1080 (1:1).\n- **Safe area:** `slide-pad` 5cqw (the source's generous 96–140px); the topbar/footline sit inside it.\n\n**The container law (load-bearing).** Every frame ground sets `container-type: size`; ALL\nframe-relative units are `cqw`/`cqh` against it — never `vw` (the source is a fixed 1920 canvas, so\nits px map cleanly: `px ÷ 1920 × 100`). Hairlines stay 2px; card radii stay 6/8px.\n\n## Colors\n\nTokens identical to the source. Default ground `{colors.cream}` for content; `{colors.green}` for\ncover/statement/summary gravity. **Headlines:** green on cream, cream (or pink at hero scale) on\ngreen, green-deep on pink. **Body:** ink on cream, cream on green, green-deep on pink. Labels/rules\ntake the region's accent (pink on green, green on cream, green-deep on pink). Tile fills rotate\ngreen / pink / green-lite / cream-2-with-green-border. **No fourth color family** — the triad +\nnear-duplicates is the whole palette; never `rgba` transparency on a surface.\n\n## Typography\n\nTwo ramps. The **reading/chrome ramp** (Source Serif 4 **400** body 1.56cqw; JetBrains Mono labels\nin px) carries copy + chrome; the **display ramp** (Source Serif 4 **500** `title-card-sm` 2.9cqw →\n`display-hero`/`stat-figure` 11.5cqw, opsz, negative-tracked) carries every headline + figure.\n\n- **Legibility floor:** any load-bearing line ≥ **1.4cqw**; mono px labels are chrome only.\n- **Fit-to-measure:** size the headline to its length. Cap the block at **≤ 78cqw**; ≤3 words → `display-hero`; 4–6 → `headline-xl`; 7+ → `headline`. Reserve the 7.3–11.5cqw tier for statement/stat/cover.\n- **Serif is weight 500 for display, 400 for body** (the rhythm), 600 only for an attribution name. Negative tracking (−0.01..−0.03em), tight line-height (0.92–1.02). **Mono uppercase, 0.08–0.18em.** No italic, no underline, no third face, no serif body at 500.\n\n## Depth & Surface\n\nFlat, paper-based. Elevation from:\n\n- **Color-block contrast** — a green tile on cream reads elevated by ink-block separation.\n- **2px hairline rules** — section separators in the region's accent.\n- **Border vs fill** — a cream-2 tile + 2px green border reads a different elevation than a solid tile.\n\n**Ceiling:** zero shadow (none — adding `box-shadow` shatters the paper feel), no gradient, no glow; surfaces are solid ink-on-paper.\n\n## Shapes\n\n- **6px** topic tiles, **8px** step tiles, **2px** legend swatch, **3px 3px 0 0** bar tops, **50%** monogram circle. No square corners, no heavy rounding.\n\n## Components\n\n- **topbar** (the spine) + **footline** + **monogram-circle** (identity stamp) — the chrome set.\n- **topic-tile** (6px, rotating fills) / **step-tile** (8px, 2.5px border) — the catalog + framework patterns.\n- **kpi-block** (oversized serif figure) / **meta-dl** (3-col, 2px rule) / **bar** / **rule-thin** — data + structure.\n\n## Frame Treatments\n\n> Recipe: ground · container · composes · focal · chrome · accent · silence · Fixed/Free · density.\n> Topbar on every frame; one subject per frame in deep negative space.\n\n### 1 · Cover (identity · move: oversized serif · green · left)\n\n**Ground** `{colors.green}`, `slide-pad`. **Composes** topbar (mono label + monogram-circle), display-hero, body lede, footline. **Focal** a 2-line Source Serif 4 `display-hero` in pink (one word in cream), left. **Chrome** mono topbar; mono footline. **Accent** pink display + the monogram circle. **Silence** ~50%. **Fixed** serif 500, flat, monogram 2px pink. **Free** title, which word is cream. **Density** low.\n\n### 2 · Topic Tiles (catalog · move: rotating-fill grid · cream · the dense frame)\n\n**Ground** `{colors.cream}`, `slide-pad`. **Composes** topbar, headline-xl, 3–4× topic-tile. **Focal** a row of 6px tiles, fills rotating green / pink / cream-2-with-border, each a mono ordinal + serif title. **Chrome** mono topbar. **Accent** the tile fills (mix 3 of 4, never repeat one). **Silence** tight — the density exception. **Fixed** 6px radius, rotating fills, no shadow. **Free** tile titles, which fills. **Density** dense-exception.\n\n### 3 · KPI Stat (data · move: oversized figure · green)\n\n**Ground** `{colors.green}`, `slide-pad`. **Composes** topbar, kpi-block (mono tag + 220px stat-figure + serif description), footline. **Focal** a Source Serif 4 `stat-figure` (~11.5cqw, +unit) in pink over a 2px pink rule. **Chrome** mono topbar + footline. **Accent** the pink figure. **Silence** ~55%. **Fixed** serif 500 figure, 2px accent rule, flat. **Free** the figure (from script), tag, description. **Density** low.\n\n### 4 · Statement (quote · move: display serif · cream · left)\n\n**Ground** `{colors.cream}`, generous pad. **Composes** topbar, display, name (600), caption-mono role. **Focal** a 2-line Source Serif 4 `display` (~7.3cqw) in green; a 600-weight attribution name + mono role beneath. **Chrome** mono topbar. **Accent** none — the serif carries it. **Silence** ~55%. **Fixed** serif 500 display + 600 name only, no italic. **Free** quote, name, role. **Density** low.\n\n### 5 · Step Framework (process · move: 8px step tiles · cream/green)\n\n**Ground** `{colors.cream}` (or green), `slide-pad`. **Composes** topbar, headline, 3–4× step-tile. **Focal** a row of 8px step tiles (2.5px border) — mono ordinal + serif 68px title + body + mono marker over a top rule; fills rotate cream-with-green-border / green / pink. **Accent** the tile fills. **Silence** moderate. **Fixed** 8px radius, 2.5px border, mono markers. **Free** steps, fills. **Density** standard.\n\n### 6 · Chart (data · move: bars + meta · green)\n\n**Ground** `{colors.green}`, `slide-pad`. **Composes** topbar, headline, bars + 2px axis rules, meta-dl. **Focal** 56px pink/cream/green bars on inner-edge 2px rules with mono ticks; an optional 3-col meta-dl beneath. **Chrome** mono topbar. **Accent** the bar fills. **Silence** moderate. **Fixed** 56px bars, 3px tops, 2px axes, mono ticks. **Free** values (from script), labels. **Density** standard.\n\n## Composition Rules\n\n### Do\n\n- Run every display in **Source Serif 4 weight 500**, opsz, negative-tracked, tight line-height; **body at 400**.\n- Set every label/caption/axis/footline in **JetBrains Mono 500 uppercase, 0.08–0.18em**.\n- Give every frame a **topbar** (mono label + monogram or counter); footline on data/cover.\n- Pick **one dominant surface per frame** (max two tones); **rotate tile fills**, never repeat one across a grid.\n- Separate sections with **2px hairlines** in the region's accent; reserve the monogram circle for cover/summary.\n- Scale display aggressively (7.3–11.5cqw) for statement/stat/cover; lean left/editorial, one subject per frame.\n\n### Don't\n\n- No box-shadow, gradient, or glow — flat, paper-based depth only.\n- No third typeface; no italic/underline; no serif body at 500; no mono at headline scale.\n- No fourth color family; no `rgba` surfaces; no 1px or 4px+ rules (2px / 2.5px only).\n- No two competing content blocks; don't omit the topbar.\n- Don't blow a headline edge-to-edge — step the ramp down.\n\n## Aspect-Ratio Behavior\n\n| Treatment      | 16:9                             | 9:16                        | 1:1                      |\n| -------------- | -------------------------------- | --------------------------- | ------------------------ |\n| Cover          | display left, monogram top-right | display top, monogram below | display, monogram corner |\n| Topic Tiles    | 3–4 across                       | stacked                     | 2×2                      |\n| KPI Stat       | figure left                      | figure centered, taller     | centered                 |\n| Statement      | quote left                       | quote stacked               | centered                 |\n| Step Framework | 3–4 across                       | stacked                     | 2×2                      |\n| Chart          | bars + meta                      | bars taller, meta stacks    | square chart             |\n\n`slide-pad` holds on the short edge; re-step display above the 1.4cqw floor. Topbar spans the top\non every ratio; the monogram may drop to a corner.\n\n## Approved Real Entities\n\nNo real customers, logos, or vendors are defined in the source — render any such mark as a\nplaceholder. The monogram, footline strings, and tile counters carry per-deck identity; figures are content.\n\n## Numerals & Claims (hard rule)\n\nNever invent figures, KPIs, dates, or counts at frame scale. Render slots as `— figure —`,\n`{metric}`, `— %`. KPI blocks, bars, and meta values especially carry placeholders until the script\nsupplies them. Issue numbers / counters are decorative chrome.\n\n## Pre-Render Self-Audit\n\n- **Squint** — one serif moment dominates; the surface block centers the eye.\n- **Silence** — one subject per frame in deep negative space; only the topic-tile/step grids run dense.\n- **Triad** — two surface tones max; headlines/body/labels use the correct per-surface color; no fourth family.\n- **Type** — Source Serif 4 **500** display (opsz, negative-tracked) / **400** body; mono uppercase 0.08–0.18em; ≥1.4cqw floor.\n- **Depth** — 0 shadow, 0 gradient; 2px hairlines; 6/8px radii; monogram the only full round.\n- **Chrome** — topbar present on every frame; footline on data/cover.\n- **Fabrication** — every numeral traces to the script, else placeholder.\n\n## Known Gaps\n\n- **Motion intentionally out of scope.** frame.md specifies composition only; the source relies on `deck-stage.js` for scaling/nav, no transition spec.\n- **Source Serif 4 (opsz 8..60) + JetBrains Mono via Google Fonts** — the optical-size axis is critical; a non-opsz fallback flattens the size-aware letterforms. CJK: LXGW WenKai (display) / Noto Serif SC (body) / Noto Sans Mono CJK (chrome).\n- **9:16 / 1:1 are guidance**; verify the floor and that two-tone discipline holds per ratio.\n- Bars, hairlines, tiles, and the monogram circle are CSS-only; no external imagery is required.\n- **Contrast:** green-on-pink / pink-on-green only at display scale (84px+); keep small text cream-on-green or ink-on-cream.\n",
+  "design_md": null,
+  "origin": "custom"
+}
