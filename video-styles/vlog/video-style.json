@@ -1,0 +1,121 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Vlog",
+  "summary": "Handheld and personal, cut hard on every pause, with punch-ins for the jokes.",
+  "pick_when": "a long personal video carried by the member's personality: a day, a trip, an unboxing, a milestone",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 4.8,
+      "range_s": null,
+      "min_s": 0.6,
+      "cut_on": "sentence",
+      "silence_trim": "fast"
+    },
+    "hook": {
+      "window_s": 6,
+      "pattern": "the member bursts in with the news and sets up what is coming",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "regular",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": 1.25,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 10,
+        "sources": [
+          "screen"
+        ]
+      },
+      "overlays": [
+        "cta_card"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "every_cut"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 19,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "handheld and close, the member talking to the viewer like a friend",
+        "jump cuts on every pause and a punch-in on every joke"
+      ],
+      "vary": [
+        {
+          "axis": "the camera",
+          "options": [
+            "held at arm's length",
+            "set down on a surface"
+          ]
+        },
+        {
+          "axis": "the asides",
+          "options": [
+            "a quick skit",
+            "a cutaway to the thing they mean"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "blockframe",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
