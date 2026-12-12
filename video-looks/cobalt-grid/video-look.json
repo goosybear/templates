@@ -1,0 +1,183 @@
+{
+  "format": "goosy.video_look/1",
+  "look": "Modernist two-color risograph — cream paper, electric cobalt ink, permanent graph-paper grid (10% cobalt), top/bottom cobalt hairlines, Newsreader 400 serif + Hanken Grotesk + DM Mono, 0° corners, pixel-glitch column + QR-block patches",
+  "pick_when": "restrained / systemic / editorial; a product that wants clarity and measured authority",
+  "spec": {
+    "colors": {
+      "ink": "#1F2BE0",
+      "grid": "rgba(31,43,224,0.10)",
+      "paper": "#F0EBDE",
+      "paper-2": "#E6E0CE",
+      "ink-soft": "#5560E5",
+      "ink-faint": "rgba(31,43,224,0.18)"
+    },
+    "typography": {
+      "body": {
+        "cqw": 0.83,
+        "weight": 400,
+        "fontFamily": "Hanken Grotesk",
+        "lineHeight": 1.5
+      },
+      "micro": {
+        "px": 13,
+        "upper": true,
+        "weight": 600,
+        "tracking": "0.16em",
+        "fontFamily": "Hanken Grotesk"
+      },
+      "headline": {
+        "cqw": 4.6,
+        "weight": 400,
+        "fontFamily": "Newsreader",
+        "lineHeight": 0.95
+      },
+      "mono-tag": {
+        "cqw": 0.78,
+        "weight": 400,
+        "tracking": "0.05em",
+        "fontFamily": "DM Mono"
+      },
+      "body-lede": {
+        "cqw": 0.95,
+        "weight": 400,
+        "fontFamily": "Hanken Grotesk",
+        "lineHeight": 1.5
+      },
+      "ed-callout": {
+        "cqw": 2.6,
+        "italic": true,
+        "weight": 400,
+        "fontFamily": "Newsreader",
+        "lineHeight": 1.1
+      },
+      "table-name": {
+        "cqw": 1.5,
+        "weight": 400,
+        "fontFamily": "Newsreader",
+        "lineHeight": 1.15
+      },
+      "mono-chrome": {
+        "px": 13,
+        "weight": 400,
+        "tracking": "0.06em",
+        "fontFamily": "DM Mono"
+      },
+      "display-hero": {
+        "cqw": 10.4,
+        "weight": 400,
+        "tracking": "-0.008em",
+        "fontFamily": "Newsreader",
+        "lineHeight": 0.9
+      },
+      "micro-strong": {
+        "px": 16,
+        "upper": true,
+        "weight": 600,
+        "tracking": "0.18em",
+        "fontFamily": "Hanken Grotesk"
+      },
+      "row-headline": {
+        "cqw": 2.1,
+        "weight": 400,
+        "fontFamily": "Newsreader",
+        "lineHeight": 1.05
+      },
+      "vbig-numeral": {
+        "cqw": 12.5,
+        "weight": 400,
+        "tracking": "-0.015em",
+        "fontFamily": "Newsreader",
+        "lineHeight": 0.9
+      },
+      "display-quote": {
+        "cqw": 5.7,
+        "weight": 400,
+        "tracking": "-0.005em",
+        "fontFamily": "Newsreader",
+        "lineHeight": 1.05
+      },
+      "headline-index": {
+        "cqw": 5,
+        "weight": 400,
+        "fontFamily": "Newsreader",
+        "lineHeight": 0.95
+      },
+      "display-chapter": {
+        "cqw": 6.8,
+        "weight": 400,
+        "tracking": "-0.005em",
+        "fontFamily": "Newsreader",
+        "lineHeight": 1
+      },
+      "display-closing": {
+        "cqw": 9.4,
+        "weight": 400,
+        "tracking": "-0.005em",
+        "fontFamily": "Newsreader",
+        "lineHeight": 0.96
+      }
+    },
+    "spacing": {
+      "edge": "4cqw",
+      "gap-md": "2cqw",
+      "pad-top": "7cqw",
+      "pad-bottom": "6cqw"
+    },
+    "components": {
+      "qr-block": {
+        "size": "3–9cqw square",
+        "cells": "8×8, {colors.ink} on / {colors.grid} off",
+        "shadow": "0 0 0 0.12cqw {colors.paper} (anti-shadow for readability, not elevation)",
+        "description": "QR mosaic patch — corner punctuation.",
+        "backgroundColor": "{colors.paper}"
+      },
+      "hairlines": {
+        "rule": "0.12cqw solid {colors.ink}",
+        "placement": "≈3cqw from top + bottom, inset {spacing.edge}",
+        "description": "Two persistent cobalt rules framing every composition."
+      },
+      "graph-grid": {
+        "placement": "behind EVERY frame on the ground",
+        "description": "Permanent graph-paper grid — never disabled; the canvas tone.",
+        "backgroundImage": "linear-gradient grid, ~2cqw cells, 10% {colors.ink} ({colors.grid})"
+      },
+      "ledger-row": {
+        "layout": "grid: mono num · Newsreader name · Hanken desc · mono delta",
+        "typography": "{typography.mono-tag} + {typography.table-name} + {typography.body}",
+        "description": "Dense matrix row with ↑/↓/— delta.",
+        "borderBottom": "0.06cqw solid {colors.ink-faint} (header 0.12cqw solid {colors.ink})"
+      },
+      "page-chrome": {
+        "color": "{colors.ink}",
+        "placement": "page number bottom-right, nav/meta hint bottom-left, above the bottom hairline",
+        "typography": "{typography.pagenum}",
+        "description": "The only persistent chrome."
+      },
+      "topbar-rule": {
+        "typography": "{typography.headline-index} + {typography.mono-tag}",
+        "description": "Section header on index/data/table frames.",
+        "borderBottom": "0.12cqw solid {colors.ink}"
+      },
+      "pixel-glitch": {
+        "fill": "repeating-linear-gradient(90deg, {colors.ink} 0 2px, transparent 2px 8px)",
+        "size": "14–30cqw wide, full height, stair-stepped",
+        "placement": "right on cover/data, left on chapter/colophon; z above grid, below headline",
+        "description": "Stair-stepped scanline column. Decorative.",
+        "backgroundColor": "{colors.paper}"
+      },
+      "vstack-label": {
+        "transform": "writing-mode: vertical-rl",
+        "typography": "{typography.mono-tick}",
+        "description": "Catalogue chrome along a frame edge."
+      },
+      "pixel-stack-bar": {
+        "cells": "column-reverse, {colors.grid} off / {colors.ink} on",
+        "baseline": "0.12cqw solid {colors.ink} + {typography.mono-tick} ticks",
+        "description": "Data as grid-unit cells; echoes the glitch."
+      }
+    }
+  },
+  "prose": "# Cobalt Grid — Frame (video / frame layer)\n\n## Overview\n\nCobalt Grid at frame scale is a **two-color risograph trend-report** — warm cream paper, electric\ncobalt ink, and a **permanent graph-paper grid** behind every frame. Cobalt is the _only_ ink:\nheadlines, body, rules, the grid, the pixel-glitch decoration, the QR patches. There is no accent\ncolor and no second surface.\n\nThe voice is a three-face conversation: **Newsreader** serif at weight 400 (size, not weight,\nmakes hierarchy) carries every display and headline; **Hanken Grotesk** carries body and\nuppercase tracked labels; **DM Mono** carries all chrome — page numbers, tags, ticks, vertical\nstacks. Every frame is framed by top + bottom cobalt hairlines; declarative frames carry the\n**pixel-glitch column** and a **QR-block** patch.\n\n**Key characteristics at frame scale:**\n\n- **Strictly two-color** — cream paper + cobalt ink; no accent, no second surface.\n- **Permanent ~2cqw graph-paper grid** (10% cobalt) behind every frame; cannot be disabled.\n- **Top + bottom 1.5px cobalt hairlines** frame every composition, inset by `edge`.\n- **Newsreader 400** for all display (negative tracking); **Hanken 600** uppercase 0.16em labels; **DM Mono** chrome.\n- **Pixel-glitch column + QR-block** as the signature decorative patches on declarative frames.\n- **Pixel-stack bars** render data as grid-unit cells (cobalt on / 10% off).\n\n## The Frame\n\n### Frame Craft Bar\n\nThree eyeball tests gate every frame before any structural check:\n\n- **Squint** — one Newsreader element dominates at **3–6× its nearest neighbor** (`display-hero`/`vbig-numeral`); hierarchy is size, never weight.\n- **Silence** — declarative frames (cover, chapter, quote, colophon) read **45–60% empty** with the grid showing; the **index ledger and data frame are the one dense exception** (density via quiet repetition, not richness).\n- **Restraint** — **two-color only** (cream + cobalt, never a second hue); one pixel-glitch column and at most one QR-block per declarative frame.\n- **Reference** — aim at a **WIRED Japan / Shift two-color risograph monograph**; failure looks like a **colorful dashboard with a second accent hue**.\n\n- **Primary:** 1920×1080 (16:9). Display authored in **`cqw`** (`px ÷ 1920 × 100 = cqw`).\n- **Vertical:** 1080×1920 (9:16). **Square:** 1080×1080 (1:1).\n- **Safe area:** `edge` (4cqw) inset; hairlines + page chrome live on the safe line.\n\n**The container law (load-bearing).** Every frame ground sets `container-type: size` AND carries\nthe graph-paper `background-image`; ALL frame-relative units are `cqw`/`cqh` against it — never\n`vw`. The grid `background-size` is `~2cqw 2cqw` so cell density holds at any render size.\n\n## Colors\n\nTokens identical to the source. `{colors.paper}` is the ground; `{colors.ink}` cobalt is the only\nink (type, rules, grid lines, glitch, QR). `{colors.ink-soft}` is a secondary cobalt for editorial\nsubtitles only; `{colors.grid}` (10%) is the permanent grid + chart \"off\" cells; `{colors.ink-faint}`\n(18%) is faint row dividers. **Never a second hue** — emphasis comes from size, from switching\nHanken→Newsreader, from a mono delta arrow, or from opacity, never from color.\n\n## Typography\n\nTwo ramps. The **reading ramp** (Hanken body 0.83cqw, mono chrome in px) carries copy + labels;\nthe **display/hero ramp** (Newsreader `headline` 4.6cqw → `vbig-numeral` 12.5cqw) carries every\nstatement and figure.\n\n- **Legibility floor:** any load-bearing line ≥ **1.4cqw**; mono chrome (px) is colophon only.\n- **Fit-to-measure:** size the headline to its line length. Cap the block at **≤ 78cqw**; ≤3 words → `display-hero`/`vbig-numeral`; 4–6 → `display-chapter`; 7+ → `headline`.\n- **Newsreader at 400 only**, in cobalt, with negative tracking (hero −0.008em, numeral −0.015em). **Hanken labels uppercase, 0.16–0.18em.** **DM Mono 0.04–0.08em.** No bold serif.\n\n## Depth & Surface\n\nFlat. Depth is structural only:\n\n- **1.5px cobalt rules** — slide hairlines, topbar rule, chart baseline.\n- **1px ink-faint dividers** — dense list / ledger rows.\n- **The graph-paper grid** — measured-plane tone behind everything.\n- **Pixel-glitch + QR** — texture and graphic punctuation, no z-axis.\n\n**Ceiling:** no drop shadow (the QR's 1.5px paper outset is an anti-shadow for readability, not elevation), no gradient, no rounded corner, no second color.\n\n## Shapes\n\n- **0 radius everywhere** — frames, ledger rows, QR cells, glitch blocks, charts. Zero circular elements; this squareness is part of the identity.\n\n## Components\n\n- **graph-grid / hairlines / page-chrome** — the permanent frame furniture, inherited by every composition.\n- **pixel-glitch** (edge column) + **qr-block** (corner patch) — the signature decoration on declarative frames.\n- **topbar-rule** — the index/data/table section header. **ledger-row** — dense matrix row with delta arrows.\n- **pixel-stack-bar** — data as grid-unit cells. **vstack-label** — vertical mono catalogue chrome.\n\n## Frame Treatments\n\n> Recipe: ground · container · composes · focal · chrome · accent · silence · Fixed/Free · density.\n> The grid + hairlines are present on every frame. Choose density by type: declarative = sparse, index/data = dense.\n\n### 1 · Hero Cover (identity · move: serif + glitch · left)\n\n**Ground** paper + grid, hairlines. **Composes** pixel-glitch (right, ~26cqw), qr-block (top-right), display-hero, ed-callout. **Focal** a 1–2 line `display-hero` Newsreader headline in cobalt, left-anchored, with an italic `ed-callout` subtitle in `{colors.ink-soft}`. **Chrome** Hanken kicker; mono meta top + page number. **Accent** none (cobalt is the only ink). **Silence** ~45% paper. **Fixed** Newsreader 400, glitch + QR present, grid + hairlines. **Free** title, glitch step pattern, QR placement. **Density** sparse.\n\n### 2 · Index Ledger (catalog · move: dense matrix · left — the dense frame)\n\n**Ground** paper + grid, hairlines, `pad-top`/`pad-bottom`. **Composes** topbar-rule, ledger-rows. **Focal** a topbar (`headline-index` + mono lab-tag, 1.5px rule) over 4–6 ledger rows (mono num · Newsreader name · Hanken desc), ink-faint dividers. **Chrome** page number. **Accent** mono delta arrows. **Silence** tight — the density exception (the grid wants filling). **Fixed** 1.5px topbar rule, 1px ink-faint dividers, Newsreader names. **Free** rows, lab-tag, deltas. **Density** dense-exception.\n\n### 3 · Chapter Opener (section · move: scale · sparse · left)\n\n**Ground** paper + grid, hairlines. **Composes** pixel-glitch (left, ~14cqw, low opacity), mono index, display-chapter, body-lede. **Focal** a `display-chapter` Newsreader title, with a small mono `CHAPTER NN` index above and an optional Hanken lede ≤42cqw. **Accent** none. **Silence** ~60% — let the grid breathe. **Fixed** Newsreader 400, glitch low-opacity, grid showing. **Free** title, lede, glitch side. **Density** sparse.\n\n### 4 · Data Frame (chart · move: pixel-stack · left)\n\n**Ground** paper + grid, hairlines, `pad-top`. **Composes** topbar-rule, pixel-stack-bar row. **Focal** a row of 6–8 pixel-stack bars (cobalt on / 10% off) over a 1.5px cobalt baseline with mono ticks. **Chrome** topbar headline + mono fig-tag; page number. **Accent** none — data is cobalt cells. **Silence** moderate. **Fixed** grid-unit cells, cobalt baseline, mono ticks. **Free** bar values (from script), tick labels. **Density** standard/dense.\n\n### 5 · Manifesto / Quote (quote · move: centered statement · sparse)\n\n**Ground** paper + grid, hairlines. **Composes** display-quote (or display-manifesto), attribution rule, optional compact glitch. **Focal** a 2–3 line Newsreader pull in cobalt, with a Hanken kicker above and a 1px cobalt attribution rule + mono byline beneath. **Accent** none. **Silence** ~55% — deliberately open. **Fixed** Newsreader 400, attribution rule, grid showing. **Free** quote, byline. **Density** sparse.\n\n### 6 · Colophon (closer · move: right-aligned close · sparse)\n\n**Ground** paper + grid, hairlines. **Composes** pixel-glitch (left edge, mirroring the cover), display-closing, mono credit columns. **Focal** a right-aligned `display-closing` Newsreader title with a Hanken kicker above. **Chrome** 3–4 column mono credit grid at the foot; page number. **Accent** none. **Silence** ~50%. **Fixed** glitch on left, Newsreader 400. **Free** closing line, credits. **Density** sparse.\n\n## Composition Rules\n\n### Do\n\n- Keep the **graph-paper grid + top/bottom hairlines** on every frame — they are the system.\n- Set **Newsreader at 400 in cobalt**; make hierarchy with size, not weight; negative-track display.\n- Track **Hanken labels uppercase 0.16em**; **DM Mono chrome 0.04–0.08em**.\n- Render data as **pixel-stack cells** (cobalt on / 10% off); echo the glitch language.\n- Use the **pixel-glitch column + QR patch** on declarative frames (cover, chapter, quote, colophon).\n- Lean: declarative frames sparse and breathing; index/data dense. Vary anchor (left for index/chapter, centered for quote/closer).\n\n### Don't\n\n- Don't introduce a second ink color — cream + cobalt only.\n- Don't bold Newsreader, round any corner, or add a drop shadow (QR outset is an anti-shadow only).\n- Don't disable the grid or suppress the hairlines.\n- Don't crowd chapter / quote / colophon — those let the grid show.\n- Don't blow a serif headline edge-to-edge — fit to measure.\n\n## Aspect-Ratio Behavior\n\n| Treatment         | 16:9                        | 9:16                                 | 1:1                          |\n| ----------------- | --------------------------- | ------------------------------------ | ---------------------------- |\n| Hero Cover        | headline left, glitch right | headline top, glitch full-width band | headline upper, glitch lower |\n| Index Ledger      | topbar + rows               | topbar + fewer rows                  | 2-col compresses to 1        |\n| Chapter Opener    | title left, glitch left     | title top, glitch side               | centered title               |\n| Data Frame        | 6–8 bars                    | 4–5 bars taller                      | square chart                 |\n| Manifesto / Quote | centered pull               | centered, taller                     | centered                     |\n| Colophon          | right-aligned, glitch left  | stacked, glitch top                  | centered close               |\n\nGrid + hairlines hold on the short edge for every ratio; re-step display so no load-bearing line\ndrops below 1.4cqw. Mono chrome stays Latin/digit-only.\n\n## Approved Entities\n\nNo real customers, logos, or vendors are defined in the source — render any such mark as a\nplaceholder. Trend names, signals, and figures are content; the system supplies the grid and chrome.\n\n## Numerals & Claims (hard rule)\n\nNever invent figures, deltas, dates, or signal counts at frame scale. Render slots as `— figure —`,\n`{metric}`, `↑ —`. Pixel-stack bar heights and ledger deltas especially carry placeholders until the\nscript supplies values. Mono catalogue ordinals (001, 002…) are decorative and may be sequential.\n\n## Pre-Render Self-Audit\n\n- **Squint** — one Newsreader element dominates at 3–5× its neighbor.\n- **Silence** — declarative frames 45–60% empty; only index/data run dense.\n- **Two-color** — cream + cobalt only; no second hue anywhere.\n- **Furniture** — grid present, top/bottom hairlines present, page chrome above the hairline.\n- **Type** — Newsreader 400 negative-tracked, fit-to-measure; Hanken labels 0.16em; ≥1.4cqw floor.\n- **Depth** — 0 shadow (QR outset excepted), 0 rounded corner.\n- **Anchor** — left on index/chapter/cover, centered on quote/closer; no 3 consecutive frames share an anchor.\n- **Fabrication** — every numeral/delta traces to the script, else placeholder.\n\n## Known Gaps\n\n- **Motion intentionally out of scope.** frame.md specifies composition only; the 280ms cross-fade in the source is a deck mechanic.\n- **Pixel-glitch is rendered in CSS here** (stacked scanline blocks) rather than the source's inline SVG, to keep the showcase SVG-free; fidelity is preserved.\n- **Three Google Fonts** (Newsreader, Hanken Grotesk, DM Mono); CJK pairing (Noto Serif SC 700/400) carries over from the source.\n- **9:16 / 1:1 are guidance**; verify the legibility floor and grid density per ratio.\n- The QR mosaic and glitch step patterns are hand-authored; there is no generative layer.\n",
+  "design_md": null,
+  "origin": "custom"
+}

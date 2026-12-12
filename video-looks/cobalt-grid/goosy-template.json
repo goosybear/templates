@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_look",
+  "name": "cobalt-grid",
+  "version": "1.0.0",
+  "description": "Modernist two-color risograph — cream paper, electric cobalt ink, permanent graph-paper grid (10% cobalt), top/bottom cobalt hairlines, Newsreader 400 serif + Hanken Grotesk + DM Mono, 0° corners, pixel-glitch column + QR-block patches",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
