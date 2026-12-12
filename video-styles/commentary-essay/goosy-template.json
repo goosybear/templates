@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "commentary-essay",
+  "version": "1.0.0",
+  "description": "A narrator off camera, cut fast over archive footage, stills and graphics that move with the music.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:commentary-essay"
+    ]
+  }
+}
