@@ -1,0 +1,126 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Cinematic documentary",
+  "summary": "A narrated story told in archive footage, recreations and old interviews, broken into chapters.",
+  "pick_when": "a long story from history, science or business told in voiceover, chapter by chapter, over footage",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "footage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 3.6,
+      "range_s": null,
+      "min_s": 0.8,
+      "cut_on": "sentence",
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 8,
+      "pattern": "questions that tie the story to something the viewer already knows, then the title sequence",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "bottom",
+      "case": "upper",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": 1.15,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 95,
+        "sources": [
+          "generated",
+          "screen"
+        ]
+      },
+      "overlays": [
+        "step_labels",
+        "lower_third"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut",
+        "fade to black",
+        "cross dissolve"
+      ],
+      "frequency": "between_sections"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 4,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "a narrated story, never a presenter on camera",
+        "a chapter card at each turn of the story, over a quiet music bed"
+      ],
+      "vary": [
+        {
+          "axis": "the footage",
+          "options": [
+            "archive clips",
+            "3D or animated recreations",
+            "period interviews"
+          ]
+        },
+        {
+          "axis": "the chapter card",
+          "options": [
+            "a centred title over black",
+            "a title over the footage"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "cartesian",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}

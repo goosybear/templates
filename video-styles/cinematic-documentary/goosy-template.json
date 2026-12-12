@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "cinematic-documentary",
+  "version": "1.0.0",
+  "description": "A narrated story told in archive footage, recreations and old interviews, broken into chapters.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:cinematic-documentary"
+    ]
+  }
+}
