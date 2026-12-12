@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "reaction-commentary",
+  "version": "1.0.0",
+  "description": "The presenter watches a clip and stops it to explain, the clip in a corner and a card for each term.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:reaction-commentary"
+    ]
+  }
+}
