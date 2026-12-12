@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_look",
+  "name": "blockframe",
+  "version": "1.0.0",
+  "description": "Maximalist neobrutalist — 4px black borders, 8px hard offset shadows, five candy pastels, Inter 800–900 uppercase, square corners, tilted decorations",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
