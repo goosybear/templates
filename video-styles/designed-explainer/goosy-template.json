@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "designed-explainer",
+  "version": "1.0.0",
+  "description": "A speaker beside designed cards (a mock interface, a diagram, a number) that animate in on the words that name them.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:designed-explainer"
+    ]
+  }
+}
