@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "screen-tutorial",
+  "version": "1.0.0",
+  "description": "A short hello on camera, then the whole build on screen with the presenter in a corner.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:screen-tutorial"
+    ]
+  }
+}
