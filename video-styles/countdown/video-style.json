@@ -1,0 +1,125 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Countdown",
+  "summary": "Numbered points, each with its own banner, diagrams and footage as the voice works through them.",
+  "pick_when": "a long video built as a numbered list: myths, mistakes, reasons or rules, one by one",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "animated_stage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 6,
+      "range_s": null,
+      "min_s": 1.2,
+      "cut_on": "sentence",
+      "silence_trim": "fast"
+    },
+    "hook": {
+      "window_s": 10,
+      "pattern": "the presenter says on camera why this list matters, then a big title card",
+      "title_card": {
+        "shown": true,
+        "position": "middle"
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 90,
+        "sources": [
+          "generated",
+          "screen"
+        ]
+      },
+      "overlays": [
+        "numbered_markers",
+        "step_labels",
+        "hook_title"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "every_cut"
+    },
+    "sound": {
+      "music": {
+        "on": false,
+        "level": null
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 2,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "the number stays on screen for the whole point",
+        "each point is proved with a diagram or a clip before the next"
+      ],
+      "vary": [
+        {
+          "axis": "the opening",
+          "options": [
+            "the presenter to camera",
+            "straight into number one"
+          ]
+        },
+        {
+          "axis": "the proof",
+          "options": [
+            "a diagram",
+            "footage",
+            "a quote on screen"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "coral",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}

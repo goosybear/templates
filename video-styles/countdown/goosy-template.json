@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "countdown",
+  "version": "1.0.0",
+  "description": "Numbered points, each with its own banner, diagrams and footage as the voice works through them.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:countdown"
+    ]
+  }
+}
