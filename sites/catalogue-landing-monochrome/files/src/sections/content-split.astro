@@ -1,0 +1,39 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  eyebrow?: string;
+  heading: string;
+  body: string[];
+  image: { slotId: string; alt: string };
+  cta?: { label: string; href: string };
+  mediaSide?: "start" | "end";
+}
+
+const { eyebrow, heading, body, image, cta, mediaSide } = Astro.props;
+---
+
+<section class="block block--rule note" data-media={mediaSide ?? "end"}>
+  <div class="shell note__inner">
+    <div class="note__copy">
+      {eyebrow && <p class="label">{eyebrow}</p>}
+      <h2 class="title">{heading}</h2>
+      {body.map((paragraph) => <p class="note__p">{paragraph}</p>)}
+      {cta && <a class="btn btn--line note__cta" href={cta.href}>{cta.label}</a>}
+    </div>
+    <div class="note__plate">
+      <SlotImage slot-id={image.slotId} alt={image.alt} width={800} height={900} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .note__inner { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .note__inner { grid-template-columns: 1fr 1fr; gap: 4.5rem; } }
+  @media (min-width: 960px) { .note[data-media="start"] .note__plate { order: -1; } }
+  .note__copy { max-width: 32rem; }
+  .note__p { margin: 1.25rem 0 0; }
+  .note__cta { margin-top: 2rem; }
+  .note__plate { background: var(--plate); }
+  .note__plate :global(img) { width: 100%; }
+</style>

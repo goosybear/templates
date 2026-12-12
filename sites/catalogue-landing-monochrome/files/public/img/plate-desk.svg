@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" role="img" aria-hidden="true" focusable="false">
+  <rect width="900" height="1000" fill="#f5f5f5"/>
+  <g fill="none" stroke="#121212" stroke-width="3">
+    <rect x="90" y="110" width="300" height="180" rx="6"/>
+    <rect x="120" y="140" width="240" height="120" rx="3"/>
+    <rect x="450" y="110" width="360" height="42" rx="6"/>
+    <g stroke-width="2">
+      <path d="M470 110v42M500 110v28M530 110v42M560 110v28M590 110v42M620 110v28M650 110v42M680 110v28M710 110v42M740 110v28M770 110v42"/>
+    </g>
+    <rect x="90" y="340" width="260" height="330" rx="6"/>
+    <path d="M90 372h260"/>
+    <rect x="410" y="340" width="180" height="180" rx="90"/>
+    <path d="M410 430h180"/>
+    <rect x="650" y="340" width="160" height="330" rx="6"/>
+    <path d="M650 560h160"/>
+    <rect x="90" y="720" width="360" height="190" rx="6"/>
+    <path d="M90 770h360M270 720v190"/>
+    <rect x="510" y="720" width="300" height="190" rx="6"/>
+    <circle cx="660" cy="815" r="52"/>
+  </g>
+  <g fill="#121212" opacity="0.08">
+    <rect x="120" y="140" width="240" height="120" rx="3"/>
+    <rect x="650" y="560" width="160" height="110" rx="6"/>
+    <circle cx="660" cy="815" r="52"/>
+  </g>
+</svg>

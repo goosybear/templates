@@ -1,0 +1,21 @@
+# Vellum & Board
+
+> Eleven things for a desk, made to last a working life.
+
+## What we do
+
+A catalogue landing page for a small range: the front, the range as a grid, how the things are made, the figures, the voices, the questions and a closing band.
+
+## Key pages
+
+- [Vellum & Board — eleven things for a desk, made to last](https://templates.goosybear.ai/) — A small range of desk objects made from materials that age rather than wear out. (Markdown view: https://templates.goosybear.ai/index.md)
+
+## Markdown views
+
+Each page has a markdown view at `/<slug>.md`. These are plain text/markdown representations of the page content without images or styling — designed for AI ingestion.
+
+## Companion resources
+
+- Sitemap: https://templates.goosybear.ai/sitemap.xml
+- Robots: https://templates.goosybear.ai/robots.txt
+- Full content: https://templates.goosybear.ai/llms-full.txt

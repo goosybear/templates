@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "site",
+  "name": "Catalogue landing, monochrome",
+  "version": "1.0.0",
+  "description": "A shop front for a small range: a monochrome editorial page with an oversized product plate, the collection as a grid of cards, why the things are made the way they are, the figures that answer the obvious doubt, the voices, the questions and a closing band.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

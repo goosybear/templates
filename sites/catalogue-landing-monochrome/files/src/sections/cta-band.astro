@@ -1,0 +1,32 @@
+---
+export interface Props {
+  headline: string;
+  body?: string;
+  cta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const { headline, body, cta, secondaryCta } = Astro.props;
+---
+
+<section class="block close">
+  <div class="shell close__inner">
+    <h2 class="title close__title">{headline}</h2>
+    {body && <p class="close__body">{body}</p>}
+    <div class="close__actions">
+      <a class="btn close__cta" href={cta.href}>{cta.label}</a>
+      {secondaryCta && <a class="btn close__ghost" href={secondaryCta.href}>{secondaryCta.label}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .close { background: var(--t-ink); color: color-mix(in srgb, var(--t-surface) 66%, var(--t-ink)); }
+  .close__inner { max-width: 44rem; }
+  .close__title { color: var(--t-surface); font-size: clamp(2rem, 4.5vw, 3rem); }
+  .close__body { margin: 1.5rem 0 0; max-width: 46ch; }
+  .close__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+  .close__cta { background: var(--t-surface); color: var(--t-ink); }
+  .close__ghost { border: 1px solid color-mix(in srgb, var(--t-surface) 40%, transparent); color: var(--t-surface); }
+  .close__ghost:hover { border-color: var(--t-surface); }
+</style>

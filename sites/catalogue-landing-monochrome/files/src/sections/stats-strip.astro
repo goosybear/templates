@@ -1,0 +1,45 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  stats: { value: string; label: string; note?: string }[];
+}
+
+const { heading, intro, stats } = Astro.props;
+---
+
+<section class="block figures">
+  <div class="shell">
+    {(heading || intro) && (
+      <div class="block__head">
+        {heading && <h2 class="title figures__title">{heading}</h2>}
+        {intro && <p class="lede figures__intro">{intro}</p>}
+      </div>
+    )}
+    <dl class="figures__row">
+      {stats.map((stat) => (
+        <div class="figure">
+          <dd class="figure__value">{stat.value}</dd>
+          <dt class="figure__label">{stat.label}</dt>
+          {stat.note && <dd class="figure__note">{stat.note}</dd>}
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .figures { background: var(--t-ink); color: color-mix(in srgb, var(--t-surface) 72%, var(--t-ink)); }
+  .figures__title { color: var(--t-surface); }
+  .figures__intro { color: color-mix(in srgb, var(--t-surface) 72%, var(--t-ink)); }
+  .figures__row { margin: 0; display: grid; gap: 2.5rem 2rem; }
+  @media (min-width: 640px) { .figures__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .figures__row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .figure__value {
+    margin: 0; color: var(--t-surface);
+    font-size: clamp(2.25rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .figure__label { margin: 0.75rem 0 0; color: var(--t-surface); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .figure__note { margin: 0.375rem 0 0; font-size: 0.8125rem; }
+</style>

@@ -1,0 +1,38 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  items: { title: string; body: string }[];
+}
+
+const { heading, intro, items } = Astro.props;
+---
+
+<section class="block block--tint" id="made">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <div class="claims">
+      {items.map((item) => (
+        <article class="claim">
+          <h3 class="claim__title">{item.title}</h3>
+          <p class="claim__body">{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .claims { display: grid; gap: 0; }
+  @media (min-width: 720px) { .claims { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .claim { padding: 2rem 0; border-top: 2px solid var(--t-ink); }
+  @media (min-width: 720px) { .claim { padding: 2rem 2rem 0 0; } }
+  .claim__title {
+    margin: 0 0 0.875rem; color: var(--heading);
+    font-size: 1.0625rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .claim__body { margin: 0; font-size: 0.9375rem; }
+</style>
