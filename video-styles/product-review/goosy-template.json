@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "product-review",
+  "version": "1.0.0",
+  "description": "A calm presenter at a desk, cut away to the product close up, then back for the verdict.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:product-review"
+    ]
+  }
+}

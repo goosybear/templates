@@ -1,0 +1,115 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Product review",
+  "summary": "A calm presenter at a desk, cut away to the product close up, then back for the verdict.",
+  "pick_when": "a long, honest look at one product or a comparison, with the member's opinion as the point",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 6.5,
+      "range_s": null,
+      "min_s": 1.8,
+      "cut_on": "sentence",
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 10,
+      "pattern": "the presenter says plainly where they stand before showing why",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "bottom",
+      "case": "as_spoken",
+      "weight": "regular",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 35,
+        "sources": [
+          "screen"
+        ]
+      },
+      "overlays": []
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "rare"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 3.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "the presenter's verdict carries it, said plainly to camera",
+        "the product close up, shot slow, whenever it is talked about"
+      ],
+      "vary": [
+        {
+          "axis": "the cutaway",
+          "options": [
+            "the product on the desk from above",
+            "the product in use"
+          ]
+        },
+        {
+          "axis": "the figures",
+          "options": [
+            "said aloud",
+            "a full-frame chart"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    }
+  },
+  "origin": "house"
+}
