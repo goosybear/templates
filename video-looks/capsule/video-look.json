@@ -1,0 +1,185 @@
+{
+  "format": "goosy.video_look/1",
+  "look": "Playful editorial — every container a pill (2px ink outline), cream canvas, nine candy accents, Bodoni Moda + Space Grotesk, soft offset shadows, floating-pill wallpaper",
+  "pick_when": "friendly / soft / editorial; a product that wants warmth and approachability",
+  "spec": {
+    "colors": {
+      "ink": "#1A1A1A",
+      "sky": "#8BB4F7",
+      "lime": "#C4D94E",
+      "mint": "#A8E6CF",
+      "coral": "#E85D4E",
+      "cream": "#F5F5F0",
+      "peach": "#F5B895",
+      "white": "#FFFFFF",
+      "shadow": "rgba(26,26,26,0.08)",
+      "violet": "#A06CE8",
+      "yellow": "#F2D160",
+      "outline": "#1E1E1E",
+      "lavender": "#C5B5E0"
+    },
+    "typography": {
+      "body": {
+        "cqw": 0.85,
+        "weight": 400,
+        "fontFamily": "Space Grotesk",
+        "lineHeight": 1.6
+      },
+      "label": {
+        "px": 14,
+        "upper": true,
+        "weight": 500,
+        "tracking": "0.1em",
+        "fontFamily": "Space Grotesk"
+      },
+      "display": {
+        "cqw": 12,
+        "weight": 800,
+        "tracking": "-0.03em",
+        "fontFamily": "Bodoni Moda",
+        "lineHeight": 0.88
+      },
+      "headline": {
+        "cqw": 5,
+        "weight": 700,
+        "tracking": "-0.02em",
+        "fontFamily": "Bodoni Moda",
+        "lineHeight": 1.05
+      },
+      "subtitle": {
+        "cqw": 0.95,
+        "upper": true,
+        "weight": 400,
+        "tracking": "0.18em",
+        "fontFamily": "Space Grotesk"
+      },
+      "pill-text": {
+        "cqw": 0.75,
+        "upper": true,
+        "weight": 600,
+        "tracking": "0.12em",
+        "fontFamily": "Space Grotesk"
+      },
+      "stat-number": {
+        "cqw": 3.6,
+        "weight": 800,
+        "tracking": "-0.03em",
+        "fontFamily": "Bodoni Moda",
+        "lineHeight": 1
+      },
+      "card-headline": {
+        "cqw": 1.9,
+        "weight": 700,
+        "fontFamily": "Bodoni Moda",
+        "lineHeight": 1.1
+      },
+      "orbit-numeral": {
+        "cqw": 2.6,
+        "weight": 700,
+        "fontFamily": "Bodoni Moda",
+        "lineHeight": 1
+      },
+      "quote-display": {
+        "cqw": 4.2,
+        "weight": 600,
+        "tracking": "-0.01em",
+        "fontFamily": "Bodoni Moda",
+        "lineHeight": 1.3
+      },
+      "closing-display": {
+        "cqw": 8.5,
+        "weight": 800,
+        "tracking": "-0.03em",
+        "fontFamily": "Bodoni Moda",
+        "lineHeight": 0.95
+      },
+      "section-headline": {
+        "cqw": 4,
+        "weight": 700,
+        "tracking": "-0.01em",
+        "fontFamily": "Bodoni Moda",
+        "lineHeight": 1.05
+      }
+    },
+    "spacing": {
+      "pad": "5cqw",
+      "gap-md": "2cqw",
+      "card-pad": "2cqw 1.6cqw"
+    },
+    "components": {
+      "pill": {
+        "border": "0.2cqw solid {colors.outline}",
+        "rounded": "9999px (small) / 2rem (cards)",
+        "description": "The universal container — every chip/button/label/stat tile/node/bar. No unstroked pill exists.",
+        "backgroundColor": "any candy or {colors.white}"
+      },
+      "bar-track": {
+        "fill": "child candy pill, value at right edge",
+        "border": "0.2cqw solid {colors.outline}",
+        "rounded": "9999px",
+        "description": "36px pill chart track.",
+        "backgroundColor": "{colors.cream}"
+      },
+      "card-icon": {
+        "size": "60px",
+        "border": "0.2cqw solid {colors.outline}",
+        "rounded": "50%",
+        "typography": "Bodoni numeral/letter in {colors.ink}",
+        "description": "Card mark.",
+        "backgroundColor": "any candy"
+      },
+      "pill-card": {
+        "border": "0.2cqw solid {colors.outline}",
+        "shadow": "0.4cqw 0.4cqw 0 {colors.shadow}",
+        "rounded": "2rem",
+        "typography": "{typography.card-headline} + {typography.body}",
+        "description": "Holds a circular card-icon, Bodoni headline, Space Grotesk body.",
+        "backgroundColor": "{colors.white}"
+      },
+      "stat-pill": {
+        "border": "0.2cqw solid {colors.outline}",
+        "shadow": "0.3cqw 0.3cqw 0 {colors.shadow}",
+        "rounded": "2rem",
+        "typography": "{typography.stat-number} (COLORED) + {typography.pill-text}",
+        "description": "The one place color touches a numeral; + a 40px accent bar.",
+        "backgroundColor": "{colors.white}"
+      },
+      "atmosphere": {
+        "background": "1–3 radial candy glows (6–15% opacity) over {colors.cream} + 4% grain overlay",
+        "description": "Baseline canvas layers on every frame. Never absent."
+      },
+      "title-pill": {
+        "border": "0.2cqw solid {colors.outline}",
+        "shadow": "0.3cqw 0.3cqw 0 {colors.shadow}",
+        "rounded": "9999px",
+        "typography": "{typography.pill-text}",
+        "description": "Sits above the display headline on cover/closing.",
+        "backgroundColor": "{colors.yellow}"
+      },
+      "accent-line": {
+        "size": "60×4 (80×4 closing)",
+        "rounded": "9999px",
+        "description": "Coral pill rule.",
+        "backgroundColor": "{colors.coral}"
+      },
+      "floating-pill": {
+        "border": "0.2cqw solid {colors.outline}",
+        "shadow": "none",
+        "rounded": "9999px / 50%",
+        "transform": "rotate(−20°..+25°)",
+        "typography": "{typography.pill-text}",
+        "description": "Decorative wallpaper confetti, 5–8 per declarative frame. Flat — no shadow.",
+        "backgroundColor": "any candy"
+      },
+      "quote-highlight": {
+        "border": "0.2cqw solid {colors.outline}",
+        "rounded": "9999px",
+        "description": "Inline candy pill wrapping a phrase inside a Bodoni quote — the emphasis mechanism, replacing bold/italic.",
+        "backgroundColor": "{colors.lime} / {colors.sky}"
+      }
+    }
+  },
+  "prose": "# Capsule — Frame (video / frame layer)\n\n## Overview\n\nCapsule at frame scale is a **playful editorial system where every container is a pill.** The\n`border-radius: 9999px` (small) / `2rem` (cards) rule plus a 2px ink outline wraps every chip,\ncard, icon, bar, and node — inflated, friendly, graphically distinct. The canvas is sun-bleached\ncream warmed by soft radial candy glows and a permanent 4% grain overlay.\n\nThe voice is a two-face conversation: **Bodoni Moda** (didone serif, weight 700–800, always ink,\nalways sentence case) carries every headline, stat, and quote; **Space Grotesk** carries body and\nall uppercase tracked pill/label text. Nine candy accents fill pills interchangeably with no\nsemantic meaning. Depth is a **soft hard-offset shadow** (4/6/8/12px in 8% ink) — lifted, not\nstamped — reserved for content-bearing containers; decorative floating pills are flat.\n\n**Key characteristics at frame scale:**\n\n- **Pill geometry everywhere** — 9999px small, 2rem cards — each wrapped in a 2px `{colors.outline}` stroke.\n- **Bodoni Moda** display (ink, sentence case) + **Space Grotesk** body/pills (uppercase, tracked).\n- **Nine candy accents**, interchangeable; color touches stat numerals + pill fills, never headlines.\n- **Soft offset shadows** (4/6/8/12px, 8% ink) on content containers only; floating pills are flat.\n- **Floating decorative-pill wallpaper** (5–8, tilted) + radial glows + 4% grain on declarative frames.\n- **Cream canvas** warmed by atmosphere — bare corners read as broken.\n\n## The Frame\n\n### Frame Craft Bar\n\nThree eyeball tests gate every frame before any structural check:\n\n- **Squint** — one Bodoni headline or stat dominates at **3–6× its nearest neighbor**.\n- **Silence** — declarative frames carry **atmosphere, not clutter** (pills as wallpaper, not content); the **pillar-cards and stat grid are the dense exception**.\n- **Restraint** — every pill carries the 2px outline; color touches **fills + stat numerals only** (never a headline); soft shadow on content-bearing pills only (floating pills are flat); no tenth accent.\n- **Reference** — aim at a **Memphis / ice-cream-parlor editorial spread**; failure looks like a **flat, sticker-less SaaS card grid**.\n\n- **Primary:** 1920×1080 (16:9). Display authored in **`cqw`** (`px ÷ 1920 × 100 = cqw`).\n- **Vertical:** 1080×1920 (9:16). **Square:** 1080×1080 (1:1).\n- **Safe area:** `pad` (5cqw); floating pills may bleed off edges as wallpaper.\n\n**The container law (load-bearing).** Every frame ground sets `container-type: size` AND carries\nthe radial-glow + grain atmosphere; ALL frame-relative units are `cqw`/`cqh` against it — never\n`vw`. Pill radii stay `9999px`/`2rem` (shape, not scale); shadow offsets scale in `cqw`.\n\n## Colors\n\nTokens identical to the source. `{colors.cream}` is the ground; `{colors.ink}`/`{colors.outline}`\nis type + the universal 2px stroke; the nine candy accents fill pills with **no semantic mapping**\n— pair a warm (coral/yellow/peach) with a cool (sky/lavender/violet/mint) with a neutral-bright\n(lime); never two same-family adjacent. Color appears on **stat numerals and pill fills only** —\nnever on a Bodoni headline. Shadow is always `{colors.shadow}` (8% ink). No tenth color.\n\n## Typography\n\nTwo ramps. The **reading ramp** (Space Grotesk body 0.85cqw, uppercase tracked pill/label text)\ncarries copy + chips; the **display ramp** (Bodoni `card-headline` 1.9cqw → `display` 12cqw, all\n700–800) carries every headline, stat, and quote.\n\n- **Legibility floor:** any load-bearing line ≥ **1.4cqw**; px labels are chrome only.\n- **Fit-to-measure:** size the headline to its length. Cap the block at **≤ 78cqw**; ≤3 words → `display`/`closing-display`; 4–6 → `headline`; 7+ → `section-headline`.\n- **Bodoni 700+ in ink, sentence case** (italic via `<em>` only, color allowed on the italic key word as a candy hue); **Space Grotesk pills/labels uppercase, 0.08em+ tracked**; negative-track Bodoni display.\n\n## Depth & Surface\n\nSoft hard-offset shadow is the only depth, in `{colors.shadow}` (8% ink), bottom-right:\n\n- **0.2cqw (4px)** small nodes; **0.3cqw (6px)** stat-pills, orbit pills, diagram nodes; **0.4cqw (8px)** pillar-cards; **0.6cqw (12px)** the visual frame.\n- The **2px outline** does most of the lift against cream; the shadow adds the float.\n- **Decorative floating pills cast no shadow** — this separates content from atmosphere at a glance.\n\n**Ceiling:** no blurred shadow, no re-colored shadow, no gradient depth.\n\n## Shapes\n\n- **9999px** — all small pills (chips, buttons, bars, nodes, floating pills, quote highlights, accent lines).\n- **2rem** — larger cards (pillar-card, stat-pill, chart container, visual frame).\n- **50%** — circular pills (card-icon 60px, step-node 56px, orbit-center 160px, nav dots).\n- **0** — only the grain overlay and the gradient region inside a visual frame. No sharp-cornered text container exists.\n\n## Components\n\n- **pill** — the universal 2px-outlined container. **pill-card / stat-pill / title-pill** — the white/yellow content pills with soft shadows.\n- **card-icon** — circular candy mark; **floating-pill** — flat tilted wallpaper confetti; **quote-highlight** — inline candy emphasis pill.\n- **bar-track** — pill-shaped chart bar; **accent-line** — coral pill rule; **atmosphere** — the baseline glow + grain on every frame.\n\n## Frame Treatments\n\n> Recipe: ground · container · composes · focal · chrome · accent · silence · Fixed/Free · density.\n> Atmosphere (glow + grain) on every frame; declarative frames carry floating-pill wallpaper.\n\n### 1 · Cover (identity · move: title pill + display · centered)\n\n**Ground** cream + atmosphere, floating-pill wallpaper. **Composes** title-pill, display, accent-line, floating-pills (5–8). **Focal** a 1–2 line Bodoni `display` headline in ink (italic key word in a candy hue), centered, under a yellow title-pill; a coral accent-line below. **Chrome** uppercase Space Grotesk sub. **Accent** the italic word + candy floating pills. **Silence** content centered; pills fill the edges. **Fixed** pill outlines, Bodoni ink, flat floating pills. **Free** title, which candy hues, pill words/positions. **Density** medium-atmospheric.\n\n### 2 · Pillar Cards (catalog · move: 3-up grid · left — the dense frame)\n\n**Ground** cream + atmosphere. **Composes** title-pill (lavender), section-headline, 3× pill-card. **Focal** three white 2rem pill-cards (circular candy card-icon, Bodoni card-headline, Space Grotesk body) with 0.4cqw shadows, under a Bodoni section-headline. **Chrome** a lavender header tag-pill. **Accent** the three card-icon fills (coral/sky/lime sequence). **Silence** tight — the density exception (no floating pills here). **Fixed** 2px outlines, soft shadows, ink headlines. **Free** card content, icon hues. **Density** dense-exception.\n\n### 3 · Stat Grid (data · move: stat pills · centered head)\n\n**Ground** cream + atmosphere. **Composes** section-headline, 3–4× stat-pill. **Focal** a row of white stat-pills, each a COLORED Bodoni stat-number + uppercase label + accent bar. **Accent** the colored numerals + bars (the one place color meets type). **Silence** moderate. **Fixed** 2rem pills, colored numerals only, soft shadow. **Free** figures (from script), hues. **Density** standard.\n\n### 4 · Pull Quote (quote · move: highlight pill · left)\n\n**Ground** cream + atmosphere, a few floating pills. **Composes** quote-display, quote-highlight, accent-line. **Focal** a Bodoni quote in ink with one phrase wrapped in a lime/sky `quote-highlight` pill (the emphasis mechanism — never bold). **Chrome** uppercase attribution. **Accent** the highlight pill. **Silence** ~50%. **Fixed** Bodoni 600, highlight-pill emphasis. **Free** quote, highlight color/phrase. **Density** sparse.\n\n### 5 · Orbit (concept · move: gravitational pills · centered)\n\n**Ground** cream + atmosphere. **Composes** orbit-center (160px lime circle, Bodoni ordinal), 4–6 orbit-pill satellites (candy, tilted, soft shadow). **Focal** the lime center anchored by orbiting candy pills. **Accent** the satellite hues. **Silence** moderate. **Fixed** circular center, outlined satellites with shadow. **Free** ordinal, satellite words/positions. **Density** medium.\n\n### 6 · Closing Plate (closer · move: title pill + display · centered)\n\n**Ground** cream + atmosphere, floating-pill wallpaper. **Composes** title-pill (yellow), closing-display, accent-line, floating-pills. **Focal** a Bodoni `closing-display` sign-off in ink (italic word in violet/candy), centered. **Accent** the italic word + pills. **Silence** content centered. **Fixed** Bodoni ink, flat pills. **Free** sign-off, pill words. **Density** medium-atmospheric.\n\n## Composition Rules\n\n### Do\n\n- Make every text container a **pill** (9999px / 2rem) with the **2px ink outline**.\n- Set **Bodoni headlines in ink, sentence case**; color lives on stat numerals + pill fills.\n- Use **soft offset shadows** (4/6/8/12px, 8% ink) on content containers; keep floating pills flat.\n- Float **5–8 candy pills** + radial glows + grain on declarative frames; bare corners read as broken.\n- Wrap inline emphasis in a **candy quote-highlight pill**, never bold/italic-alone.\n- Pair warm+cool+neutral-bright accents; lean centered on cover/closer, left on cards/quote.\n\n### Don't\n\n- No sharp-cornered text container; no unstroked pill.\n- No colored Bodoni headline; no uppercase Bodoni.\n- No blurred or re-colored shadow; no tenth accent color.\n- No shadow on decorative floating pills.\n- Don't blow a headline edge-to-edge — fit to measure.\n\n## Aspect-Ratio Behavior\n\n| Treatment    | 16:9                           | 9:16                        | 1:1                   |\n| ------------ | ------------------------------ | --------------------------- | --------------------- |\n| Cover        | display centered, pills around | display top, pills band     | centered, fewer pills |\n| Pillar Cards | head + 3-up                    | head + 3 stacked            | head + 2+1            |\n| Stat Grid    | 3–4 across                     | 2×2                         | 2×2                   |\n| Pull Quote   | quote left                     | quote top, highlight inline | centered              |\n| Orbit        | center + 4–6 satellites        | center + 3 satellites       | center + 4            |\n| Closing      | centered + pills               | centered, pills band        | centered              |\n\n`pad` holds on the short edge; re-step display above the 1.4cqw floor. Floating-pill count drops\non tighter ratios so they stay wallpaper, not clutter.\n\n## Approved Entities\n\nNo real customers, logos, or vendors are defined in the source — render any such mark as a\nplaceholder. Floating-pill words are neutral atmospheres (\"VISION\", \"FUTURE\", \"NEXT\"), never content-specific.\n\n## Numerals & Claims (hard rule)\n\nNever invent figures, stats, or counts at frame scale. Render slots as `— figure —`, `{metric}`,\n`N%`. Stat-pill numbers and bar-track widths carry placeholders until the script supplies values.\n\n## Pre-Render Self-Audit\n\n- **Squint** — one Bodoni element dominates at 3–5× its neighbor.\n- **Silence** — declarative frames carry atmosphere not clutter; only pillar/stat grids run dense.\n- **Pills** — every container is a pill with a 2px outline; no sharp text container.\n- **Color** — candy on fills + stat numerals only; headlines ink; no tenth hue.\n- **Depth** — soft offset shadow on content only; floating pills flat; no blur.\n- **Type** — Bodoni ink sentence-case, fit-to-measure; pills uppercase tracked; ≥1.4cqw floor.\n- **Anchor** — centered on cover/closer/orbit, left on cards/quote; no 3 consecutive alike.\n- **Fabrication** — every numeral traces to the script, else placeholder.\n\n## Known Gaps\n\n- **Motion intentionally out of scope.** frame.md specifies composition only; the 0.6s fade in the source is a deck mechanic.\n- **Bodoni Moda + Space Grotesk via Google Fonts.** CJK pairing (ZCOOL XiaoWei / Yozai) carries over from the source.\n- **9:16 / 1:1 are guidance**; verify the floor and that floating-pill count scales down.\n- The grain overlay, radial glows, floating pills, and bar fills are CSS-only; no external imagery is required.\n",
+  "design_md": null,
+  "origin": "custom"
+}
