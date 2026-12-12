@@ -1,0 +1,25 @@
+{
+  "format": "goosy.artifact_template/1",
+  "template_kind": "chart",
+  "spec": {
+    "chartType": "bar",
+    "title": "Sales by month",
+    "style": {
+      "showLabels": true,
+      "valueFormat": "currency",
+      "currency": "USD"
+    },
+    "seriesNames": [
+      "Sales"
+    ]
+  },
+  "params_schema": {
+    "fields": [
+      "categories",
+      "series"
+    ],
+    "seriesNames": [
+      "Sales"
+    ]
+  }
+}
