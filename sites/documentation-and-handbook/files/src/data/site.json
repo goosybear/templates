@@ -1,0 +1,206 @@
+{
+  "siteName": "The Runbook",
+  "tagline": "How this team works, written down so nobody has to ask twice.",
+  "whatWeDo": "A documentation and handbook site: the cover, a jump list, the chapters as a card index, the four steps of getting started, one chapter set as real prose, the questions and a closing band.",
+  "brand": {
+    "primaryColor": "#d648ff",
+    "accentColor": "#00d1b7",
+    "inkColor": "#1a1a20",
+    "surfaceColor": "#ffffff",
+    "radius": "0.625rem",
+    "typeScale": { "baseRem": 1.0625, "ratio": 1.2 }
+  },
+  "nav": [
+    { "label": "Chapters", "href": "#chapters" },
+    { "label": "Start here", "href": "#start" },
+    { "label": "Questions", "href": "#faq" }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "title": "The Runbook — how this team works, written down",
+      "description": "Nine chapters covering how decisions get made, how work gets reviewed, how we hire and what happens when something breaks. Written to be read once and searched forever.",
+      "sections": [
+        {
+          "kind": "hero",
+          "eyebrow": "Version 4 · Updated monthly",
+          "headline": "How this team works, written down so nobody has to ask twice",
+          "subheadline": "Nine chapters on decisions, review, hiring, incidents and the small conventions that are obvious to everybody who has been here a year and to nobody who has not.",
+          "cta": { "label": "Start at chapter one", "href": "#start" },
+          "secondaryCta": { "label": "Browse the chapters", "href": "#chapters" },
+          "image": {
+            "slotId": "handbook-plate",
+            "alt": "A handbook page with a chapter index down one side and marked-up prose beside it"
+          }
+        },
+        {
+          "kind": "anchor-nav",
+          "label": "On this page",
+          "links": [
+            { "label": "Chapters", "href": "#chapters" },
+            { "label": "Start here", "href": "#start" },
+            { "label": "A sample chapter", "href": "#sample" },
+            { "label": "Questions", "href": "#faq" }
+          ]
+        },
+        {
+          "kind": "features",
+          "heading": "The nine chapters",
+          "intro": "Each one is short enough to read in a sitting and specific enough to settle an argument.",
+          "items": [
+            {
+              "title": "1 · How decisions get made",
+              "body": "Who decides what, what gets written down, and what a decision looks like once it is made rather than while it is being discussed.",
+              "image": { "slotId": "icon-decide", "alt": "A branching path" }
+            },
+            {
+              "title": "2 · How work gets reviewed",
+              "body": "What a review is for, what it is not for, and the two rounds after which a disagreement goes to a person rather than another comment.",
+              "image": { "slotId": "icon-review", "alt": "A document with a check" }
+            },
+            {
+              "title": "3 · How we hire",
+              "body": "The scorecard, the structured interview and the reference calls. Written down because an unwritten hiring process is four different processes.",
+              "image": { "slotId": "icon-hire", "alt": "Two figures" }
+            },
+            {
+              "title": "4 · When something breaks",
+              "body": "Who to wake, what to say first, and the rule that the person who found it owns it only until somebody better is awake.",
+              "image": { "slotId": "icon-incident", "alt": "A warning triangle" }
+            },
+            {
+              "title": "5 · How we write",
+              "body": "Short sentences, the decision first, and the reason a document that needs a meeting to explain it is not finished.",
+              "image": { "slotId": "icon-write", "alt": "A pen and rule" }
+            },
+            {
+              "title": "6 · Money and approvals",
+              "body": "What you can spend without asking, what needs a second name, and what needs to wait for a Monday.",
+              "image": { "slotId": "icon-money", "alt": "A currency mark in a circle" }
+            },
+            {
+              "title": "7 · Time, leave and the calendar",
+              "body": "How leave works, what a focus block means, and why nobody is expected to answer anything after six.",
+              "image": { "slotId": "icon-time", "alt": "A clock face" }
+            },
+            {
+              "title": "8 · Tools and access",
+              "body": "What we use, who grants what, and the ninety-second version of why a shared login is never the answer.",
+              "image": { "slotId": "icon-tools", "alt": "A key and a bracket" }
+            },
+            {
+              "title": "9 · Changing this handbook",
+              "body": "Anybody may propose a change, one person merges it, and every version is kept. The handbook is a living document or it is wallpaper.",
+              "image": { "slotId": "icon-change", "alt": "A circular arrow" }
+            }
+          ]
+        },
+        {
+          "kind": "steps",
+          "heading": "If it is your first week, read these four",
+          "intro": "In this order. The rest of the handbook will still be here in a fortnight.",
+          "steps": [
+            {
+              "title": "Chapter one, all of it",
+              "body": "Nothing else makes sense until you know who decides what. Twenty minutes, and it will save you a fortnight of asking."
+            },
+            {
+              "title": "Chapter five, the writing rules",
+              "body": "You will write something in your first week. The rules are one page and they are the difference between being read and being skimmed."
+            },
+            {
+              "title": "Chapter eight, and set your access up",
+              "body": "Do this on day one rather than the day you need something. The list of who grants what is at the bottom of the chapter."
+            },
+            {
+              "title": "Chapter four, before you need it",
+              "body": "Nobody reads the incident chapter calmly during an incident. Read it now, once, so the first page is familiar when it matters."
+            }
+          ]
+        },
+        {
+          "kind": "prose",
+          "heading": "A sample: what chapter two actually says about review",
+          "body": [
+            "A review exists to catch the things the author could not see, and nothing else. It is not a place to redesign the work, it is not a place to relitigate a decision that chapter one says has already been made, and it is not a performance assessment of the person who wrote it.",
+            "Two rounds. In the first, the reviewer raises everything they think matters. In the second, the author responds to all of it — fixing, disagreeing with a reason, or noting for later. After the second round, an open disagreement goes to a person rather than into a third round of comments, because a third round has never once resolved anything that the first two did not.",
+            "The reviewer's bar is correctness. The author's bar is that every response is honest. Those are different bars, and a lot of unhappy reviews are two people applying each other's.",
+            "If you are reviewing and you find yourself writing a comment that begins \"I would have\", stop and read it again. It is usually a preference, and a preference is a conversation rather than a change request."
+          ]
+        },
+        {
+          "kind": "faq",
+          "heading": "Questions people actually ask",
+          "items": [
+            {
+              "question": "What if the handbook is wrong?",
+              "answer": "Then it is wrong and it gets changed. Chapter nine is the process, it takes about ten minutes, and being the person who fixed a wrong page is a good thing to be."
+            },
+            {
+              "question": "What if my manager says something different?",
+              "answer": "Say so, out loud, in the moment. Either the handbook is out of date or the instruction is wrong, and both of those are worth five minutes of somebody's time."
+            },
+            {
+              "question": "How often does this change?",
+              "answer": "Small corrections weekly, a reviewed version monthly. Every version is kept, so you can always see what a page said when you read it."
+            },
+            {
+              "question": "Is any of this confidential?",
+              "answer": "Replace this answer with the truth about your own handbook before publishing. If the answer is yes, this page should not be public at all."
+            },
+            {
+              "question": "Who owns it?",
+              "answer": "One named person merges changes, and that name is at the bottom of chapter nine. Ownership by committee is how a handbook stops being true."
+            }
+          ]
+        },
+        {
+          "kind": "cta-band",
+          "headline": "Start at chapter one",
+          "body": "Twenty minutes, and it is the one chapter everything else assumes you have read.",
+          "cta": { "label": "Read chapter one", "href": "#start" },
+          "secondaryCta": { "label": "Browse all nine", "href": "#chapters" }
+        },
+        {
+          "kind": "footer",
+          "heading": "The Runbook",
+          "columns": [
+            {
+              "heading": "Read",
+              "links": [
+                { "label": "All chapters", "href": "#chapters" },
+                { "label": "Start here", "href": "#start" },
+                { "label": "A sample chapter", "href": "#sample" }
+              ]
+            },
+            {
+              "heading": "Chapters 1-5",
+              "links": [
+                { "label": "Decisions", "href": "#chapters" },
+                { "label": "Review", "href": "#chapters" },
+                { "label": "Hiring", "href": "#chapters" }
+              ]
+            },
+            {
+              "heading": "Chapters 6-9",
+              "links": [
+                { "label": "Money", "href": "#chapters" },
+                { "label": "Tools and access", "href": "#chapters" },
+                { "label": "Changing this", "href": "#chapters" }
+              ]
+            },
+            {
+              "heading": "About",
+              "links": [
+                { "label": "Version history", "href": "/" },
+                { "label": "Propose a change", "href": "/" },
+                { "label": "Contact", "href": "mailto:hello@example.com" }
+              ]
+            }
+          ],
+          "note": "Replace this notice, the chapter list and the owner's name with your own before the handbook goes live."
+        }
+      ]
+    }
+  ]
+}

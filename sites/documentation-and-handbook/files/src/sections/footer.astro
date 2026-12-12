@@ -1,0 +1,41 @@
+---
+export interface Props {
+  heading?: string;
+  columns: { heading?: string; links: { label: string; href: string }[] }[];
+  note?: string;
+}
+
+const { heading, columns, note } = Astro.props;
+---
+
+<section class="block contents">
+  <div class="shell">
+    {heading && <p class="contents__brand">{heading}</p>}
+    <div class="contents__cols">
+      {columns.map((column) => (
+        <div>
+          {column.heading && <p class="contents__head">{column.heading}</p>}
+          <ul class="contents__links" role="list">
+            {column.links.map((link) => (
+              <li><a class="contents__link" href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {note && <p class="contents__note">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .contents { padding-block: clamp(2.75rem, 5vw, 4rem); background: var(--tint); }
+  .contents__brand { margin: 0 0 2.25rem; color: var(--heading); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+  .contents__cols { display: grid; gap: 2rem; }
+  @media (min-width: 640px) { .contents__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .contents__cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .contents__head { margin: 0 0 0.625rem; color: var(--primary-deep); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .contents__links { list-style: none; margin: 0; padding: 0; }
+  .contents__link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; }
+  .contents__link:hover { color: var(--primary-deep); }
+  .contents__note { margin: 2.25rem 0 0; font-size: 0.8125rem; }
+</style>

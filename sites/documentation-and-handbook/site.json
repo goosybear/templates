@@ -1,0 +1,33 @@
+{
+  "format": "goosy.site/1",
+  "category": "docs",
+  "tags": [
+    "documentation",
+    "handbook",
+    "knowledge",
+    "guide",
+    "accessibility",
+    "violet",
+    "astro"
+  ],
+  "params_schema": {
+    "slots": [
+      "brand",
+      "handbook-plate",
+      "icon-decide",
+      "icon-review",
+      "icon-hire",
+      "icon-incident",
+      "icon-write",
+      "icon-money",
+      "icon-time",
+      "icon-tools",
+      "icon-change"
+    ]
+  },
+  "spdx_id": "MIT",
+  "upstream_repo": "https://github.com/incluud/accessible-astro-starter",
+  "upstream_commit": "32226452ffd5a6e43eb81eea65ba086c75a410be",
+  "license_file_path": "vendor/pages-templates/accessible-docs-handbook/LICENSE.md",
+  "attribution": "Design vendored from Accessible Astro Starter (https://github.com/incluud/accessible-astro-starter), MIT © 2021-2025 Incluud / Mark Teekman."
+}

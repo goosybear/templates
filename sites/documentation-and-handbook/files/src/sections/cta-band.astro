@@ -1,0 +1,35 @@
+---
+export interface Props {
+  headline: string;
+  body?: string;
+  cta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const { headline, body, cta, secondaryCta } = Astro.props;
+---
+
+<section class="block close">
+  <div class="shell close__inner">
+    <div>
+      <h2 class="title close__title">{headline}</h2>
+      {body && <p class="close__body">{body}</p>}
+    </div>
+    <div class="close__actions">
+      <a class="btn close__cta" href={cta.href}>{cta.label}</a>
+      {secondaryCta && <a class="btn close__ghost" href={secondaryCta.href}>{secondaryCta.label}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .close { background: linear-gradient(118deg, var(--t-primary), var(--t-accent)); }
+  .close__inner { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 900px) { .close__inner { grid-template-columns: 1.4fr 1fr; gap: 3rem; } }
+  .close__title { color: var(--t-surface); }
+  .close__body { margin: 1.25rem 0 0; color: color-mix(in srgb, var(--t-surface) 84%, transparent); max-width: 46ch; }
+  .close__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .close__cta { background: var(--t-surface); color: var(--primary-deep); }
+  .close__ghost { border: 2px solid color-mix(in srgb, var(--t-surface) 55%, transparent); color: var(--t-surface); }
+  .close__ghost:hover { background: color-mix(in srgb, var(--t-surface) 16%, transparent); }
+</style>

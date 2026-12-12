@@ -1,0 +1,21 @@
+# The Runbook
+
+> How this team works, written down so nobody has to ask twice.
+
+## What we do
+
+A documentation and handbook site: the cover, a jump list, the chapters as a card index, the four steps of getting started, one chapter set as real prose, the questions and a closing band.
+
+## Key pages
+
+- [The Runbook — how this team works, written down](https://templates.goosybear.ai/) — Nine chapters covering how decisions get made, how work gets reviewed, how we hire and what happens when something breaks. (Markdown view: https://templates.goosybear.ai/index.md)
+
+## Markdown views
+
+Each page has a markdown view at `/<slug>.md`. These are plain text/markdown representations of the page content without images or styling — designed for AI ingestion.
+
+## Companion resources
+
+- Sitemap: https://templates.goosybear.ai/sitemap.xml
+- Robots: https://templates.goosybear.ai/robots.txt
+- Full content: https://templates.goosybear.ai/llms-full.txt

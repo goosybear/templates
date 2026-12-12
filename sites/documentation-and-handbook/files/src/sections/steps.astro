@@ -1,0 +1,54 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  steps: { title: string; body: string }[];
+}
+
+const { heading, intro, steps } = Astro.props;
+---
+
+<section class="block block--tint" id="start">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <ol class="path" role="list">
+      {steps.map((step, index) => (
+        <li class="stop">
+          <span class="stop__dot" aria-hidden="true">{index + 1}</span>
+          <div>
+            <h3 class="stop__title">{step.title}</h3>
+            <p class="stop__body">{step.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .path { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 46rem; }
+  .stop {
+    position: relative;
+    display: grid; grid-template-columns: auto 1fr; gap: 1.5rem;
+    padding: 0 0 2rem 0;
+  }
+  .stop:last-child { padding-bottom: 0; }
+  /* The track: a line joining the numbered stops, drawn from the dot down. */
+  .stop::before {
+    content: ""; position: absolute; inset-block: 2.5rem 0; inset-inline-start: 1.1875rem;
+    width: 2px; background: var(--t-hairline);
+  }
+  .stop:last-child::before { display: none; }
+  .stop__dot {
+    position: relative; z-index: 1;
+    width: 2.5rem; height: 2.5rem; display: grid; place-items: center;
+    border-radius: 999px; background: var(--t-primary); color: var(--t-surface);
+    font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .stop:nth-child(even) .stop__dot { background: var(--t-accent); color: var(--t-ink); }
+  .stop__title { margin: 0.375rem 0 0.5rem; color: var(--heading); font-size: 1.125rem; font-weight: 700; }
+  .stop__body { margin: 0; font-size: 0.9375rem; }
+</style>
