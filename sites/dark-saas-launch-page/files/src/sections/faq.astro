@@ -1,0 +1,43 @@
+---
+export interface Props {
+  heading?: string;
+  items: { question: string; answer: string }[];
+}
+
+const { heading, items } = Astro.props;
+---
+
+<section class="block">
+  <div class="shell faq">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+    </div>
+    <div class="faq__list">
+      {items.map((item) => (
+        <details class="faq__item">
+          <summary class="faq__q">
+            <span>{item.question}</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </summary>
+          <p class="faq__a">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { max-width: 48rem; }
+  .faq__list { display: grid; gap: 0.75rem; }
+  .faq__item { border: 1px solid var(--t-border-faint); border-radius: var(--t-radius); background: var(--surface-2); }
+  .faq__item[open] { border-color: var(--t-border); }
+  .faq__q {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    min-height: 44px; padding: 1rem 1.25rem; cursor: pointer;
+    color: var(--text-strong); font-weight: 600; list-style: none;
+  }
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__q svg { width: 1.125rem; height: 1.125rem; flex: none; color: var(--t-accent); transition: rotate 200ms ease; }
+  .faq__item[open] .faq__q svg { rotate: 45deg; }
+  .faq__a { margin: 0; padding: 0 1.25rem 1.25rem; font-size: 0.9375rem; }
+</style>

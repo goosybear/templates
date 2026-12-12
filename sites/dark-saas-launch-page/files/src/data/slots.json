@@ -1,0 +1,82 @@
+{
+  "hero-dashboard": {
+    "src": "/img/hero-dashboard.svg",
+    "width": 960,
+    "height": 560
+  },
+  "how-it-works": {
+    "src": "/img/how-it-works.svg",
+    "width": 800,
+    "height": 560
+  },
+  "logo-meridian": {
+    "src": "/img/logo-meridian.svg",
+    "width": 114,
+    "height": 32
+  },
+  "logo-halcyon": {
+    "src": "/img/logo-halcyon.svg",
+    "width": 103,
+    "height": 32
+  },
+  "logo-kestrel": {
+    "src": "/img/logo-kestrel.svg",
+    "width": 103,
+    "height": 32
+  },
+  "logo-vantage": {
+    "src": "/img/logo-vantage.svg",
+    "width": 103,
+    "height": 32
+  },
+  "logo-orbital": {
+    "src": "/img/logo-orbital.svg",
+    "width": 103,
+    "height": 32
+  },
+  "icon-releases": {
+    "src": "/img/icon-releases.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-cohorts": {
+    "src": "/img/icon-cohorts.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-alerts": {
+    "src": "/img/icon-alerts.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-sync": {
+    "src": "/img/icon-sync.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-notes": {
+    "src": "/img/icon-notes.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-privacy": {
+    "src": "/img/icon-privacy.svg",
+    "width": 24,
+    "height": 24
+  },
+  "avatar-one": {
+    "src": "/img/avatar-one.svg",
+    "width": 64,
+    "height": 64
+  },
+  "avatar-two": {
+    "src": "/img/avatar-two.svg",
+    "width": 64,
+    "height": 64
+  },
+  "avatar-three": {
+    "src": "/img/avatar-three.svg",
+    "width": 64,
+    "height": 64
+  }
+}

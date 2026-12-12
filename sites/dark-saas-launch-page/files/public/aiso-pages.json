@@ -1,0 +1,23 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "Northlight — product analytics that reads itself",
+      "description": "One page for one product: the promise, the proof, the capabilities, the numbers, the plans and the questions a buyer asks before they sign.",
+      "ogImageUrl": "https://templates.goosybear.ai/__og/home.png",
+      "markdownPath": "index.md",
+      "sectionKinds": [
+        "hero",
+        "proof-logos",
+        "stats-strip",
+        "features",
+        "content-split",
+        "testimonials",
+        "pricing",
+        "faq",
+        "cta-band",
+        "footer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "site",
+  "name": "Dark SaaS launch page",
+  "version": "1.0.0",
+  "description": "A single-scroll launch page for a software product on a near-black surface: a gradient promise above the fold, the proof strip, the capability grid, the numbers, three plans and the objections — in the order a buyer asks for them.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

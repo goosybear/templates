@@ -1,0 +1,48 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+  items: { title: string; body: string; image?: { slotId: string; alt: string } }[];
+}
+
+const { heading, intro, items } = Astro.props;
+---
+
+<section class="block block--tint">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="subtitle">{intro}</p>}
+    </div>
+    <div class="grid grid--2 grid--3">
+      {items.map((item) => (
+        <article class="card feature">
+          {item.image && (
+            <span class="feature__icon" aria-hidden="true">
+              <SlotImage slot-id={item.image.slotId} alt={item.image.alt} />
+            </span>
+          )}
+          <h3 class="card__title">{item.title}</h3>
+          <p class="card__body">{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1.25rem;
+    border-radius: 0.625rem;
+    background: color-mix(in srgb, var(--t-primary) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--t-primary) 40%, transparent);
+  }
+  .feature__icon :global(img) { width: 1.375rem; height: 1.375rem; }
+</style>

@@ -1,0 +1,52 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  subheadline: string;
+  cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  image?: { slotId: string; alt: string };
+}
+
+const { eyebrow, headline, subheadline, cta, secondaryCta, image } = Astro.props;
+const [lead, ...rest] = headline.split(" ");
+---
+
+<section class="block hero">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="shell hero__inner">
+    <div class="hero__copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 class="display"><em>{lead}</em> {rest.join(" ")}</h1>
+      <p class="lead">{subheadline}</p>
+      <div class="hero__actions">
+        {cta && <a class="btn btn--solid" href={cta.href}>{cta.label}</a>}
+        {secondaryCta && <a class="btn btn--ghost" href={secondaryCta.href}>{secondaryCta.label}</a>}
+      </div>
+    </div>
+    {image && (
+      <div class="hero__media">
+        <SlotImage slot-id={image.slotId} alt={image.alt} priority />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(4rem, 10vw, 7rem); text-align: center; }
+  .hero__inner { display: grid; justify-items: center; gap: 3rem; }
+  .hero__copy { max-width: 46rem; }
+  .hero .lead { margin-inline: auto; }
+  .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.25rem; }
+  .hero__media {
+    width: 100%;
+    border: 1px solid var(--t-border);
+    border-radius: 1rem;
+    background: var(--surface-2);
+    padding: 0.5rem;
+    box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--t-primary) 55%, transparent);
+  }
+  .hero__media :global(img) { border-radius: 0.625rem; width: 100%; }
+</style>

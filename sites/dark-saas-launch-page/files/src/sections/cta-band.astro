@@ -1,0 +1,39 @@
+---
+export interface Props {
+  headline: string;
+  body?: string;
+  cta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const { headline, body, cta, secondaryCta } = Astro.props;
+---
+
+<section class="block band">
+  <div class="shell">
+    <div class="band__inner">
+      <div class="glow" aria-hidden="true"></div>
+      <h2 class="title band__title">{headline}</h2>
+      {body && <p class="subtitle band__body">{body}</p>}
+      <div class="band__actions">
+        <a class="btn btn--solid" href={cta.href}>{cta.label}</a>
+        {secondaryCta && <a class="btn btn--ghost" href={secondaryCta.href}>{secondaryCta.label}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .band__inner {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--t-border);
+    border-radius: 1.25rem;
+    background: linear-gradient(150deg, var(--surface-3), var(--surface-2));
+    padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+    text-align: center;
+  }
+  .band__title, .band__body { position: relative; z-index: 1; }
+  .band__body { margin-inline: auto; }
+  .band__actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2rem; }
+</style>

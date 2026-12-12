@@ -1,0 +1,41 @@
+{
+  "format": "goosy.site/1",
+  "category": "saas",
+  "tags": [
+    "landing",
+    "saas",
+    "dark",
+    "single-page",
+    "pricing",
+    "astro"
+  ],
+  "params_schema": {
+    "slots": [
+      "siteName",
+      "tagline",
+      "whatWeDo",
+      "brand",
+      "hero-dashboard",
+      "how-it-works",
+      "logo-meridian",
+      "logo-halcyon",
+      "logo-kestrel",
+      "logo-vantage",
+      "logo-orbital",
+      "icon-releases",
+      "icon-cohorts",
+      "icon-alerts",
+      "icon-sync",
+      "icon-notes",
+      "icon-privacy",
+      "avatar-one",
+      "avatar-two",
+      "avatar-three"
+    ]
+  },
+  "spdx_id": "MIT",
+  "upstream_repo": "https://github.com/matt765/Tailcast",
+  "upstream_commit": "85843e5feaa46bdee05e180cf0c76f12408d7557",
+  "license_file_path": "vendor/pages-templates/tailcast-dark-saas/LICENSE.md",
+  "attribution": "Design vendored from Tailcast (https://github.com/matt765/Tailcast), MIT © 2022-2026 Mateusz Wyrębek."
+}
