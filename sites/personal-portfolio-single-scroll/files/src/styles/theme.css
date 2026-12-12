@@ -1,0 +1,198 @@
+/* THE DERIVED TOKENS FIRST — the import is what makes a Brand Kit rebind reach
+   the page. `tokens.css` is written by the platform's derived pass from the
+   content model's `brand` block and rewritten on every source write; every
+   value below is derived from it, so there is no second palette in this file. */
+@import "./tokens.css";
+
+/* devportfolio's look, ported from src/styles/global.css and the Hero /
+   Projects components (RyanFitzgerald/devportfolio @ 852d650, MIT).
+   ⚠️ THE DEFINING PROPERTY OF THIS DESIGN IS THAT ONE COLOUR COMPOSES THE WHOLE
+   PAGE — the upstream drives the hero wash, the links, the rules and the dots
+   from a single `accentColor` in its config. That is preserved exactly: every
+   coloured surface below is a mix of the ONE bound accent against the bound
+   surface, so a member who changes one value in their Brand Kit re-composes the
+   entire page rather than re-tinting a button. */
+:root {
+  --t-accent: var(--primary, #1d4ed8);
+  --t-ink: var(--foreground, #111827);
+  --t-surface: var(--background, #ffffff);
+
+  --t-muted: color-mix(in srgb, var(--t-ink) 72%, var(--t-surface));
+  --t-hairline: color-mix(in srgb, var(--t-ink) 12%, var(--t-surface));
+  --t-on-accent: var(--t-surface);
+  --t-radius: var(--radius, 0.5rem);
+
+  --step-sm: var(--site-text-sm, 0.8125rem);
+  --step-base: var(--site-text-base, 0.9375rem);
+  --step-lg: var(--site-text-lg, 1.125rem);
+  --step-xl: var(--site-text-xl, 1.375rem);
+  --step-2xl: var(--site-text-2xl, 1.625rem);
+  --step-3xl: var(--site-text-3xl, 2rem);
+  --step-4xl: var(--site-text-4xl, 2.5rem);
+
+  --shell: 48rem;
+  --font-mono:
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--t-surface);
+  color: var(--t-muted);
+  font-family: var(--font-mono);
+  font-size: var(--step-base);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--t-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.shell {
+  width: min(100% - 2.5rem, var(--shell));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--t-accent);
+  font-size: calc(var(--step-sm) * 0.92);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.display {
+  margin: 0;
+  color: var(--t-ink);
+  font-size: clamp(var(--step-3xl), 7vw, calc(var(--step-4xl) * 1.4));
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.title {
+  margin: 0 0 2rem;
+  color: var(--t-ink);
+  font-size: var(--step-lg);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--t-hairline);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6875rem 1.5rem;
+  border-radius: var(--t-radius);
+  font-size: var(--step-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.btn--solid {
+  background: var(--t-accent);
+  color: var(--t-on-accent);
+}
+.btn--solid:hover {
+  background: color-mix(in srgb, var(--t-accent) 82%, var(--t-ink));
+}
+.btn--ghost {
+  border: 1px solid var(--t-hairline);
+  color: var(--t-ink);
+}
+.btn--ghost:hover {
+  border-color: var(--t-accent);
+  color: var(--t-accent);
+}
+
+.block {
+  padding-block: clamp(3rem, 7vw, 4.5rem);
+}
+
+.header {
+  border-bottom: 1px solid var(--t-hairline);
+  background: color-mix(in srgb, var(--t-surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.625rem;
+}
+.header__brand {
+  color: var(--t-ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-inline-start: auto;
+}
+.header__nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--step-sm);
+}
+.header__nav a:hover {
+  color: var(--t-accent);
+}
+
+.footer {
+  border-top: 1px solid var(--t-hairline);
+  padding-block: 2.5rem;
+  font-size: calc(var(--step-sm) * 0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "A. Mercer — design engineer",
+      "description": "Selected work, a track record and a short biography, on one page. Replace every line with your own.",
+      "ogImageUrl": "https://templates.goosybear.ai/__og/home.png",
+      "markdownPath": "index.md",
+      "sectionKinds": [
+        "hero",
+        "prose",
+        "gallery",
+        "steps",
+        "bio-credentials",
+        "cta-band",
+        "footer"
+      ]
+    }
+  ]
+}

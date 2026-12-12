@@ -1,0 +1,62 @@
+---
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  subheadline: string;
+  cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const { eyebrow, headline, subheadline, cta, secondaryCta } = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero__wash" aria-hidden="true"></div>
+  <svg class="hero__grid" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="dp-grid" width="160" height="160" patternUnits="userSpaceOnUse">
+        <path d="M.5 160V.5H160" fill="none" stroke="currentColor" stroke-width="1" />
+        <text x="26" y="46" font-family="monospace" font-size="20" fill="currentColor" opacity="0.55" transform="rotate(-14 26 46)">&lt;/&gt;</text>
+        <text x="104" y="104" font-family="monospace" font-size="17" fill="currentColor" opacity="0.4" transform="rotate(11 104 104)">&#123;&#125;</text>
+        <text x="44" y="132" font-family="monospace" font-size="15" fill="currentColor" opacity="0.35">=&gt;</text>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#dp-grid)" />
+  </svg>
+  <div class="shell hero__inner">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class="display">{headline}</h1>
+    <p class="hero__sub">{subheadline}</p>
+    <div class="hero__actions">
+      {cta && <a class="btn btn--solid" href={cta.href}>{cta.label}</a>}
+      {secondaryCta && <a class="btn btn--ghost" href={secondaryCta.href}>{secondaryCta.label}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(4rem, 12vw, 8rem); }
+  .hero__wash {
+    position: absolute; inset: 0; z-index: -2;
+    background:
+      radial-gradient(ellipse 800px 1200px at 0% 0%,
+        color-mix(in srgb, var(--t-accent) 25%, transparent) 0%,
+        color-mix(in srgb, var(--t-accent) 14%, transparent) 20%,
+        color-mix(in srgb, var(--t-accent) 6%, transparent) 40%,
+        color-mix(in srgb, var(--t-surface) 70%, transparent) 70%,
+        var(--t-surface) 100%);
+  }
+  .hero__grid {
+    position: absolute; inset: 0; z-index: -1;
+    width: 100%; height: 100%;
+    color: color-mix(in srgb, var(--t-accent) 22%, transparent);
+    /* `#000` is a MASK CHANNEL value — "fully opaque here", fading to
+       transparent — not a palette colour, and binding it to a token would
+       make the fade depend on how dark the brand's ink happens to be. */
+    mask-image: radial-gradient(120% 110% at 0% 0%, #000, transparent 68%);
+    -webkit-mask-image: radial-gradient(120% 110% at 0% 0%, #000, transparent 68%);
+  }
+  .hero__inner { position: relative; }
+  .hero__sub { margin: 1.5rem 0 0; max-width: 46ch; font-size: 1rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+</style>

@@ -1,0 +1,63 @@
+---
+import site from "../data/site.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../sections/hero.astro";
+import Prose from "../sections/prose.astro";
+import Gallery from "../sections/gallery.astro";
+import Steps from "../sections/steps.astro";
+import BioCredentials from "../sections/bio-credentials.astro";
+import CtaBand from "../sections/cta-band.astro";
+import Footer from "../sections/footer.astro";
+
+/** The kinds THIS template composes from. Kept beside the imports above. */
+const DISPATCHED = ["hero","prose","gallery","steps","bio-credentials","cta-band","footer"];
+
+export function getStaticPaths() {
+  return site.pages.map((page) => ({
+    params: { slug: page.route === "/" ? undefined : page.route.slice(1) },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+
+// ⚠️ NORMALIZED ONCE, AND THE DISPATCH READS THE NORMALIZED VALUE. `kind` is
+// OPTIONAL on a prose section — that absence is what made S1's widening an
+// EXPAND, and zod omits the key entirely when it was not declared — so a
+// dispatch testing `section.kind === "prose"` on the raw object goes false for
+// every prose section written without it and renders nothing, while the guard
+// below (which defaulted correctly) still passes. Defaulting in one place and
+// comparing in another is how a check and the thing it checks drift apart.
+const sections = page.sections.map((section) => ({
+  ...section,
+  kind: section.kind ?? "prose",
+}));
+
+for (const section of sections) {
+  const kind = section.kind;
+  if (!DISPATCHED.includes(kind)) {
+    throw new Error(
+      `This template does not render a "${kind}" section (page "${page.route}"). ` +
+        `It composes: ${DISPATCHED.join(", ")}. Either compose a kind this template carries, ` +
+        `or add src/sections/${kind}.astro and import it here — a kind that is neither is ` +
+        `dropped from the page while the .md companion, the sitemap and llms.txt still describe it.`,
+    );
+  }
+}
+---
+
+<BaseLayout route={page.route}>
+  {
+    sections.map((section) => (
+      <Fragment>
+        {section.kind === "hero" && <Hero {...section} />}
+        {section.kind === "prose" && <Prose {...section} />}
+        {section.kind === "gallery" && <Gallery {...section} />}
+        {section.kind === "steps" && <Steps {...section} />}
+        {section.kind === "bio-credentials" && <BioCredentials {...section} />}
+        {section.kind === "cta-band" && <CtaBand {...section} />}
+        {section.kind === "footer" && <Footer {...section} />}
+      </Fragment>
+    ))
+  }
+</BaseLayout>

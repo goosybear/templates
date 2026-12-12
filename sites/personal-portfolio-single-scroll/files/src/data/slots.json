@@ -1,0 +1,22 @@
+{
+  "work-one": {
+    "src": "/img/work-one.svg",
+    "width": 960,
+    "height": 560
+  },
+  "work-two": {
+    "src": "/img/work-two.svg",
+    "width": 800,
+    "height": 560
+  },
+  "work-three": {
+    "src": "/img/work-three.svg",
+    "width": 800,
+    "height": 560
+  },
+  "work-four": {
+    "src": "/img/work-four.svg",
+    "width": 960,
+    "height": 560
+  }
+}

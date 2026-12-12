@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "site",
+  "name": "Personal portfolio, single scroll",
+  "version": "1.0.0",
+  "description": "A single-scroll personal site for a designer, engineer or consultant: a monospace page under a corner wash of one accent colour, the introduction, selected work, the track record as a timeline, a short biography with credentials, and one way to get in touch.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

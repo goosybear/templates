@@ -1,0 +1,42 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  steps: { title: string; body: string }[];
+}
+
+const { heading, intro, steps } = Astro.props;
+---
+
+<section class="block">
+  <div class="shell">
+    {heading && <h2 class="title">{heading}</h2>}
+    {intro && <p class="track__intro">{intro}</p>}
+    <ol class="track" role="list">
+      {steps.map((step) => (
+        <li class="track__item">
+          <h3 class="track__title">{step.title}</h3>
+          <p class="track__body">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .track__intro { margin: -1rem 0 2rem; max-width: 60ch; }
+  .track { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--t-hairline); display: grid; gap: 2rem; }
+  .track__item { position: relative; }
+  .track__item::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -1.9375rem;
+    top: 0.6rem;
+    width: 0.75rem; height: 0.75rem;
+    border-radius: 999px;
+    background: var(--t-accent);
+    box-shadow: 0 0 0 4px var(--t-surface);
+  }
+  .track__title { margin: 0 0 0.25rem; color: var(--t-ink); font-size: 1rem; font-weight: 700; }
+  .track__body { margin: 0; max-width: 60ch; }
+</style>
