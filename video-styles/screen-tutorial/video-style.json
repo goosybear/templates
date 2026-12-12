@@ -1,0 +1,133 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Screen-recording tutorial",
+  "summary": "A short hello on camera, then the whole build on screen with the presenter in a corner.",
+  "pick_when": "a long walkthrough that builds something on screen from start to finish: code, software or a workflow",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "screen",
+          "fraction": 0.8,
+          "base": "screen"
+        },
+        {
+          "name": "presenter",
+          "fraction": 0.2,
+          "base": "presenter",
+          "over": "screen"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 78.5,
+      "range_s": null,
+      "min_s": 1.5,
+      "cut_on": "sentence",
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 7,
+      "pattern": "a logo sting, then the presenter says on camera what the video will build",
+      "title_card": {
+        "shown": true,
+        "position": "middle"
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "regular",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": 1.25,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 90,
+        "sources": [
+          "screen",
+          "generated"
+        ]
+      },
+      "overlays": [
+        "hook_title",
+        "lower_third",
+        "cta_card"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut",
+        "fade to black",
+        "zoom"
+      ],
+      "frequency": "between_sections"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 8,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "the screen fills the frame for long unbroken takes",
+        "zooms and call-outs land on the line being typed"
+      ],
+      "vary": [
+        {
+          "axis": "the presenter",
+          "options": [
+            "a camera in the corner",
+            "voice only"
+          ]
+        },
+        {
+          "axis": "the guidance",
+          "options": [
+            "a zoom on the code",
+            "a drawn call-out",
+            "a step title between sections"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "code-editorial",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
