@@ -1,0 +1,181 @@
+{
+  "format": "goosy.video_look/1",
+  "look": "Literary-editorial catalogue — warm parchment ground, single deep indigo ink, solar yellow as radial bloom / panel / tile underprint, Instrument Serif 400 display (tight, negative-tracked) + Archivo body + JetBrains Mono data, strict rectangles (0 rounded corners), 1px hairline rules as sole border, no shadows",
+  "pick_when": "confident / atmospheric / restrained; a product that wants museum-catalogue elegance and editorial authority",
+  "spec": {
+    "colors": {
+      "ink": "#1B2566",
+      "sun": "#F1EE2E",
+      "haze": "#F0DA7C",
+      "ember": "#E26B4A",
+      "paper": "#E9E5DB",
+      "sun-soft": "#F8F39B",
+      "paper-deep": "#DCD6C4"
+    },
+    "typography": {
+      "body": {
+        "cqw": 0.85,
+        "color": "ink",
+        "weight": 400,
+        "fontFamily": "Archivo",
+        "lineHeight": 1.5
+      },
+      "display": {
+        "cqw": 14.6,
+        "weight": 400,
+        "tracking": "-0.018em",
+        "fontFamily": "Instrument Serif",
+        "lineHeight": 0.86
+      },
+      "pagenum": {
+        "px": 13,
+        "weight": 400,
+        "opacity": 0.75,
+        "tracking": "0.08em",
+        "fontFamily": "JetBrains Mono"
+      },
+      "headline": {
+        "cqw": 4.6,
+        "weight": 400,
+        "tracking": "-0.005em",
+        "fontFamily": "Instrument Serif",
+        "lineHeight": 1.06
+      },
+      "body-lede": {
+        "cqw": 0.95,
+        "weight": 400,
+        "fontFamily": "Archivo",
+        "lineHeight": 1.55
+      },
+      "date-rail": {
+        "cqw": 5,
+        "weight": 400,
+        "tracking": "-0.005em",
+        "fontFamily": "Instrument Serif",
+        "lineHeight": 0.96
+      },
+      "mono-data": {
+        "cqw": 0.73,
+        "weight": 400,
+        "tracking": "0.04em",
+        "fontFamily": "JetBrains Mono"
+      },
+      "display-it": {
+        "cqw": 7,
+        "italic": true,
+        "weight": 400,
+        "tracking": "-0.005em",
+        "fontFamily": "Instrument Serif",
+        "lineHeight": 1.04
+      },
+      "numeral-md": {
+        "cqw": 7.5,
+        "weight": 400,
+        "tracking": "-0.01em",
+        "fontFamily": "Instrument Serif",
+        "lineHeight": 0.92
+      },
+      "rail-label": {
+        "px": 13,
+        "upper": true,
+        "weight": 600,
+        "tracking": "0.32em",
+        "fontFamily": "Archivo"
+      },
+      "headline-sm": {
+        "cqw": 2.9,
+        "weight": 400,
+        "fontFamily": "Instrument Serif",
+        "lineHeight": 1
+      },
+      "micro-label": {
+        "px": 13,
+        "upper": true,
+        "weight": 600,
+        "tracking": "0.18em",
+        "fontFamily": "Archivo"
+      },
+      "ledger-title": {
+        "cqw": 1.55,
+        "weight": 400,
+        "fontFamily": "Instrument Serif",
+        "lineHeight": 1.15
+      },
+      "strand-title": {
+        "cqw": 1.7,
+        "weight": 400,
+        "fontFamily": "Instrument Serif",
+        "lineHeight": 1.1
+      },
+      "numeral-jumbo": {
+        "cqw": 28,
+        "weight": 400,
+        "tracking": "-0.04em",
+        "fontFamily": "Instrument Serif",
+        "lineHeight": 0.84
+      }
+    },
+    "spacing": {
+      "pad-edge": "4cqw",
+      "gap-region": "2.5cqw",
+      "pad-region": "4.2cqw"
+    },
+    "components": {
+      "pagenum": {
+        "color": "{colors.ink} at 75%",
+        "placement": "bottom-right",
+        "typography": "{typography.pagenum}",
+        "description": "The only persistent chrome."
+      },
+      "sun-bloom": {
+        "size": "42–70% of the frame, off-center or behind the focal element",
+        "background": "radial gradient {colors.sun} core → {colors.sun-soft} → {colors.haze} → transparent on {colors.paper}",
+        "description": "The primary depth layer. One per frame; a flat parchment frame reads as broken."
+      },
+      "block-tile": {
+        "layout": "rectangles on an 8×4 grid behind cover/colophon",
+        "description": "A layered poster underprint.",
+        "backgroundColor": "{colors.sun} at 40–70% opacity"
+      },
+      "ledger-row": {
+        "typography": "{typography.mono-date} · {typography.ledger-title} · {typography.body} · {typography.mono-data}",
+        "description": "4-col tabular — mono date · serif title · sans venue · mono duration (right).",
+        "borderBottom": "1px {colors.ink} 18–20%"
+      },
+      "strand-row": {
+        "typography": "{typography.strand-title} + {typography.body}",
+        "description": "Serif numeral + serif title + sans body. Numbered editorial lists.",
+        "borderBottom": "1px {colors.ink} 18–20%"
+      },
+      "ember-bloom": {
+        "placement": "corner opposite the sun-bloom",
+        "background": "radial {colors.ember} at 15–22% opacity",
+        "description": "Subordinate counter-temperature balance; never dominant."
+      },
+      "footer-band": {
+        "borderTop": "1px solid {colors.ink} per cell",
+        "typography": "{typography.micro-label} + {typography.body-sm}",
+        "description": "4-column metadata strip at the foot of cover/colophon."
+      },
+      "yellow-panel": {
+        "border": "none (meets paper directly)",
+        "rounded": "0",
+        "textColor": "{colors.ink}",
+        "description": "Full-bleed column/third — the strongest color statement, ink on top.",
+        "backgroundColor": "{colors.sun}"
+      },
+      "hairline-rule": {
+        "rule": "1px solid {colors.ink} (soft variant: {colors.ink} at 18–20%)",
+        "description": "The ONLY border — header underlines, footer tops, ledger separators. No thicker rule exists."
+      },
+      "vertical-rail": {
+        "transform": "rotated up the left edge",
+        "typography": "{typography.rail-label}",
+        "description": "Section marker on chapter/divider frames."
+      }
+    }
+  },
+  "prose": "# Biennale Yellow — Frame (video / frame layer)\n\n## Overview\n\nBiennale Yellow at frame scale is a **literary-editorial system** in the register of an art\nbiennale catalogue: warm parchment, a single deep indigo ink, and solar yellow as atmosphere. No\ncards, no buttons, no shadows, no rounded corners — the structural vocabulary is just **paper, ink,\nand yellow.** Depth is delivered by soft radial **sun blooms**, not elevation.\n\nThe voice is three faces in rigid roles: **Instrument Serif** (weight 400, tight line-height,\nnegative tracking) carries every display, numeral, and quote from 40px to 720px+; **Archivo** carries\nbody and the wide-tracked uppercase micro-label; **JetBrains Mono** carries every date, figure, and\nthe pagenum. Text is **always ink** — contrast comes from size and weight, never color. The mood\nsits between a folded museum brochure and a slow-reading literary quarterly: confident, atmospheric,\ndeeply restrained.\n\n**Key characteristics at frame scale:**\n\n- **Warm parchment ground** on every frame; never white, never gray.\n- **Single ink** (`{colors.ink}`) for all type and all rules; **solar yellow** as bloom / panel / tile.\n- **Instrument Serif 400** display (tight, negative-tracked); **Archivo** body + micro-labels; **JetBrains Mono** data.\n- **1px hairline rules** are the only border — no thicker weight exists; **no shadows, no rounded corners**.\n- **Sun bloom** is the primary depth layer on every frame; an ember counter-bloom adds warm-cool tension.\n- **Editorial-restrained** — sparse reads as elegant; crowding breaks the catalogue feel.\n\n## The Frame\n\n### Frame Craft Bar\n\nThree eyeball tests gate every frame before any structural check:\n\n- **Squint** — one Instrument Serif moment dominates at 3–6× its neighbor; the sun bloom centers the eye.\n- **Silence** — frames read **55–60% empty**; the **ledger is the one dense exception** (density via quiet hairline repetition, not richness).\n- **Restraint** — **one ink color** for all type and rules; **one sun bloom** per frame (+ optional subordinate ember); never invert (no yellow text on ink).\n- **Reference** — aim at an **art-biennale catalogue / slow exhibition poster / literary quarterly**; failure looks like a **flat CMS template** (no bloom) or a **bordered-card deck**.\n\n- **Primary:** 1920×1080 (16:9). Display authored in **`cqw`** (`px ÷ 1920 × 100 = cqw`).\n- **Vertical:** 1080×1920 (9:16). **Square:** 1080×1080 (1:1).\n- **Safe area:** `pad-edge` 4cqw (40–76px equivalent) — the elegance depends on edge negative space; only blooms, tiles, and panels bleed.\n\n**The container law (load-bearing).** Every frame ground sets `container-type: size`; ALL\nframe-relative units are `cqw`/`cqh` against it — never `vw`. Hairlines stay 1px; bloom sizes scale\nas `%` of the frame.\n\n## Colors\n\nTokens identical to the source. `{colors.paper}` is the universal ground; `{colors.ink}` (deep\nindigo navy) is **every line of type and every rule** — there is no secondary text color.\n`{colors.sun}` deploys three ways: the **bloom** (radial atmosphere), the **yellow-panel**\n(full-bleed poster fill, ink on top), and the **block-tile** underprint. `{colors.sun-soft}`/`haze`\nare bloom mid/outer stops. `{colors.ember}` appears **only** as a 15–22% counter-bloom — never a\nfill, never text. **The system never inverts** — ink on sun is correct; yellow text on ink does not exist.\n\n## Typography\n\nTwo ramps. The **reading/data ramp** (Archivo body 0.85cqw ink, micro-labels in px, JetBrains Mono\ndata) carries copy + chrome; the **display ramp** (Instrument Serif `ledger-title` 1.55cqw →\n`numeral-jumbo` 28cqw) carries every headline, numeral, and quote.\n\n- **Legibility floor:** any load-bearing line ≥ **1.4cqw**; mono/labels in px are chrome only.\n- **Fit-to-measure:** size the headline to its length. Cap the block at **≤ 78cqw**; ≤3 words → `display`; 4–6 → `headline`; 7+ → `headline-sm`. The jumbo numeral is a divider's whole point — don't shrink it.\n- **Instrument Serif is weight 400 only** (its contrast is the weight signal), tight line-height (0.84–1.06), negative tracking; **micro-labels uppercase Archivo 600, ≥0.16em**; **mono for all numerals/dates**. No bold serif, no second text color, no mono in body/display.\n\n## Depth & Surface\n\nAtmospheric, not structural. Depth from:\n\n- **Sun bloom** — the primary layer: a layered radial (sun 70–95% core → sun-soft → haze 18–22% → paper 0%), 42–70% of the frame. One per frame.\n- **Ember bloom** — a 15–22% peach counter-bloom in the opposite corner; always subordinate.\n- **Block-tile underprint** — translucent yellow rectangles on an 8×4 grid (cover/colophon).\n- **Yellow panel** — the one \"hard\" color statement: a flooded column/third, ink on top.\n- **Hairline rules** — 1px ink for structural separation (soft 18–20% variant for dense rows).\n\n**Ceiling:** zero box-shadow, zero text-shadow, zero rounded corner, no border thicker than 1px.\n\n## Shapes\n\n- **0 radius on everything** — strict rectangles. Blooms are edgeless (they fade into paper).\n\n## Components\n\n- **sun-bloom / ember-bloom / block-tile** — the atmospheric depth set. **yellow-panel** — the poster-fill statement.\n- **hairline-rule** — the only border (1px ink; soft variant for dense rows).\n- **strand-row / ledger-row / footer-band** — the editorial list, tabular calendar, and metadata strip.\n- **vertical-rail** — rotated chapter marker. **pagenum** — the bottom-right mono chrome.\n\n## Frame Treatments\n\n> Recipe: ground · container · composes · focal · chrome · accent · silence · Fixed/Free · density.\n> A sun bloom + bottom-right pagenum on every frame; sparse is the default.\n\n### 1 · Cover (identity · move: display + sun bloom · left)\n\n**Ground** paper + a large sun-bloom (left-of-center) + an ember counter-bloom (opposite corner).\n**Composes** micro-label, display, date-rail, footer-band, pagenum. **Focal** a 2-line Instrument\nSerif `display` (italic key word) in ink, left, under a micro-label. **Chrome** a serif date-rail\ntop-right; a 4-column footer-band at the foot. **Accent** the sun bloom + yellow. **Silence** the\nbloom holds the open space. **Fixed** ink type, one bloom, 1px footer rules, no shadow. **Free**\ntitle, date, footer cells. **Density** low.\n\n### 2 · Chapter Divider (section · move: jumbo numeral · vertical rail)\n\n**Ground** paper + a corner-anchored sun-bloom. **Composes** vertical-rail, numeral-jumbo,\nheadline-sm. **Focal** a single huge Instrument Serif `numeral-jumbo` (≈28cqw) dominating, with a\nserif title beneath. **Chrome** a rotated vertical-rail label up the left edge; pagenum. **Accent**\nthe bloom behind the numeral. **Silence** ~60%. **Fixed** serif 400, jumbo numeral, rail label.\n**Free** the ordinal, title, rail text. **Density** low.\n\n### 3 · Ledger (catalog · move: hairline tabular rows · the dense frame)\n\n**Ground** paper (bloom optional, subtle). **Composes** headline-sm + micro-label topbar, ledger-rows.\n**Focal** a 4-column tabular calendar — mono date · serif title · sans venue · mono duration —\nseparated by hairline-soft rules under a 1px ink header rule. **Chrome** pagenum. **Accent** none —\ndensity through quiet repetition, not color. **Silence** tight — the density exception (achieved by\nrepetition, not richness). **Fixed** hairline rules, mono dates, serif titles. **Free** rows, venues.\n**Density** dense-exception.\n\n### 4 · Manifesto / Quote (quote · move: italic serif · centered bloom)\n\n**Ground** paper + a centered sun-bloom. **Composes** numeral-lg quote mark, display-it, attribution.\n**Focal** a 2-line Instrument Serif **italic** `display-it` quote in ink, centered, under an\noversized serif quote mark. **Chrome** a micro-label attribution. **Accent** the centered bloom.\n**Silence** ~60% — deliberately open. **Fixed** italic serif, one bloom, ink. **Free** quote,\nattribution. **Density** low.\n\n### 5 · Poster Panel (statement · move: yellow panel · split)\n\n**Ground** paper with a full-bleed `{colors.sun}` `yellow-panel` (column or third). **Composes**\nyellow-panel, micro-label, headline. **Focal** an Instrument Serif `headline` in ink sitting **on\nthe sun panel** (ink-on-yellow — a signature). **Chrome** micro-label; pagenum. **Accent** the panel\nitself. **Silence** the paper side stays open. **Fixed** ink-on-sun, panel meets paper directly (no\nborder), no shadow. **Free** headline, panel side/width. **Density** low.\n\n### 6 · Strand List (programme · move: numbered editorial rows · left)\n\n**Ground** paper + a subtle sun-bloom. **Composes** micro-label, headline-sm, strand-rows. **Focal**\na numbered list — serif numeral + serif title + sans body, hairline-soft separators. **Chrome**\nmicro-label; pagenum. **Accent** the bloom. **Silence** moderate; rows breathe. **Fixed** serif\nnumerals, hairline-soft rules. **Free** items, copy. **Density** standard.\n\n## Composition Rules\n\n### Do\n\n- Start on **warm parchment**; add **one sun bloom** (optionally an ember counter-bloom) — atmosphere is the depth.\n- Set every line in **ink**; use **Instrument Serif 400** (tight, negative-tracked) for display, **Archivo** body, **JetBrains Mono** for all numerals/dates.\n- Make every separator a **1px ink hairline** (soft variant for dense rows); flood a **yellow panel** for poster moments (ink on top).\n- Keep micro-labels **uppercase Archivo 600, 0.16–0.32em**; pin the **pagenum** bottom-right.\n- Lean sparse; left/asymmetric on cover/chapter/list, centered on manifesto.\n\n### Don't\n\n- No drop shadows, no rounded corners, no bordered cards, no border thicker than 1px.\n- No second text color; no bold Instrument Serif; no inverted ink grounds.\n- No mono for body/display; no font substitutes.\n- Don't crowd the canvas — sparse reads as elegant; don't omit the bloom (flat parchment reads as a CMS template).\n- Don't blow a headline edge-to-edge — step the ramp down.\n\n## Aspect-Ratio Behavior\n\n| Treatment       | 16:9                                           | 9:16                       | 1:1                        |\n| --------------- | ---------------------------------------------- | -------------------------- | -------------------------- |\n| Cover           | display left, date-rail top-right, footer foot | display top, footer stacks | display upper, footer foot |\n| Chapter Divider | jumbo numeral, rail left                       | numeral centered, rail top | numeral centered           |\n| Ledger          | 4-col rows                                     | drop venue col → 3-col     | 3-col                      |\n| Manifesto       | centered italic                                | centered, taller           | centered                   |\n| Poster Panel    | side panel + paper                             | top/bottom panel band      | panel third                |\n| Strand List     | numbered rows                                  | rows (tighter)             | rows                       |\n\n`pad-edge` holds on the short edge; display clamps use the shorter axis so portrait doesn't blow out\nheadlines. Keep load-bearing lines ≥ 1.4cqw. Ledger/strand fixed first columns may tighten on 9:16.\n\n## Approved Entities\n\nNo real customers, logos, or vendors are defined in the source — render any such mark as a\nplaceholder. Programme titles, venues, and dates are content; the system supplies paper, ink, yellow.\n\n## Numerals & Claims (hard rule)\n\nNever invent figures, dates, durations, or counts at frame scale. Render slots as `— figure —`,\n`{metric}`, `NN JUN`, `N m`. Ledger dates/durations and chart values especially carry placeholders\nuntil the script supplies them. Chapter ordinals (01, 02…) are decorative.\n\n## Pre-Render Self-Audit\n\n- **Squint** — one serif display moment dominates; the bloom centers the eye.\n- **Silence** — sparse frames 55–60% open; only the ledger runs dense (via repetition, not richness).\n- **One color** — ink for all text + rules; sun for bloom/panel/tile; ember counter-bloom only; no inversion.\n- **Type** — Instrument Serif 400 tight negative-tracked, fit-to-measure; micro-labels uppercase 0.16em+; mono numerals; ≥1.4cqw floor.\n- **Depth** — 0 shadow, 0 rounded corner, 1px hairlines only; one sun bloom present.\n- **Anchor** — left on cover/chapter/list, centered on manifesto; pagenum bottom-right.\n- **Fabrication** — every numeral/date traces to the script, else placeholder.\n\n## Known Gaps\n\n- **Motion intentionally out of scope.** frame.md specifies composition only; the source's 280ms crossfade is a deck mechanic.\n- **Instrument Serif + Archivo + JetBrains Mono via Google Fonts.** CJK: Smiley Sans (display) / Noto Serif SC (body) / Noto Sans SC (labels); italic serif and mono tabular figures have no exact Hanzi equal — keep ledger dates Latin.\n- **9:16 / 1:1 are guidance**; the `min(vw,vh)` clamp pattern keeps display from blowing out — verify per ratio.\n- Sun/ember blooms, block tiles, yellow panels, and hairline rules are CSS-only; no external imagery is required.\n",
+  "design_md": null,
+  "origin": "custom"
+}
