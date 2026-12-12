@@ -1,0 +1,40 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+  logos: { name: string; image: { slotId: string; alt: string }; href?: string }[];
+}
+
+const { heading, intro, logos } = Astro.props;
+---
+
+<section class="block block--paper marks">
+  <div class="shell">
+    {heading && <p class="marks__head">{heading}</p>}
+    {intro && <p class="marks__intro">{intro}</p>}
+    <ul class="marks__row" role="list">
+      {logos.map((logo) => (
+        <li class="marks__item">
+          <SlotImage slot-id={logo.image.slotId} alt={logo.image.alt} width={160} height={40} />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .marks { padding-block: clamp(2rem, 4vw, 3rem); }
+  .marks__head { margin: 0; text-align: center; color: var(--heading); font-weight: 600; font-size: 0.9375rem; }
+  .marks__intro { margin: 0.5rem 0 0; text-align: center; font-size: 0.9375rem; }
+  .marks__row {
+    list-style: none; margin: 2rem 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.5rem;
+    align-items: center; justify-items: center;
+  }
+  @media (min-width: 640px) { .marks__row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 960px) { .marks__row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .marks__item :global(img) { width: 100%; max-width: 8.5rem; opacity: 0.6; transition: opacity 160ms ease; }
+  .marks__item:hover :global(img) { opacity: 1; }
+</style>

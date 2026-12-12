@@ -1,0 +1,24 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "Cadence — shift planning your team will actually open",
+      "description": "Build next month's rota in an afternoon, publish it to everyone's phone, and let people swap shifts without three messages going through you.",
+      "ogImageUrl": "https://templates.goosybear.ai/__og/home.png",
+      "markdownPath": "index.md",
+      "sectionKinds": [
+        "hero",
+        "proof-logos",
+        "features",
+        "content-split",
+        "stats-strip",
+        "comparison-table",
+        "pricing",
+        "testimonials",
+        "faq",
+        "cta-band",
+        "footer"
+      ]
+    }
+  ]
+}

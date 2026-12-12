@@ -1,0 +1,71 @@
+---
+export interface Props {
+  heading?: string;
+  intro?: string;
+  columns: string[];
+  rows: { label: string; cells: string[] }[];
+  note?: string;
+}
+
+const { heading, intro, columns, rows, note } = Astro.props;
+---
+
+<section class="block">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    {/* The table scrolls INSIDE its own box. A wide table that widened the page
+        would put a horizontal scrollbar on the whole document at 375. */}
+    <div class="matrix">
+      <table class="matrix__table">
+        <thead>
+          <tr>
+            {/* The corner names the AXIS of the row-label column, not a value in
+                it. Taking the name from `rows[0].label` announced the first row's
+                subject ("Time to first published rota") as the heading of a column
+                that describes every row. The content model carries no axis string —
+                neither `columns` nor `rows` is one — so it is a fixed, visually
+                hidden word here rather than an invented content field. */}
+            <th scope="col" class="matrix__corner"><span class="sr-only">Feature</span></th>
+            {columns.map((column, index) => (
+              <th scope="col" class="matrix__col" data-lead={index === 0 ? "yes" : "no"}>{column}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              <th scope="row" class="matrix__row">{row.label}</th>
+              {row.cells.map((cell, index) => (
+                <td class="matrix__cell" data-lead={index === 0 ? "yes" : "no"}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {note && <p class="matrix__note">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .matrix { overflow-x: auto; border: 1px solid var(--t-hairline); border-radius: 1.25rem; background: var(--paper); }
+  .matrix__table { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: 0.9375rem; }
+  .matrix__corner { width: 30%; }
+  .matrix__col, .matrix__row, .matrix__cell, .matrix__corner {
+    padding: 1rem 1.25rem; text-align: left; border-bottom: 1px solid var(--t-hairline);
+  }
+  .matrix__col { color: var(--heading); font-weight: 600; }
+  .matrix__col[data-lead="yes"] { color: var(--t-primary); }
+  .matrix__row { color: var(--heading); font-weight: 500; }
+  .matrix__cell[data-lead="yes"] { background: color-mix(in srgb, var(--t-primary) 6%, var(--paper)); color: var(--heading); }
+  .matrix__table tbody tr:last-child th,
+  .matrix__table tbody tr:last-child td { border-bottom: 0; }
+  .matrix__note { margin: 1.25rem 0 0; font-size: 0.8125rem; text-align: center; }
+</style>

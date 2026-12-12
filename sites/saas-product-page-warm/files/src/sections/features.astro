@@ -1,0 +1,55 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+  items: { title: string; body: string; image?: { slotId: string; alt: string } }[];
+}
+
+const { heading, intro, items } = Astro.props;
+---
+
+<section class="block" id="features">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <div class="tiles">
+      {items.map((item) => (
+        <article class="tile">
+          {item.image && (
+            <span class="tile__icon" aria-hidden="true">
+              <SlotImage slot-id={item.image.slotId} alt={item.image.alt} width={28} height={28} />
+            </span>
+          )}
+          <h3 class="tile__title">{item.title}</h3>
+          <p class="tile__body">{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tiles { display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .tile {
+    background: var(--paper); border: 1px solid var(--t-hairline); border-radius: 1.25rem;
+    padding: 2rem 1.75rem; transition: translate 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  }
+  .tile:hover {
+    translate: 0 -4px; border-color: color-mix(in srgb, var(--t-primary) 40%, var(--t-hairline));
+    box-shadow: 0 24px 44px -32px color-mix(in srgb, var(--dark) 70%, transparent);
+  }
+  .tile__icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 3.25rem; height: 3.25rem; margin-bottom: 1.5rem; border-radius: 1rem;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--t-primary) 18%, var(--paper)), color-mix(in srgb, var(--t-accent) 45%, var(--paper)));
+  }
+  .tile__icon :global(img) { width: 1.75rem; height: 1.75rem; }
+  .tile__title { margin: 0 0 0.625rem; color: var(--heading); font-size: 1.1875rem; font-weight: 600; }
+  .tile__body { margin: 0; font-size: 0.9375rem; }
+</style>

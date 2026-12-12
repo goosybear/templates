@@ -1,0 +1,257 @@
+{
+  "siteName": "Cadence",
+  "tagline": "Shift planning for teams that do not sit at desks.",
+  "whatWeDo": "A SaaS product page: the promise with a product surface, the customers, the capability grid, one capability explained properly, the figures, an honest comparison, the plans, the questions and a closing band.",
+  "brand": {
+    "primaryColor": "#fe6019",
+    "accentColor": "#fee140",
+    "inkColor": "#222222",
+    "surfaceColor": "#ffffff",
+    "radius": "0.75rem",
+    "typeScale": { "baseRem": 1, "ratio": 1.2 }
+  },
+  "nav": [
+    { "label": "Features", "href": "#features" },
+    { "label": "Pricing", "href": "#pricing" },
+    { "label": "Questions", "href": "#faq" }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "title": "Cadence — shift planning your team will actually open",
+      "description": "Build next month's rota in an afternoon, publish it to everyone's phone, and let people swap shifts without three messages going through you.",
+      "sections": [
+        {
+          "kind": "hero",
+          "eyebrow": "Shift planning",
+          "headline": "Build the rota once and stop rebuilding it every Tuesday",
+          "subheadline": "Publish next month to everyone's phone, let people swap without asking you first, and see the cost of the week before you commit to it.",
+          "cta": { "label": "Start a free month", "href": "#pricing" },
+          "secondaryCta": { "label": "See what it does", "href": "#features" },
+          "image": {
+            "slotId": "product-rota",
+            "alt": "The rota view for one week, four teams and twenty-one shifts, with two open swaps highlighted"
+          }
+        },
+        {
+          "kind": "proof-logos",
+          "heading": "Running the week for",
+          "intro": "Five of the teams on Cadence today. Replace these with your own customers.",
+          "logos": [
+            { "name": "Halcyon Care", "image": { "slotId": "logo-halcyon", "alt": "Halcyon Care" } },
+            { "name": "Marlow Group", "image": { "slotId": "logo-marlow", "alt": "Marlow Group" } },
+            { "name": "Ridgeway", "image": { "slotId": "logo-ridgeway", "alt": "Ridgeway" } },
+            { "name": "Tessellate", "image": { "slotId": "logo-tessellate", "alt": "Tessellate" } },
+            { "name": "Bramble", "image": { "slotId": "logo-bramble", "alt": "Bramble" } }
+          ]
+        },
+        {
+          "kind": "features",
+          "heading": "Everything the Tuesday rota argument is about",
+          "intro": "Six things a manager does by hand today, each one fewer steps than it is now.",
+          "items": [
+            {
+              "title": "Templates that hold",
+              "body": "Save a good week and reuse it. Cadence keeps the pattern and only asks about the parts that changed.",
+              "image": { "slotId": "icon-template", "alt": "A repeating grid" }
+            },
+            {
+              "title": "Swaps without you",
+              "body": "Two people agree, the rules check it, the rota updates. You see it happened rather than arranging it.",
+              "image": { "slotId": "icon-swap", "alt": "Two arrows crossing" }
+            },
+            {
+              "title": "Cost before you commit",
+              "body": "The week's wage bill updates as you drag shifts, so overtime is a decision rather than a discovery.",
+              "image": { "slotId": "icon-cost", "alt": "A currency mark over a bar" }
+            },
+            {
+              "title": "Availability people keep updated",
+              "body": "Because it takes one tap on a phone, and because it is the thing that decides whether they get the shift they want.",
+              "image": { "slotId": "icon-availability", "alt": "A calendar with a tick" }
+            },
+            {
+              "title": "Rules that say no politely",
+              "body": "Minimum rest, maximum hours, who is qualified for what. The rota will not let you publish a week that breaks them.",
+              "image": { "slotId": "icon-rules", "alt": "A shield with a checkmark" }
+            },
+            {
+              "title": "One export, no re-keying",
+              "body": "Hours go to payroll in the format your provider already reads, including the corrections you made on Friday.",
+              "image": { "slotId": "icon-export", "alt": "A document leaving a tray" }
+            }
+          ]
+        },
+        {
+          "kind": "content-split",
+          "eyebrow": "The part managers tell us about",
+          "heading": "The swap that used to take six messages now takes none",
+          "body": [
+            "Somebody cannot work Thursday. Today that is a message to you, a message from you to three other people, two replies, a decision, and a rota you edit by hand at nine at night.",
+            "In Cadence the person posts the shift, whoever is qualified and free can claim it, the rules check it, and the rota updates. You get one notification saying it happened.",
+            "Managers we onboarded last year report the same thing first: not the planning, the evenings."
+          ],
+          "image": {
+            "slotId": "product-swap",
+            "alt": "A shift offered for swap, with two qualified colleagues shown as eligible"
+          },
+          "cta": { "label": "See the whole feature list", "href": "#features" },
+          "mediaSide": "start"
+        },
+        {
+          "kind": "stats-strip",
+          "heading": "What the first ninety days usually look like",
+          "intro": "Median across teams of 20 to 400 people. Replace these with your own figures before publishing.",
+          "stats": [
+            { "value": "4.5 h", "label": "saved per manager per week", "note": "Planning plus swap admin" },
+            { "value": "-38%", "label": "unplanned overtime", "note": "Weeks one to twelve" },
+            { "value": "92%", "label": "of staff open the app weekly", "note": "Across all published rotas" },
+            { "value": "11 days", "label": "median time to first published rota", "note": "From signing up" }
+          ]
+        },
+        {
+          "kind": "comparison-table",
+          "heading": "Where Cadence fits, and where it does not",
+          "intro": "An honest table is more persuasive than a flattering one. Every row here names a real trade.",
+          "columns": ["Cadence", "A spreadsheet", "A full workforce suite"],
+          "rows": [
+            { "label": "Time to first published rota", "cells": ["Days", "Immediate", "Six to twelve weeks"] },
+            { "label": "Staff-side app", "cells": ["Included", "None", "Included"] },
+            { "label": "Compliance rules", "cells": ["Rest, hours, qualifications", "Whatever you remember", "Fully configurable"] },
+            { "label": "Payroll export", "cells": ["Standard formats", "Manual", "Deep integration"] },
+            { "label": "Custom approval chains", "cells": ["Not yet", "No", "Yes"] },
+            { "label": "Price for 60 staff", "cells": ["£210 a month", "Free", "From £1,400 a month"] }
+          ],
+          "note": "These claims are yours to make and yours to keep accurate. Replace the row values before you publish this page."
+        },
+        {
+          "kind": "pricing",
+          "heading": "Priced per person, billed per month",
+          "intro": "Every plan includes the staff app, the rules engine and the payroll export. No setup fee, and no annual lock-in.",
+          "plans": [
+            {
+              "name": "Team",
+              "price": "£2.50",
+              "cadence": "per person / month",
+              "description": "For one site with a single rota.",
+              "features": ["Up to 50 people", "One published rota", "Swaps and availability", "Standard payroll export"],
+              "cta": { "label": "Start a free month", "href": "/" }
+            },
+            {
+              "name": "Multi-site",
+              "price": "£3.50",
+              "cadence": "per person / month",
+              "description": "For several locations sharing staff and rules.",
+              "features": ["Unlimited people", "Rotas per site, staff across them", "Qualification matrix", "Cost view and overtime alerts", "Priority support"],
+              "cta": { "label": "Start a free month", "href": "/" },
+              "featured": true
+            },
+            {
+              "name": "Enterprise",
+              "price": "Let's talk",
+              "description": "For groups needing bespoke rules, SSO and a signed data agreement.",
+              "features": ["Everything in Multi-site", "SSO and provisioning", "Custom rule sets", "A named account contact"],
+              "cta": { "label": "Book a call", "href": "/" }
+            }
+          ]
+        },
+        {
+          "kind": "testimonials",
+          "heading": "From the people who publish the rota",
+          "items": [
+            {
+              "quote": "The cost figure updating as I drag shifts changed how I plan. I used to find out about overtime when payroll told me.",
+              "attribution": "Anita Fernsby",
+              "role": "Operations Manager, 140 staff",
+              "avatar": { "slotId": "avatar-anita", "alt": "A portrait placeholder" }
+            },
+            {
+              "quote": "Our team is spread over four sites and the qualification matrix is the only reason that works. Nobody gets put on a shift they cannot cover.",
+              "attribution": "Joseph Adeyemi",
+              "role": "Regional Lead, care group",
+              "avatar": { "slotId": "avatar-joseph", "alt": "A portrait placeholder" }
+            },
+            {
+              "quote": "We moved off a spreadsheet in a fortnight. The part I was dreading, getting staff to install anything, took one afternoon.",
+              "attribution": "Sofia Marchetti",
+              "role": "Founder, hospitality group",
+              "avatar": { "slotId": "avatar-sofia", "alt": "A portrait placeholder" }
+            }
+          ]
+        },
+        {
+          "kind": "faq",
+          "heading": "What teams ask before they move",
+          "items": [
+            {
+              "question": "How long does it take to move off a spreadsheet?",
+              "answer": "Most teams publish their first real rota inside two weeks. The slow part is agreeing the rules, not the software, and we run that session with you."
+            },
+            {
+              "question": "Do our staff need to install anything?",
+              "answer": "No. The staff side works in a browser and can be added to a home screen. Teams who want the app store version have it, but it is not required."
+            },
+            {
+              "question": "What happens to the rota if we cancel?",
+              "answer": "You export every published rota and every hours record as a spreadsheet, at any time, including after you cancel."
+            },
+            {
+              "question": "Can you handle split shifts and on-call?",
+              "answer": "Split shifts yes, including the unpaid gap. On-call is supported as a shift type with its own rate but does not yet page anyone automatically."
+            },
+            {
+              "question": "Is our data held in the UK?",
+              "answer": "Yes. Replace this answer with the truth about where your own data lives before publishing this page."
+            }
+          ]
+        },
+        {
+          "kind": "cta-band",
+          "headline": "Plan next month before this one ends",
+          "body": "A free month, no card, and an export of everything if you decide against it.",
+          "cta": { "label": "Start a free month", "href": "#pricing" },
+          "secondaryCta": { "label": "Book a walkthrough", "href": "/" }
+        },
+        {
+          "kind": "footer",
+          "heading": "Cadence",
+          "columns": [
+            {
+              "heading": "Product",
+              "links": [
+                { "label": "Features", "href": "#features" },
+                { "label": "Pricing", "href": "#pricing" },
+                { "label": "Staff app", "href": "/" }
+              ]
+            },
+            {
+              "heading": "Sectors",
+              "links": [
+                { "label": "Care", "href": "/" },
+                { "label": "Hospitality", "href": "/" },
+                { "label": "Retail", "href": "/" }
+              ]
+            },
+            {
+              "heading": "Company",
+              "links": [
+                { "label": "About", "href": "/" },
+                { "label": "Security", "href": "/" },
+                { "label": "Contact", "href": "mailto:hello@example.com" }
+              ]
+            },
+            {
+              "heading": "Legal",
+              "links": [
+                { "label": "Terms", "href": "/" },
+                { "label": "Privacy", "href": "/" },
+                { "label": "Data processing", "href": "/" }
+              ]
+            }
+          ],
+          "note": "Replace this notice, the company details and every figure on this page with your own before it goes live."
+        }
+      ]
+    }
+  ]
+}
