@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_look",
+  "name": "coral",
+  "version": "1.0.0",
+  "description": "Bold editorial magazine — three solid surfaces (coral fire / ink black / warm cream) meeting at hard edges, 45° diagonal hatch on coral, Bebas Neue + Inter tracked caps, zero shadows/radius (circles 50%), oversized wallpaper numerals and giant marks",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
