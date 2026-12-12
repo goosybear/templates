@@ -1,0 +1,21 @@
+# Saltmarsh Kitchen
+
+> A neighbourhood kitchen on the harbour road.
+
+## What we do
+
+A one-page site for a restaurant or local business: the welcome, what the kitchen does, the room in pictures, the story, the reviews, the hours and address, the questions and a booking band.
+
+## Key pages
+
+- [Saltmarsh Kitchen — a neighbourhood kitchen on the harbour road](https://templates.goosybear.ai/) — Forty covers, one changing menu, and a kitchen that buys from six growers within an hour of here. (Markdown view: https://templates.goosybear.ai/index.md)
+
+## Markdown views
+
+Each page has a markdown view at `/<slug>.md`. These are plain text/markdown representations of the page content without images or styling — designed for AI ingestion.
+
+## Companion resources
+
+- Sitemap: https://templates.goosybear.ai/sitemap.xml
+- Robots: https://templates.goosybear.ai/robots.txt
+- Full content: https://templates.goosybear.ai/llms-full.txt

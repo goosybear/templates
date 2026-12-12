@@ -1,0 +1,32 @@
+{
+  "format": "goosy.site/1",
+  "category": "local",
+  "tags": [
+    "restaurant",
+    "local",
+    "hospitality",
+    "bookings",
+    "hours",
+    "teal",
+    "astro"
+  ],
+  "params_schema": {
+    "slots": [
+      "brand",
+      "room-counter",
+      "icon-menu",
+      "icon-basket",
+      "icon-table",
+      "room-window",
+      "room-pass",
+      "room-plates",
+      "room-bar",
+      "room-street"
+    ]
+  },
+  "spdx_id": "MIT",
+  "upstream_repo": "https://github.com/themefisher/bigspring-light-astro",
+  "upstream_commit": "4b40e8ec4f1d4ed4d10699496e2423828263ae29",
+  "license_file_path": "vendor/pages-templates/bigspring-local-table/LICENSE.md",
+  "attribution": "Design vendored from Bigspring Light (https://github.com/themefisher/bigspring-light-astro), MIT © 2016 - Present, Themefisher."
+}

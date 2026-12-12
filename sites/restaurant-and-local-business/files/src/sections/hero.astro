@@ -1,0 +1,54 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  subheadline: string;
+  cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  image?: { slotId: string; alt: string };
+}
+
+const { eyebrow, headline, subheadline, cta, secondaryCta, image } = Astro.props;
+// The theme sets its headline in light weight with ONE word in bold teal. The
+// bold word is the FIRST, because a place's name is usually what comes first.
+const [lead, ...rest] = headline.split(" ");
+---
+
+<section class="block welcome">
+  <div class="shell welcome__inner">
+    <div class="welcome__copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 class="display"><strong>{lead}</strong> {rest.join(" ")}</h1>
+      <p class="lede">{subheadline}</p>
+      <div class="welcome__actions">
+        {cta && <a class="btn btn--solid" href={cta.href}>{cta.label}</a>}
+        {secondaryCta && <a class="btn btn--line" href={secondaryCta.href}>{secondaryCta.label}</a>}
+      </div>
+    </div>
+    {image && (
+      <div class="welcome__media">
+        <SlotImage slot-id={image.slotId} alt={image.alt} width={820} height={820} priority />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .welcome { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .welcome__inner { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .welcome__inner { grid-template-columns: 1fr 1fr; gap: 4.5rem; } }
+  .welcome__copy { max-width: 34rem; }
+  .welcome__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+  .welcome__media { position: relative; }
+  .welcome__media::before {
+    content: ""; position: absolute; inset: -6% -6% 10% 12%;
+    border-radius: 999px; background: var(--tint);
+  }
+  .welcome__media :global(img) {
+    position: relative; width: 100%;
+    border-radius: 999px;
+    aspect-ratio: 1; object-fit: cover;
+  }
+</style>

@@ -1,0 +1,47 @@
+{
+  "room-counter": {
+    "src": "/img/room-counter.svg",
+    "width": 820,
+    "height": 820
+  },
+  "icon-menu": {
+    "src": "/img/icon-menu.svg",
+    "width": 32,
+    "height": 32
+  },
+  "icon-basket": {
+    "src": "/img/icon-basket.svg",
+    "width": 32,
+    "height": 32
+  },
+  "icon-table": {
+    "src": "/img/icon-table.svg",
+    "width": 32,
+    "height": 32
+  },
+  "room-window": {
+    "src": "/img/room-window.svg",
+    "width": 640,
+    "height": 640
+  },
+  "room-pass": {
+    "src": "/img/room-pass.svg",
+    "width": 640,
+    "height": 640
+  },
+  "room-plates": {
+    "src": "/img/room-plates.svg",
+    "width": 640,
+    "height": 640
+  },
+  "room-bar": {
+    "src": "/img/room-bar.svg",
+    "width": 640,
+    "height": 640
+  },
+  "room-street": {
+    "src": "/img/room-street.svg",
+    "width": 820,
+    "height": 620
+  }
+}

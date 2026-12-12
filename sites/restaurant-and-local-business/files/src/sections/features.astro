@@ -1,0 +1,47 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+  items: { title: string; body: string; image?: { slotId: string; alt: string } }[];
+}
+
+const { heading, intro, items } = Astro.props;
+---
+
+<section class="block block--tint" id="kitchen">
+  <div class="shell">
+    <div class="block__head">
+      {heading && <h2 class="title">{heading}</h2>}
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <div class="offers">
+      {items.map((item) => (
+        <article class="offer">
+          {item.image && (
+            <span class="offer__mark" aria-hidden="true">
+              <SlotImage slot-id={item.image.slotId} alt={item.image.alt} width={32} height={32} />
+            </span>
+          )}
+          <h3 class="offer__title">{item.title}</h3>
+          <p class="offer__body">{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .offers { display: grid; gap: 2rem; }
+  @media (min-width: 720px) { .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+  .offer { background: var(--t-surface); border-radius: 1rem; padding: 2.5rem 2rem; text-align: center; }
+  .offer__mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 4.5rem; height: 4.5rem; margin-bottom: 1.5rem; border-radius: 999px;
+    background: var(--tint);
+  }
+  .offer__mark :global(img) { width: 2rem; height: 2rem; }
+  .offer__title { margin: 0 0 0.75rem; color: var(--heading); font-size: 1.25rem; font-weight: 700; }
+  .offer__body { margin: 0; font-size: 0.9375rem; }
+</style>

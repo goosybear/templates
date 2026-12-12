@@ -1,0 +1,66 @@
+---
+import site from "../data/site.json";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../sections/hero.astro";
+import Features from "../sections/features.astro";
+import Gallery from "../sections/gallery.astro";
+import ContentSplit from "../sections/content-split.astro";
+import Testimonials from "../sections/testimonials.astro";
+import Contact from "../sections/contact.astro";
+import Faq from "../sections/faq.astro";
+import CtaBand from "../sections/cta-band.astro";
+import Footer from "../sections/footer.astro";
+
+/** The kinds THIS template composes from. Kept beside the imports above. */
+const DISPATCHED = ["hero", "features", "gallery", "content-split", "testimonials", "contact", "faq", "cta-band", "footer"];
+
+export function getStaticPaths() {
+  return site.pages.map((page) => ({
+    params: { slug: page.route === "/" ? undefined : page.route.slice(1) },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+
+// ⚠️ NORMALIZED ONCE, AND THE DISPATCH READS THE NORMALIZED VALUE. `kind` is
+// OPTIONAL on a prose section — that absence is what made S1's widening an
+// EXPAND — so a dispatch testing the raw object goes false for every prose
+// section written without it and renders nothing, while a guard that defaulted
+// correctly still passes. Default in one place, compare in that same place.
+const sections = page.sections.map((section) => ({
+  ...section,
+  kind: section.kind ?? "prose",
+}));
+
+// ⚠️ AN UNDISPATCHED KIND IS A BUILD ERROR THAT NAMES IT, NEVER A SILENT DROP.
+// The content model is the editable surface, so a vibe edit adding a kind this
+// template does not carry would otherwise publish a page with the block missing
+// while the `.md` companion, the sitemap row and the `llms.txt` bullet all
+// still describe it — the crawler and the visitor seeing different pages.
+for (const section of sections) {
+  if (!DISPATCHED.includes(section.kind)) {
+    throw new Error(
+      `This template does not render a "${section.kind}" section (page "${page.route}"). It composes: ${DISPATCHED.join(", ")}. Either compose a kind this template carries, or add src/sections/${section.kind}.astro and import it here.`,
+    );
+  }
+}
+---
+
+<BaseLayout route={page.route}>
+  {
+    sections.map((section) => (
+      <Fragment>
+        {section.kind === "hero" && <Hero {...(section as never)} />}
+        {section.kind === "features" && <Features {...(section as never)} />}
+        {section.kind === "gallery" && <Gallery {...(section as never)} />}
+        {section.kind === "content-split" && <ContentSplit {...(section as never)} />}
+        {section.kind === "testimonials" && <Testimonials {...(section as never)} />}
+        {section.kind === "contact" && <Contact {...(section as never)} />}
+        {section.kind === "faq" && <Faq {...(section as never)} />}
+        {section.kind === "cta-band" && <CtaBand {...(section as never)} />}
+        {section.kind === "footer" && <Footer {...(section as never)} />}
+      </Fragment>
+    ))
+  }
+</BaseLayout>
