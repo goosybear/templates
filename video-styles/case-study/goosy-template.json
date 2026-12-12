@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "case-study",
+  "version": "1.0.0",
+  "description": "One person's or company's story taken apart step by step, with interviews, archive clips and a numbered roadmap.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:case-study"
+    ]
+  }
+}
