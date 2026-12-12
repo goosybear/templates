@@ -1,0 +1,22 @@
+---
+// GENERATED — the canonical AISO head include (`SITE_HEAD_ASTRO`). The intake
+// refuses a vendored template whose copy of this file differs, so edit it in
+// `packages/pages-blueprints/src/aiso-artifacts.ts` and re-vendor, never here.
+//
+// `head.json` is DERIVED: the instantiation and every later source write
+// rewrite it, which is how an ad pixel connected next month reaches a site
+// built today. The layout's job is only to render it.
+import heads from "../data/head.json";
+
+export interface Props {
+  route: string;
+}
+
+const { route } = Astro.props;
+const entry = heads[route] ?? { head: "", jsonLd: "" };
+---
+
+<Fragment set:html={entry.head} />
+{entry.jsonLd !== "" && (
+  <script type="application/ld+json" is:inline set:html={entry.jsonLd} />
+)}

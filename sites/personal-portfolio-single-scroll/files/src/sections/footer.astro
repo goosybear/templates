@@ -1,0 +1,39 @@
+---
+export interface Props {
+  heading?: string;
+  columns: { heading?: string; links: { label: string; href: string }[] }[];
+  note?: string;
+}
+
+const { heading, columns, note } = Astro.props;
+---
+
+<section class="block links">
+  <div class="shell">
+    {heading && <h2 class="eyebrow">{heading}</h2>}
+    <div class="links__cols">
+      {columns.map((column) => (
+        <div>
+          {column.heading && <p class="links__head">{column.heading}</p>}
+          <ul class="links__list" role="list">
+            {column.links.map((link) => (
+              <li><a class="links__link" href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    {note && <p class="links__note">{note}</p>}
+  </div>
+</section>
+
+<style>
+  .links { padding-block: clamp(2rem, 5vw, 3rem); }
+  .links__cols { display: grid; gap: 2rem; }
+  @media (min-width: 640px) { .links__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .links__head { margin: 0 0 0.5rem; color: var(--t-ink); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .links__list { list-style: none; margin: 0; padding: 0; }
+  .links__link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; }
+  .links__link:hover { color: var(--t-accent); }
+  .links__note { margin: 1.5rem 0 0; font-size: 0.75rem; }
+</style>

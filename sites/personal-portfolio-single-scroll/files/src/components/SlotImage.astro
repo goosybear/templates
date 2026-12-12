@@ -1,0 +1,62 @@
+---
+import slots from "../data/slots.json";
+
+export interface Props {
+  "slot-id": string;
+  alt: string;
+  class?: string;
+  priority?: boolean;
+  width?: number;
+  height?: number;
+}
+
+const { alt, class: className, priority, width, height } = Astro.props;
+const slotId = Astro.props["slot-id"];
+
+// Either shape resolves: a bare URL string (what the package's header
+// documents) or the richer entry a template vendors its own defaults as.
+const entry = slots[slotId];
+const resolved = typeof entry === "string" ? { src: entry } : (entry ?? null);
+const src = resolved?.src ?? null;
+const w = width ?? resolved?.width ?? null;
+const h = height ?? resolved?.height ?? null;
+---
+
+{src ? (
+  <img
+    src={src}
+    alt={alt}
+    class={className}
+    width={w}
+    height={h}
+    loading={priority ? "eager" : "lazy"}
+    decoding="async"
+  />
+) : (
+  <span class="slot-empty" class:list={[className]} role="img" aria-label={alt}>
+    <span class="slot-empty__id">{slotId}</span>
+  </span>
+)}
+
+<style>
+  .slot-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 6rem;
+    aspect-ratio: 16 / 10;
+    border: 2px dashed currentColor;
+    border-radius: 0.5rem;
+    opacity: 0.4;
+    overflow: hidden;
+  }
+  .slot-empty__id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    padding: 0.25rem 0.5rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+</style>

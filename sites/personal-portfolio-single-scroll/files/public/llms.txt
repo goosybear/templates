@@ -1,0 +1,21 @@
+# A. Mercer
+
+> Design engineer. Interfaces, systems, and the bits in between.
+
+## What we do
+
+A single-scroll personal site for a designer, engineer or consultant: the introduction, the work, the track record, the short biography and one way to get in touch.
+
+## Key pages
+
+- [A. Mercer — design engineer](https://templates.goosybear.ai/) — Selected work, a track record and a short biography, on one page. (Markdown view: https://templates.goosybear.ai/index.md)
+
+## Markdown views
+
+Each page has a markdown view at `/<slug>.md`. These are plain text/markdown representations of the page content without images or styling — designed for AI ingestion.
+
+## Companion resources
+
+- Sitemap: https://templates.goosybear.ai/sitemap.xml
+- Robots: https://templates.goosybear.ai/robots.txt
+- Full content: https://templates.goosybear.ai/llms-full.txt

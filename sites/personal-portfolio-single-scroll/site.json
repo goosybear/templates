@@ -1,0 +1,29 @@
+{
+  "format": "goosy.site/1",
+  "category": "portfolio",
+  "tags": [
+    "portfolio",
+    "personal",
+    "monospace",
+    "single-page",
+    "resume",
+    "astro"
+  ],
+  "params_schema": {
+    "slots": [
+      "siteName",
+      "tagline",
+      "whatWeDo",
+      "brand",
+      "work-one",
+      "work-two",
+      "work-three",
+      "work-four"
+    ]
+  },
+  "spdx_id": "MIT",
+  "upstream_repo": "https://github.com/RyanFitzgerald/devportfolio",
+  "upstream_commit": "852d650fb0a8cf0c98f874af5a56a0a9b7d7d4b7",
+  "license_file_path": "vendor/pages-templates/devportfolio-personal/LICENSE.md",
+  "attribution": "Design vendored from devportfolio (https://github.com/RyanFitzgerald/devportfolio), MIT © 2025 Ryan Fitzgerald."
+}

@@ -1,0 +1,20 @@
+---
+export interface Props {
+  heading: string;
+  body: string[];
+}
+
+const { heading, body } = Astro.props;
+---
+
+<section class="block">
+  <div class="shell">
+    <h2 class="title">{heading}</h2>
+    <div class="prose">{body.map((paragraph) => <p>{paragraph}</p>)}</div>
+  </div>
+</section>
+
+<style>
+  .prose p { margin: 0 0 1rem; max-width: 62ch; }
+  .prose p:last-child { margin-bottom: 0; }
+</style>

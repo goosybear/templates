@@ -1,0 +1,42 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+  images: { image: { slotId: string; alt: string }; caption?: string }[];
+}
+
+const { heading, intro, images } = Astro.props;
+---
+
+<section class="block">
+  <div class="shell">
+    {heading && <h2 class="title">{heading}</h2>}
+    {intro && <p class="work__intro">{intro}</p>}
+    <ul class="work" role="list">
+      {images.map((entry) => (
+        <li class="work__item">
+          <span class="work__thumb"><SlotImage slot-id={entry.image.slotId} alt={entry.image.alt} /></span>
+          {entry.caption && <p class="work__caption">{entry.caption}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .work__intro { margin: -1rem 0 2rem; max-width: 60ch; }
+  .work { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .work { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .work__item {
+    border: 1px solid var(--t-hairline);
+    border-radius: var(--t-radius);
+    overflow: hidden;
+    transition: border-color 180ms ease, translate 180ms ease;
+  }
+  .work__item:hover { border-color: var(--t-accent); translate: 0 -3px; }
+  .work__thumb { display: block; background: color-mix(in srgb, var(--t-accent) 5%, var(--t-surface)); }
+  .work__thumb :global(img) { width: 100%; }
+  .work__caption { margin: 0; padding: 1rem 1.125rem; font-size: 0.875rem; border-top: 1px solid var(--t-hairline); }
+</style>
