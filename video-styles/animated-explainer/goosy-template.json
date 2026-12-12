@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "animated-explainer",
+  "version": "1.0.0",
+  "description": "A narrated story told entirely in flat animation, each idea its own illustrated scene.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:animated-explainer"
+    ]
+  }
+}
