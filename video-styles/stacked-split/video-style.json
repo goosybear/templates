@@ -1,0 +1,163 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Stacked or split screen",
+  "summary": "A speaker in one band and the thing being discussed in the other, a header pinned on the divider.",
+  "pick_when": "the speaker talks over something the viewer must see at the same time (5.2)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 20,
+        "max": 60
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "subject",
+          "fraction": 0.5,
+          "base": "screen"
+        },
+        {
+          "name": "speaker",
+          "fraction": 0.5,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 3.5,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": "sentence",
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "the subject in the top band from the first frame",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "middle",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-highlight"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": []
+      },
+      "overlays": []
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "between_sections"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "two bands: one holds the speaker, the other the thing being discussed",
+        "a header pinned on the divider says what the clip is"
+      ],
+      "vary": [
+        {
+          "axis": "the ratio",
+          "options": [
+            "50/50",
+            "35/65, a small speaker over a big clip",
+            "40/60"
+          ]
+        },
+        {
+          "axis": "which band is the speaker",
+          "options": [
+            "the speaker below",
+            "the speaker on top"
+          ]
+        },
+        {
+          "axis": "what fills the other band",
+          "options": [
+            "footage of the thing itself",
+            "a generated picture or clip of it",
+            "the real source (a post, a page, a message) as a card",
+            "the member's own screen or clip"
+          ]
+        },
+        {
+          "axis": "the captions",
+          "options": [
+            "on the divider, bridging both bands",
+            "in the speaker's band"
+          ]
+        },
+        {
+          "axis": "the ending",
+          "options": [
+            "the last beat, no card",
+            "a short card with the hook restated"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "RRS4epQ9UBo",
+          "shows": "a 35/65 stack with the context pinned above"
+        },
+        {
+          "youtube_id": "iesxp6VnKfM",
+          "shows": "50/50 with a header on the divider and an end card"
+        },
+        {
+          "youtube_id": "LL1MsuADnRk",
+          "shows": "pictures above, the speaker below, captions on the divider"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "cobalt-grid",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
