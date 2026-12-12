@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "before-after",
+  "version": "1.0.0",
+  "description": "The starting point, the change, the result.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:before-after"
+    ]
+  }
+}

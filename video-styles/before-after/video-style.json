@@ -1,0 +1,132 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Before and after",
+  "summary": "The starting point, the change, the result.",
+  "pick_when": "the value is a visible transformation (5.7)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 20,
+        "max": 45
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "animated_stage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 2.8,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": null,
+      "silence_trim": "off"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "show the starting point, demonstrate the change, reveal the result",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-highlight"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": []
+      },
+      "overlays": [
+        "before_after_labels"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "reveal wipe"
+      ],
+      "frequency": "between_sections"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "the starting point, the change, the result, in that order",
+        "Before and After are labelled on screen"
+      ],
+      "vary": [
+        {
+          "axis": "the reveal",
+          "options": [
+            "a wipe across the frame",
+            "a split screen",
+            "a hard cut on the beat"
+          ]
+        },
+        {
+          "axis": "the middle",
+          "options": [
+            "the change shown sped up",
+            "the steps as cards",
+            "skipped: straight to the result"
+          ]
+        },
+        {
+          "axis": "the pictures",
+          "options": [
+            "the member's own pictures or clips",
+            "pictures made for this video"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "cartesian",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
