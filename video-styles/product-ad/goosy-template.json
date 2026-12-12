@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "product-ad",
+  "version": "1.0.0",
+  "description": "The product in action, one offer and a call to action.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:product-ad"
+    ]
+  }
+}

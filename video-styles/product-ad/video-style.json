@@ -1,0 +1,137 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Product demo or ad",
+  "summary": "The product in action, one offer and a call to action.",
+  "pick_when": "the short sells one product or offer (5.12)",
+  "grammar": {
+    "canvas": {
+      "aspect": "9:16",
+      "length_s": {
+        "min": 21,
+        "max": 34
+      },
+      "safe_zone": "meta"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "animated_stage"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 2.2,
+      "range_s": null,
+      "min_s": null,
+      "cut_on": null,
+      "silence_trim": "off"
+    },
+    "hook": {
+      "window_s": 3,
+      "pattern": "the product on screen within 3 s; the hook inside 6 s",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "phrase",
+      "active_word": "highlight",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": true,
+      "treatment": "caption-highlight"
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": false,
+        "scale": null,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": null,
+        "sources": []
+      },
+      "overlays": [
+        "cta_card"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut"
+      ],
+      "frequency": "every_cut"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "medium"
+      },
+      "sfx": {
+        "on_cut": false,
+        "on_text": false
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 1.5,
+      "close": "cta_card"
+    },
+    "palette": {
+      "signature": [
+        "the product is the hero of every frame",
+        "one number or result is counted up on screen"
+      ],
+      "vary": [
+        {
+          "axis": "how the product is shown",
+          "options": [
+            "a generated 3D object turning",
+            "the member's own product shots",
+            "in use, in a hand"
+          ]
+        },
+        {
+          "axis": "the counter",
+          "options": [
+            "a rolling counter",
+            "a stat card",
+            "none"
+          ]
+        },
+        {
+          "axis": "the close",
+          "options": [
+            "an offer card",
+            "the product held still"
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "youtube_id": "awLzmQjvEmw",
+          "shows": "a 3D battery and a rolling counter (the only one seen)"
+        }
+      ]
+    },
+    "provenance": {
+      "source": "authored",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": null,
+      "note": null
+    },
+    "paired_look": {
+      "name": "editorial-forest",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}
