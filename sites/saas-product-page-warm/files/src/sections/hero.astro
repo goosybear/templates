@@ -1,0 +1,58 @@
+---
+import SlotImage from "../components/SlotImage.astro";
+
+export interface Props {
+  eyebrow?: string;
+  headline: string;
+  subheadline: string;
+  cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  image?: { slotId: string; alt: string };
+}
+
+const { eyebrow, headline, subheadline, cta, secondaryCta, image } = Astro.props;
+// The theme's marker highlight falls on the LAST word, so the emphasis moves
+// with the copy instead of being hard-coded to a phrase the member will change.
+const words = headline.split(" ");
+const tail = words.pop() ?? "";
+---
+
+<section class="block hero">
+  <div class="shell hero__inner">
+    <div class="hero__copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1 class="display">{words.join(" ")} <span class="mark">{tail}</span></h1>
+      <p class="lede">{subheadline}</p>
+      <div class="hero__actions">
+        {cta && <a class="btn btn--primary" href={cta.href}>{cta.label}</a>}
+        {secondaryCta && <a class="btn btn--outline" href={secondaryCta.href}>{secondaryCta.label}</a>}
+      </div>
+    </div>
+    {image && (
+      <div class="hero__media">
+        <SlotImage slot-id={image.slotId} alt={image.alt} width={900} height={700} priority />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(3rem, 7vw, 5.5rem); position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset-block-start: -12rem; inset-inline-end: -8rem;
+    width: 34rem; height: 34rem; border-radius: 999px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--t-accent) 55%, transparent), transparent 68%);
+    pointer-events: none;
+  }
+  .hero__inner { position: relative; display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .hero__inner { grid-template-columns: 1.05fr 1fr; gap: 4rem; } }
+  .hero__copy { max-width: 34rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
+  .hero__media {
+    border-radius: 1.5rem; overflow: hidden; background: var(--paper);
+    border: 1px solid var(--t-hairline);
+    box-shadow: 0 40px 80px -45px color-mix(in srgb, var(--dark) 60%, transparent);
+    rotate: -1.2deg;
+  }
+  .hero__media :global(img) { width: 100%; }
+</style>

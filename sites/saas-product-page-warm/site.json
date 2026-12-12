@@ -1,0 +1,39 @@
+{
+  "format": "goosy.site/1",
+  "category": "saas",
+  "tags": [
+    "saas",
+    "product",
+    "software",
+    "pricing",
+    "comparison",
+    "warm",
+    "astro"
+  ],
+  "params_schema": {
+    "slots": [
+      "brand",
+      "product-rota",
+      "logo-halcyon",
+      "logo-marlow",
+      "logo-ridgeway",
+      "logo-tessellate",
+      "logo-bramble",
+      "icon-template",
+      "icon-swap",
+      "icon-cost",
+      "icon-availability",
+      "icon-rules",
+      "icon-export",
+      "product-swap",
+      "avatar-anita",
+      "avatar-joseph",
+      "avatar-sofia"
+    ]
+  },
+  "spdx_id": "MIT",
+  "upstream_repo": "https://github.com/themefisher/pinwheel-astro",
+  "upstream_commit": "2d359542cb5cb53834cd20f335598c98ffb7b275",
+  "license_file_path": "vendor/pages-templates/pinwheel-saas-product/LICENSE.md",
+  "attribution": "Design vendored from Pinwheel (https://github.com/themefisher/pinwheel-astro), MIT © 2023 - Present, Themefisher."
+}

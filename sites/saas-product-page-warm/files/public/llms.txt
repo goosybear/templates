@@ -1,0 +1,21 @@
+# Cadence
+
+> Shift planning for teams that do not sit at desks.
+
+## What we do
+
+A SaaS product page: the promise with a product surface, the customers, the capability grid, one capability explained properly, the figures, an honest comparison, the plans, the questions and a closing band.
+
+## Key pages
+
+- [Cadence — shift planning your team will actually open](https://templates.goosybear.ai/) — Build next month's rota in an afternoon, publish it to everyone's phone, and let people swap shifts without three messages going through you. (Markdown view: https://templates.goosybear.ai/index.md)
+
+## Markdown views
+
+Each page has a markdown view at `/<slug>.md`. These are plain text/markdown representations of the page content without images or styling — designed for AI ingestion.
+
+## Companion resources
+
+- Sitemap: https://templates.goosybear.ai/sitemap.xml
+- Robots: https://templates.goosybear.ai/robots.txt
+- Full content: https://templates.goosybear.ai/llms-full.txt

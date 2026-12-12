@@ -1,0 +1,82 @@
+{
+  "product-rota": {
+    "src": "/img/product-rota.svg",
+    "width": 900,
+    "height": 700
+  },
+  "logo-halcyon": {
+    "src": "/img/logo-halcyon.svg",
+    "width": 160,
+    "height": 40
+  },
+  "logo-marlow": {
+    "src": "/img/logo-marlow.svg",
+    "width": 160,
+    "height": 40
+  },
+  "logo-ridgeway": {
+    "src": "/img/logo-ridgeway.svg",
+    "width": 160,
+    "height": 40
+  },
+  "logo-tessellate": {
+    "src": "/img/logo-tessellate.svg",
+    "width": 160,
+    "height": 40
+  },
+  "logo-bramble": {
+    "src": "/img/logo-bramble.svg",
+    "width": 160,
+    "height": 40
+  },
+  "icon-template": {
+    "src": "/img/icon-template.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-swap": {
+    "src": "/img/icon-swap.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-cost": {
+    "src": "/img/icon-cost.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-availability": {
+    "src": "/img/icon-availability.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-rules": {
+    "src": "/img/icon-rules.svg",
+    "width": 24,
+    "height": 24
+  },
+  "icon-export": {
+    "src": "/img/icon-export.svg",
+    "width": 24,
+    "height": 24
+  },
+  "product-swap": {
+    "src": "/img/product-swap.svg",
+    "width": 880,
+    "height": 660
+  },
+  "avatar-anita": {
+    "src": "/img/avatar-anita.svg",
+    "width": 56,
+    "height": 56
+  },
+  "avatar-joseph": {
+    "src": "/img/avatar-joseph.svg",
+    "width": 56,
+    "height": 56
+  },
+  "avatar-sofia": {
+    "src": "/img/avatar-sofia.svg",
+    "width": 56,
+    "height": 56
+  }
+}

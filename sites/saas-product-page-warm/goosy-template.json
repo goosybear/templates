@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "site",
+  "name": "SaaS product page, warm",
+  "version": "1.0.0",
+  "description": "A product page for a software company that wants to look warm rather than corporate: an orange-and-yellow highlight over an off-white page, a proof strip, the capability grid, one capability explained properly, a dark statistics band, the honest comparison table, three plans, the questions and a gradient closing band.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

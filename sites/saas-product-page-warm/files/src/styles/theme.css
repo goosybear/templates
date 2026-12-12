@@ -1,0 +1,277 @@
+/* THE DERIVED TOKENS FIRST — this import is the whole reason a Brand Kit
+   rebind reaches the page. `tokens.css` is written by the platform's derived
+   pass from the content model's `brand` block and REWRITTEN on every source
+   write, so the bound values arrive from the member's kit rather than from
+   whoever conformed this template. Everything after it is DERIVED FROM THEM:
+   there is no second palette in this file, and the template's authored colours
+   survive only as the `var(…, …)` FALLBACKS — what a preview with no derived
+   tokens renders, and what the design was drawn in. */
+@import "./tokens.css";
+
+/* Pinwheel's theme.json ladder, read from src/config/theme.json
+   (themefisher/pinwheel-astro @ 2d35954, MIT). Orange is the action colour and
+   yellow the highlight; the page is off-white rather than white and the
+   statistics band is the theme's own #1a202c dark. Everything below derives
+   from the four Brand Kit tokens so a rebind carries the whole design. */
+:root {
+  /* ── the bound tokens, aliased to the names this sheet reads ──
+     `tokens.css` emits the shadcn vocabulary, so ink and surface arrive as
+     `--foreground` / `--background` and the two neutrals as `--muted` /
+     `--border`. Aliasing once here, rather than spelling the fallback at every
+     use, keeps one place to look when a token moves — and the `--t-` prefix
+     keeps this sheet from shadowing a name `tokens.css` owns, which would be a
+     `var()` cycle. */
+  --t-primary: var(--primary, #fe6019);
+  --t-accent: var(--accent, #fee140);
+  --t-ink: var(--foreground, #222222);
+  --t-surface: var(--background, #ffffff);
+  --t-muted: var(--muted, #888888);
+  --t-hairline: var(--border, #ebebeb);
+  --t-radius: var(--radius, 0.75rem);
+
+  /* ── the ON-tokens, BOUND ──
+     `tokens.css` emits `--primary-foreground` from the brand's surface colour
+     precisely for text that sits ON a primary-coloured surface, and the pair of
+     ink — the colour that reads on `--dark` and on the statistics band — is the
+     surface itself. Every foreground painted over a rebound surface reads one
+     of these two: a literal there would publish white-on-pale for a member who
+     binds a light primary, and a near-black headline on a near-black slab for
+     one who binds a dark brand. */
+  --t-on-primary: var(--primary-foreground, #ffffff);
+  --t-on-ink: var(--t-surface);
+
+  /* ── the ladder, DERIVED ──
+     The upstream sets its cards on the bound surface and the PAGE one step
+     darker, which is what gives the theme its off-white ground. Expressed as a
+     mix, a member who binds a cream or a pale grey gets the same two-step
+     relationship rather than this theme's #fafafa. */
+  --paper: var(--t-surface);
+  --ground: color-mix(in srgb, var(--t-ink) 3%, var(--t-surface));
+  --heading: var(--t-ink);
+  --tint: color-mix(in srgb, var(--t-primary) 6%, var(--t-surface));
+  --dark: color-mix(in srgb, var(--t-ink) 94%, var(--t-surface));
+  --dark-muted: color-mix(in srgb, var(--t-surface) 76%, var(--dark));
+  --primary-strong: color-mix(in srgb, var(--t-primary) 82%, var(--t-ink));
+  --shell: 74rem;
+  --font-sans:
+    Poppins, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-display: Merriweather, Georgia, "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--t-muted);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--t-primary);
+  outline-offset: 3px;
+  border-radius: 0.375rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 60;
+  background: var(--paper);
+  color: var(--heading);
+  padding: 0.75rem 1rem;
+  border-radius: var(--t-radius);
+  outline: 3px solid var(--t-primary);
+}
+
+.shell {
+  width: min(100% - 2.5rem, var(--shell));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--t-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.display,
+.title {
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 0;
+}
+.display {
+  font-size: clamp(2.125rem, 5vw, 3.375rem);
+  line-height: 1.15;
+}
+.title {
+  font-size: clamp(1.625rem, 3.2vw, 2.375rem);
+  line-height: 1.25;
+}
+/* The theme's marker highlight: a yellow band sitting behind the last word of a
+   heading rather than over it, so the text keeps its contrast. */
+.mark {
+  position: relative;
+  white-space: nowrap;
+}
+.mark::after {
+  content: "";
+  position: absolute;
+  inset-inline: -0.15em;
+  bottom: 0.08em;
+  height: 0.38em;
+  background: var(--t-accent);
+  border-radius: 0.15em;
+  z-index: -1;
+}
+.lede {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  max-width: 58ch;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.8125rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition:
+    background-color 180ms ease,
+    translate 180ms ease,
+    box-shadow 180ms ease;
+}
+.btn--primary {
+  background: var(--t-primary);
+  color: var(--t-on-primary);
+  box-shadow: 0 14px 28px -14px
+    color-mix(in srgb, var(--t-primary) 90%, transparent);
+}
+.btn--primary:hover {
+  background: var(--primary-strong);
+  translate: 0 -2px;
+}
+.btn--outline {
+  border: 2px solid var(--t-hairline);
+  color: var(--heading);
+  background: var(--paper);
+}
+.btn--outline:hover {
+  border-color: var(--t-primary);
+  color: var(--t-primary);
+}
+
+.block {
+  padding-block: clamp(3.25rem, 7vw, 5.5rem);
+}
+.block--paper {
+  background: var(--paper);
+}
+.block__head {
+  max-width: 44rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+.block__head .lede {
+  margin-inline: auto;
+}
+
+.header {
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--t-hairline);
+}
+.header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 2rem;
+  padding-block: 0.75rem;
+}
+.header__brand {
+  color: var(--heading);
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin-inline-start: auto;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.header__nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.header__nav a:hover {
+  color: var(--t-primary);
+}
+
+.footer {
+  background: var(--dark);
+  color: var(--dark-muted);
+  padding-block: 1.75rem;
+  font-size: 0.875rem;
+}
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  justify-content: space-between;
+}
+.footer p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
