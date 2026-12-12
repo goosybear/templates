@@ -1,0 +1,126 @@
+{
+  "format": "goosy.video_style/1",
+  "title": "Solo talking head",
+  "summary": "One presenter at a desk, teaching point by point, with screen demos and a card for each section.",
+  "pick_when": "a long lesson or how-to the member presents to camera, where each point wants a demo or a picture",
+  "grammar": {
+    "canvas": {
+      "aspect": "16:9",
+      "length_s": null,
+      "safe_zone": "none"
+    },
+    "layout": {
+      "bands": [
+        {
+          "name": "full",
+          "fraction": 1,
+          "base": "presenter"
+        }
+      ]
+    },
+    "shots": {
+      "target_s": 8.1,
+      "range_s": null,
+      "min_s": 1.4,
+      "cut_on": "sentence",
+      "silence_trim": "natural"
+    },
+    "hook": {
+      "window_s": 8,
+      "pattern": "the presenter says the promise to camera while quick cutaways show it happening",
+      "title_card": {
+        "shown": false,
+        "position": null
+      }
+    },
+    "captions": {
+      "mode": "off",
+      "active_word": "none",
+      "band": "lower_third",
+      "case": "as_spoken",
+      "weight": "bold",
+      "emoji": false,
+      "keyword_emphasis": false
+    },
+    "emphasis": {
+      "punch_in": {
+        "on": true,
+        "scale": 1.2,
+        "every_s": null
+      },
+      "broll": {
+        "coverage_pct": 45,
+        "sources": [
+          "screen"
+        ]
+      },
+      "overlays": [
+        "lower_third",
+        "numbered_markers",
+        "step_labels",
+        "cta_card"
+      ]
+    },
+    "transitions": {
+      "set": [
+        "hard cut",
+        "slide"
+      ],
+      "frequency": "between_sections"
+    },
+    "sound": {
+      "music": {
+        "on": true,
+        "level": "low"
+      },
+      "sfx": {
+        "on_cut": true,
+        "on_text": true
+      },
+      "transition_sound_level": null
+    },
+    "ending": {
+      "hold_s": 4.5,
+      "close": "hold"
+    },
+    "palette": {
+      "signature": [
+        "one person teaches to camera and carries the video",
+        "each point gets its card, then its demo on screen or on the desk"
+      ],
+      "vary": [
+        {
+          "axis": "the demo",
+          "options": [
+            "a screen recording",
+            "an overhead shot of the hands",
+            "a full-frame card"
+          ]
+        },
+        {
+          "axis": "the sections",
+          "options": [
+            "numbered",
+            "named"
+          ]
+        }
+      ],
+      "examples": []
+    },
+    "provenance": {
+      "source": "described",
+      "reference_id": null,
+      "reference_title": null,
+      "reference_channel": null,
+      "embeddable": null,
+      "detector": null,
+      "model": "gemini-3.8-flash",
+      "note": null
+    },
+    "paired_look": {
+      "name": "blue-professional",
+      "library": "house"
+    }
+  },
+  "origin": "house"
+}

@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "video_style",
+  "name": "solo-talking-head",
+  "version": "1.0.0",
+  "description": "One presenter at a desk, teaching point by point, with screen demos and a card for each section.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "style:solo-talking-head"
+    ]
+  }
+}
