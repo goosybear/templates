@@ -1,0 +1,142 @@
+{
+  "format": "goosy.video_look/1",
+  "look": "Bright seamless stage — one near-white floor that fades into fog of its own colour (no wall, no room, no prop), clean white forms with volume, a 1px ink line on every edge and real soft shadows from one key light above-left, slate for secondary parts, one teal accent per moment, Inter 700 words top-left over the stage, a camera that moves in every shot (three.js)",
+  "pick_when": "spatial / built / calm; a lesson about physical things — a product, a machine, a structure, an assembly of real parts, a quantity built as blocks — that wants volume, light, real shadows and a travelling camera for its whole length; never a procedure on screens, in code or in settings",
+  "spec": {
+    "colors": {
+      "ink": "#090a0c",
+      "form": "#ffffff",
+      "accent": "#0891b2",
+      "shadow": "rgba(69,85,108,0.34)",
+      "support": "#45556c",
+      "surface": "#f9fafb"
+    },
+    "borders": {
+      "edge": "1px solid {colors.ink}",
+      "thread": "1px solid {colors.ink}"
+    },
+    "shadows": {
+      "cast": "real, from the one key light: soft-edged, {colors.shadow} on the floor",
+      "contact": "the same shadow where a form meets the floor or another form; never drawn, never a box-shadow"
+    },
+    "typography": {
+      "label": {
+        "cqw": 1.6,
+        "color": "ink",
+        "weight": 700,
+        "fontFamily": "Inter",
+        "lineHeight": 1
+      },
+      "title": {
+        "cqw": 5.83,
+        "color": "ink",
+        "weight": 700,
+        "tracking": "-0.025em",
+        "fontFamily": "Inter",
+        "lineHeight": 1.04
+      },
+      "number": {
+        "cqw": 2.29,
+        "color": "accent",
+        "weight": 700,
+        "tracking": "-0.01em",
+        "fontFamily": "Inter",
+        "lineHeight": 1.2
+      },
+      "question": {
+        "cqw": 3.96,
+        "color": "ink",
+        "weight": 700,
+        "tracking": "-0.022em",
+        "fontFamily": "Inter",
+        "lineHeight": 1.08
+      },
+      "subtitle": {
+        "cqw": 2.29,
+        "color": "support",
+        "weight": 500,
+        "tracking": "-0.01em",
+        "fontFamily": "Inter",
+        "lineHeight": 1.2
+      },
+      "label-minor": {
+        "cqw": 1.6,
+        "color": "support",
+        "weight": 500,
+        "fontFamily": "Inter",
+        "lineHeight": 1
+      },
+      "question-number": {
+        "cqw": 3.13,
+        "color": "accent",
+        "weight": 700,
+        "tracking": "-0.01em",
+        "fontFamily": "Inter",
+        "lineHeight": 1
+      }
+    },
+    "spacing": {
+      "pad-x": "6.25cqw",
+      "pad-y": "5cqw",
+      "words-measure": "64.5cqw",
+      "words-clearance": "4cqw",
+      "title-to-subtitle": "1.25cqw",
+      "number-to-question": "0.95cqw"
+    },
+    "components": {
+      "form": {
+        "border": "{borders.edge}",
+        "shadow": "{shadows.cast}",
+        "rounded": "0",
+        "surface": "matte — no gloss, no texture, no gradient",
+        "description": "Every object is built from these: a clean white solid that stands on the floor, takes the light and casts a real shadow.",
+        "backgroundColor": "{colors.form}"
+      },
+      "plate": {
+        "size": "low and wide — its height at most 4% of its width",
+        "border": "{borders.edge}",
+        "description": "The base a set of forms stands on, so several objects read as one thing.",
+        "backgroundColor": "{colors.form}"
+      },
+      "stage": {
+        "light": "one soft key from above and to the left, over a white fill",
+        "horizon": "none — the floor fades into fog of {colors.surface}",
+        "description": "The ground of every frame. One floor, no wall, no room, no prop, no gradient, no vignette.",
+        "backgroundColor": "{colors.surface}"
+      },
+      "thread": {
+        "border": "{borders.thread}",
+        "description": "An ink line drawn from one form to another to say they connect. A line, never an arrow, never a tube."
+      },
+      "accent-form": {
+        "border": "{borders.edge}",
+        "shadow": "{shadows.cast}",
+        "description": "The form the moment is about. One per moment; when the moment moves on, the last one goes back to {colors.form} or {colors.support}.",
+        "backgroundColor": "{colors.accent}"
+      },
+      "title-block": {
+        "placement": "top left at {spacing.pad-x}, {spacing.pad-y}",
+        "typography": "{typography.title} + {typography.subtitle}; a number inside the subtitle takes {typography.number}",
+        "description": "The title, said once. Words sit over the stage and never on a panel, a card or a scrim."
+      },
+      "object-label": {
+        "placement": "on a face that looks at the camera; never on a face seen edge-on",
+        "typography": "{typography.label} (or {typography.label-minor} for a second line)",
+        "description": "One short label per object, drawn on the object. Two to four words.",
+        "backgroundColor": "none — the form's own face is the ground"
+      },
+      "support-part": {
+        "description": "A secondary part of an object: a level, a row of fill, a mark, a tick. Small, flat, never the subject.",
+        "backgroundColor": "{colors.support}"
+      },
+      "question-block": {
+        "placement": "top left at {spacing.pad-x}, {spacing.pad-y}; at most {spacing.words-measure} wide",
+        "typography": "{typography.question-number} above {typography.question}",
+        "description": "One question on screen at a time, alone, with its number in the accent."
+      }
+    }
+  },
+  "prose": "# Dimensional — Frame (video / frame layer)\n\n## Overview\n\nDimensional at frame scale is **a bright, quiet stage on which ideas are built as objects.** There is\none floor and nothing else: it runs away from the camera and fades into fog of its own colour, so\nthere is no horizon line, no wall, no room and no prop. Depth comes from three things only — the\nforms, the shadows they cast, and the camera that travels past them. The register is a product film\nshot in a white studio: calm, exact, expensive, never busy.\n\nEvery object is a **clean white form with volume**: a matte solid with a 1px ink line on each edge,\nlit by one soft key from above and to the left, casting a real shadow tinted with the support colour.\nThe support colour takes secondary parts and quiet words; **one accent per moment** marks the thing\nthe narration is on. The voice is **one sans family** in two weights — 700 for the words that carry\nthe shot, 500 for the line under them — set top left over the stage, never on a panel.\n\n**Key characteristics at frame scale:**\n\n- **One seamless floor** in `{colors.surface}`, fading into fog of the same colour — no horizon, no wall, no prop.\n- **White forms with volume** — matte, square-cut, a **1px ink edge** on every edge, standing on the floor.\n- **Real shadows** from **one key light above-left** — soft, tinted `{colors.shadow}`; never a CSS shadow.\n- **One accent per moment** — on one form, or one number; the rest is white, ink and the support colour.\n- **One sans family**, bold — words top left over the stage; labels drawn on the forms themselves.\n- **The camera is part of the frame** — every composition is a view from somewhere, on its way somewhere.\n\n## The Frame\n\n### Frame Craft Bar\n\nThree eyeball tests gate every frame before any structural check:\n\n- **Squint** — one form, or one group of forms on one plate, holds the frame; with the words blurred out you can still say what the shot is about.\n- **Silence** — **at least half the frame is bare floor.** The floor is the silence; a frame filled edge to edge with objects has lost the stage.\n- **Restraint** — **one accent**, on one thing; white, ink and the support colour everywhere else; no second light, no gloss, no texture, no gradient, no glow.\n- **Reference** — aim at a **product film in a white cyclorama studio / an architect's white card model, photographed**; failure looks like **a slide deck with drop-shadowed cards**, or a dark neon 3D render.\n\n- **Primary:** 1920×1080 (16:9). Words authored in **`cqw`** (`px ÷ 1920 × 100 = cqw`).\n- **Vertical:** 1080×1920 (9:16). **Square:** 1080×1080 (1:1).\n- **Safe area:** `pad-x` 6.25cqw, `pad-y` 5cqw for the words; forms may run to the frame's edge and past it, words never.\n\n**The container law (load-bearing).** Every frame ground sets `container-type: size`; ALL\nframe-relative units are `cqw`/`cqh` against it — never `vw`. The stage's canvas fills the ground at\nthe ground's own pixel size, one canvas pixel per frame pixel, and the 1px edge stays 1px.\n\n## Colors\n\nSix roles, and the brand fills them. `{colors.surface}` is the floor, the fog and the page — one\ncolour for all three, which is what makes the floor seamless. `{colors.form}` is the lit face of\nevery object, a step brighter than the floor so a form reads against it. `{colors.ink}` is every\nedge line, the title and the labels. `{colors.support}` is secondary parts and the quiet line of\nwords. `{colors.accent}` is the **one** thing the moment is about. `{colors.shadow}` is the support\ncolour at 34% on the floor: shadows are tinted, never grey and never black.\n\n**Accent is rationed.** One accent form, or one accent number, per moment. When the narration moves\non, the accent moves with it and the form it left returns to white. Accent never fills the floor,\nnever tints the light, and never sets words smaller than `question-number`.\n\n## Typography\n\nTwo places for words, one family. **Over the stage** (DOM, top left): `title` 5.83cqw, `question`\n3.96cqw under its `question-number` 3.13cqw, `subtitle` 2.29cqw, with a `number` inside it in the\naccent. **On the forms** (drawn on a face of the object): `label` and `label-minor`.\n\n- **Legibility floor:** words over the stage ≥ **2.29cqw**. A label reads at ≥ **1.6cqw on screen** at the moment the narration names its object — measured in the frame, after the camera's distance and angle, not on the object.\n- **Fit-to-measure:** cap the words block at **≤ 64.5cqw**; ≤4 words → `title`; 5–9 → `question`; a longer line is a second line, never a smaller size. A title holds one line; a question holds at most three.\n- **Weights:** 700 for title, question, numbers and labels; 500 for the subtitle and a label's second line. Tracking tightens with size (−0.025em at `title`, −0.01em at `subtitle`). Sentence case throughout: no uppercase, no italic, no tracked-out caps.\n\n## Depth & Surface\n\nDepth is real here, and it has exactly three sources:\n\n- **Volume** — every object is a solid with height, standing on the floor. A flat rectangle lying on the floor is a mark, not an object.\n- **Light and shadow** — one key from above-left makes a lit top, a mid face and a shaded face on every form, and a soft shadow on the floor to its lower right. The shadow is what seats a form on the floor; a form with no shadow floats.\n- **The camera** — forms nearer the lens are larger and pass faster. Rows recede. The fog takes the far end of a long row down toward the floor's colour.\n\n**Ceiling:** no CSS `box-shadow`, no drawn or blurred fake shadow, no glow, no gloss or reflection,\nno texture, no gradient on any surface, no second key light, no coloured light. Words carry no\nshadow, no outline and no backing panel: they sit on bare floor, kept clear of the forms.\n\n## Shapes\n\n- **Square-cut solids** — boxes, slabs, plates, pillars, steps, cards standing on edge. Corner radius 0.\n- **Turned solids** where the object needs them — a cylinder, a disc, a cone — with the same matte surface and the same ink edge.\n- **1px ink lines** — the edge of every form, and the thread between two forms.\n- No rounded rectangles, no pills, no blobs, no icons, no flat illustration, no photograph.\n\n## Components\n\n- **stage** — the floor, the fog and the light: the ground of every frame.\n- **form / accent-form / support-part** — the solids every object is built from; one accent form per moment.\n- **plate** — the low base that makes several forms one object. **thread** — the ink line that connects two.\n- **object-label** — a short label on a face that looks at the camera.\n- **title-block / question-block** — the words over the stage: a title with its line, or one numbered question.\n\n## Frame Treatments\n\n> Recipe: ground · container · composes · focal · chrome · accent · silence · Fixed/Free · density.\n> Every treatment is a view onto the one stage; the camera's path through it is the stage sheet's.\n\n### 1 · Title Over the Stage (identity · move: words left, forms right · low-right)\n\n**Ground** the stage. **Composes** title-block, one group of forms. **Focal** the `title` top left,\nwith the forms it names seated in the lower right two-thirds, pushed clear of the words. **Chrome**\nnone. **Accent** one form of the group, and a `number` in the subtitle if the script says one.\n**Silence** ~55% bare floor, most of it between the words and the forms. **Fixed** words top left,\nforms never under them, one accent. **Free** what the forms are, how many, how they stand.\n**Density** low.\n\n### 2 · Assembly (object · move: parts on one plate · centered)\n\n**Ground** the stage. **Composes** plate, 2–6 forms, object-labels, an optional thread. **Focal** one\nplate holding the parts, each part a small object of its own with its label; the newest part carries\nthe accent. **Chrome** the labels on the parts. **Accent** the part being named. **Silence** ~50%;\nthe plate floats in bare floor on every side. **Fixed** one plate, one accent, no words over the\nstage while labels are being read. **Free** the parts, their order, the plate's proportion.\n**Density** standard — the densest this look goes.\n\n### 3 · Row in Depth (sequence · move: forms receding · diagonal)\n\n**Ground** the stage. **Composes** 3–9 like forms in a row, question-block or title-block. **Focal**\na row that runs away from the lens; the form the narration is on stands taller with an accent top,\nthe one before it has sunk back to white. **Chrome** a number on each form's face where the row is\ncounted. **Accent** the current form and its `question-number`. **Silence** ~55%. **Fixed** one\ncurrent form, one question on screen, like forms alike. **Free** count, spacing, which end is near.\n**Density** standard.\n\n### 4 · Two Planes (comparison · move: near and far · left-near, right-far)\n\n**Ground** the stage. **Composes** two objects at different distances, an object-label on each.\n**Focal** the near object, large and sharp; the far one smaller, further into the fog. The shot is\nabout the step from one to the other. **Accent** on whichever the narration is on, one at a time.\n**Silence** ~60%. **Fixed** two objects only, never three; the far one is never cropped. **Free**\nwhich is near, the gap between them. **Density** low.\n\n### 5 · Ring (collection · move: forms around a centre · centered)\n\n**Ground** the stage. **Composes** one centre object, 5–14 like forms standing on a ring around it,\nfacing out, an object-label on each. **Focal** the form the narration has reached, close enough to\nread; its neighbours fall away on both sides. **Accent** the edge or top of the newest form.\n**Silence** ~50%. **Fixed** one ring, even spacing, every label facing out. **Free** count, radius,\nwhat stands at the centre. **Density** standard.\n\n### 6 · The Whole Set (closer · move: high and wide · centered)\n\n**Ground** the stage. **Composes** everything the lesson built, seen together from above and far\nenough to hold it all; an optional title-block. **Focal** the full set as one shape on the floor.\n**Accent** the last thing built. **Silence** ~60% — the widest, emptiest frame of the film.\n**Fixed** nothing cropped, nothing new introduced, one accent. **Free** the height and the side\nit is seen from. **Density** low.\n\n## Composition Rules\n\n### Do\n\n- Start every frame on the **one bright floor**; let it run to the fog with nothing behind it.\n- Build every idea as a **form with volume** that stands on the floor and casts a shadow.\n- Draw the **1px ink edge** on every form; keep every surface matte and unpatterned.\n- Light everything from the **one key above-left**; let the shadow fall to the lower right and seat the form.\n- Put **one accent** on the thing the narration is on, and move it when the narration moves.\n- Set words **top left over bare floor**, and frame the forms **clear of them by at least 4cqw**.\n- Put a label on a **face that looks at the camera**, and bring the camera close enough to read it.\n- Leave **at least half the frame as floor**; take up the space with the size of the forms, not their number.\n\n### Don't\n\n- No wall, room, horizon line, backdrop, prop or scenery; no second floor colour.\n- No CSS shadows, fake shadows, glows, gradients, gloss, reflections or textures.\n- No second accent in one moment; no accent on small words; no coloured light.\n- No words on a panel, a card, a scrim or a lower third; no captions; no words over a form.\n- No flat cards laid out as a slide; no icons, illustrations or photographs standing in for a form.\n- Don't let a form overlap another form's label, or the words block; don't crop the subject.\n- Don't shrink a label to fit; move the camera, or shorten the label.\n\n## Aspect-Ratio Behavior\n\n| Treatment            | 16:9                               | 9:16                                | 1:1                             |\n| -------------------- | ---------------------------------- | ----------------------------------- | ------------------------------- |\n| Title Over the Stage | words top left, forms lower right  | words top, forms in the lower half  | words top, forms below          |\n| Assembly             | plate centered, seen from a corner | plate turned end-on, seen from high | plate centered, seen from high  |\n| Row in Depth         | row on the diagonal                | row straight away from the lens     | row on the diagonal, fewer seen |\n| Two Planes           | near left, far right               | near low, far high                  | near left, far right            |\n| Ring                 | the ring's near arc, 3–5 in view   | the near arc, 2–3 in view           | the near arc, 3 in view         |\n| The Whole Set        | high and wide                      | higher, from one end                | high and wide                   |\n\n`pad-x` holds on the short edge. On 9:16 the words take the top fifth and the stage the rest; raise\nthe camera rather than widen the lens. Re-step `title` so it holds one line; never drop below the\n2.29cqw floor.\n\n## Approved Entities\n\nNo real customers, logos, or vendors are defined in the source — render any such mark as a plain\nform with a label. Objects, labels and figures are content; the system supplies the floor, the\nlight, the forms and the four colours.\n\n## Numerals & Claims (hard rule)\n\nNever invent figures, counts, dates or names at frame scale. A number appears on screen only when\nthe script says it; until it does, render the slot as `— figure —` or `{metric}`. A count shown as\nobjects is a claim too: a row of nine forms says nine. Ordinals on a counted row (1, 2, 3…) follow\nthe script's own order.\n\n## Pre-Render Self-Audit\n\n- **Squint** — one form or one plate holds the frame; the subject is clear with the words blurred.\n- **Silence** — at least half the frame is bare floor; nothing is cropped that the shot is about.\n- **Single accent** — one accent form or one accent number per moment; none on small words.\n- **Stage** — one floor colour, no horizon line, no wall, no prop; fog and floor are the same colour.\n- **Depth** — every form has height, an ink edge and a real shadow on the floor; no CSS or drawn shadow anywhere.\n- **Light** — one key, above-left; every shadow falls the same way in every shot.\n- **Type** — one family; 700 and 500 only; words top left, clear of the forms by ≥4cqw; ≥2.29cqw over the stage, labels ≥1.6cqw on screen when named.\n- **Contrast** — measured on the look's own values, re-measured on the brand's: `ink` on `surface` 18.9:1 · `support` on `surface` 7.3:1 · `ink` on `form` 19.8:1 · `support` on `form` 7.6:1 · `accent` on `surface` 3.5:1 and on `form` 3.7:1, which passes for large type only, so the accent sets words at `number` size or larger · `form` on `accent` 3.7:1, so no small label sits on an accent form.\n- **Fabrication** — every number and every count of objects traces to the script, else placeholder.\n\n## Examples\n\nIn a project they sit under `look/examples/`.\n\n- `shot.html` — one shot built to these rules on the stage (`look/stage.md`).\n- `run4/` — a whole film made in this look: HyperFrames benchmark run 4's project as its one author left it, in 22 minutes (`BRIEF.md`, `index.html`, `build.mjs`, `stage.js`, `src/`, `compositions/s1.html` to `s12.html`). Its `stage.js` is the run's own (three.js r149 by CDN); the look's stage for a new film is `look/stage.js`.\n\n## Known Gaps\n\n- **Motion is the stage sheet's.** These rules specify composition. How the stage is built, how forms move, and how the camera is posed are this look's stage sheet (`STAGE.md`); within this look's world, how the camera moves is the director's.\n- **Authored from one film.** The colours, the type sizes and their positions are run 4's own (its brief and its words stylesheet). Chosen here, not given by the run: the `form` and `shadow` roles and the shadow's 34%; square-cut forms with no bevel; label sizes and the \"face that looks at the camera\" rule (the run's labels were small in its wide shots); the 4cqw clearance; the six treatments, which name the run's shot shapes without its objects.\n- **Edges are 1px.** WebGL draws lines one pixel wide, so the ink edge thins in a wide shot. Keep wide shots short and lean on the shadow there.\n- **Written for a light ground.** On a dark brand ground the floor and fog follow `surface`, but white forms on a dark stage are a different look and have not been pressed.\n- **Inter is the run's face and is not one of the faces a render ships.** The brand's face replaces it; where a brand names none, load Inter from the Google Fonts stylesheet at weights 500 and 700, or set the look in the nearest shipped family.\n- **9:16 / 1:1 are guidance**; verify the words' floor and that the forms stay clear of the words per ratio.\n- The stage needs three.js. No external imagery, model or texture is required: every form is built in code.\n",
+  "design_md": null,
+  "origin": "custom"
+}
