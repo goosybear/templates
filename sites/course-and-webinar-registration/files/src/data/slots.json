@@ -1,0 +1,27 @@
+{
+  "class-screen": {
+    "src": "/img/class-screen.svg",
+    "width": 780,
+    "height": 700
+  },
+  "teacher-portrait": {
+    "src": "/img/teacher-portrait.svg",
+    "width": 420,
+    "height": 480
+  },
+  "face-gemma": {
+    "src": "/img/face-gemma.svg",
+    "width": 52,
+    "height": 52
+  },
+  "face-tobias": {
+    "src": "/img/face-tobias.svg",
+    "width": 52,
+    "height": 52
+  },
+  "face-priya": {
+    "src": "/img/face-priya.svg",
+    "width": 52,
+    "height": 52
+  }
+}

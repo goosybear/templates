@@ -1,0 +1,49 @@
+---
+export interface Props {
+  heading?: string;
+  body?: string;
+  endsAt: string;
+  endsAtLabel?: string;
+  expiredText: string;
+}
+
+const { heading, body, endsAt, endsAtLabel, expiredText } = Astro.props;
+// Build-time, UTC, machine value in the attribute. A live counter is client
+// JavaScript and this template ships none; a frozen ticker would be a lie.
+const readable = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "full",
+  timeStyle: "short",
+  timeZone: "UTC",
+}).format(new Date(endsAt));
+---
+
+<section class="block deadline">
+  <div class="shell deadline__inner">
+    <div>
+      {heading && <h2 class="title deadline__title">{heading}</h2>}
+      {body && <p class="deadline__body">{body}</p>}
+    </div>
+    <div class="deadline__panel">
+      {endsAtLabel && <p class="deadline__label">{endsAtLabel}</p>}
+      <time class="deadline__time" datetime={endsAt}>{readable}</time>
+      <p class="deadline__after">{expiredText}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .deadline { background: var(--heading); color: color-mix(in srgb, var(--t-on-ink) 68%, transparent); }
+  .deadline__inner { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 900px) { .deadline__inner { grid-template-columns: 1.1fr 1fr; gap: 4rem; } }
+  .deadline__title { color: var(--t-on-ink); }
+  .deadline__title::after { background: var(--t-primary); }
+  .deadline__body { margin: 1.5rem 0 0; max-width: 42ch; }
+  .deadline__panel { border: 2px solid color-mix(in srgb, var(--t-on-ink) 18%, transparent); border-radius: var(--t-radius); padding: 1.75rem; }
+  .deadline__label { margin: 0; color: var(--t-accent); font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; }
+  .deadline__time {
+    display: block; margin-top: 0.875rem; color: var(--t-on-ink);
+    font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 800;
+    letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  }
+  .deadline__after { margin: 1rem 0 0; font-size: 0.8125rem; }
+</style>

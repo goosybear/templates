@@ -1,0 +1,23 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "title": "Plain Numbers — read your own accounts in six evenings",
+      "description": "A live class for founders and owner-managers who sign off accounts they do not fully understand. Six evenings, forty seats, your own figures on screen.",
+      "ogImageUrl": "https://templates.goosybear.ai/__og/home.png",
+      "markdownPath": "index.md",
+      "sectionKinds": [
+        "hero",
+        "webinar-registration",
+        "bio-credentials",
+        "steps",
+        "bonus-stack",
+        "testimonials",
+        "countdown",
+        "faq",
+        "cta-band",
+        "footer"
+      ]
+    }
+  ]
+}

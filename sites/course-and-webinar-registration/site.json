@@ -1,0 +1,28 @@
+{
+  "format": "goosy.site/1",
+  "category": "course",
+  "tags": [
+    "course",
+    "webinar",
+    "registration",
+    "training",
+    "launch",
+    "coral",
+    "astro"
+  ],
+  "params_schema": {
+    "slots": [
+      "brand",
+      "class-screen",
+      "teacher-portrait",
+      "face-gemma",
+      "face-tobias",
+      "face-priya"
+    ]
+  },
+  "spdx_id": "MIT",
+  "upstream_repo": "https://github.com/themefisher/northendlab-light-astro",
+  "upstream_commit": "bb76664593cab80bd2a7beeee2dcd978e3cbb691",
+  "license_file_path": "vendor/pages-templates/northendlab-course-launch/LICENSE.md",
+  "attribution": "Design vendored from Northendlab Light (https://github.com/themefisher/northendlab-light-astro), MIT © 2023 - Present, Themefisher."
+}

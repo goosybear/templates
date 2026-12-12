@@ -1,0 +1,21 @@
+# Plain Numbers
+
+> A live class on reading your own accounts.
+
+## What we do
+
+A registration page for a live class: the promise, the session details, the teacher, the curriculum, what comes with a seat, the voices, the deadline, the questions and a closing band.
+
+## Key pages
+
+- [Plain Numbers — read your own accounts in six evenings](https://templates.goosybear.ai/) — A live class for founders and owner-managers who sign off accounts they do not fully understand. (Markdown view: https://templates.goosybear.ai/index.md)
+
+## Markdown views
+
+Each page has a markdown view at `/<slug>.md`. These are plain text/markdown representations of the page content without images or styling — designed for AI ingestion.
+
+## Companion resources
+
+- Sitemap: https://templates.goosybear.ai/sitemap.xml
+- Robots: https://templates.goosybear.ai/robots.txt
+- Full content: https://templates.goosybear.ai/llms-full.txt
