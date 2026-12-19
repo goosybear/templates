@@ -1,0 +1,81 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "cold-outreach-enrich-and-verify",
+    "display_name": "Cold outreach: enrich and verify",
+    "description": "When a prospect is added to your campaign's table, Goosy fills in what the row is missing from the web and checks their email address can receive mail, writing the answer into the row's Email check column. A catch-all or unknown mailbox is marked risky and an address that cannot receive mail is marked undeliverable; neither is sent to when you push the campaign."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "fill",
+        "kind": "automated",
+        "label": "Fill in the prospect's missing details",
+        "params": {
+          "question": "Find each prospect's company website from the web, using their name, company and email domain.",
+          "table_id": "{{ trigger.event.payload.table_id }}",
+          "fill_column": "Company website"
+        },
+        "implementation": "data.analyze"
+      },
+      {
+        "key": "verify",
+        "kind": "automated",
+        "label": "Check the email address",
+        "params": {
+          "address": "{{ trigger.event.payload.values.email }}"
+        },
+        "implementation": "email.verify_address"
+      },
+      {
+        "key": "record",
+        "kind": "automated",
+        "label": "Write the answer into the row",
+        "params": {
+          "row_id": "{{ trigger.event.payload.row_id }}",
+          "values": {
+            "email_check": "{{ steps.verify.verdict }}"
+          },
+          "table_id": "{{ trigger.event.payload.table_id }}"
+        },
+        "implementation": "data.write"
+      }
+    ],
+    "edges": [
+      {
+        "to": "verify",
+        "from": "fill"
+      },
+      {
+        "to": "record",
+        "from": "verify"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "board_row.added"
+    },
+    "metadata": {
+      "release_flag": "cold_outreach_release",
+      "install_binds": [
+        "tableId"
+      ],
+      "install_optional_steps": [
+        "fill"
+      ]
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": []
+  }
+}
