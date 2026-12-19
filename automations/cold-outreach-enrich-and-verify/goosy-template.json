@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Cold outreach: enrich and verify",
+  "version": "1.0.0",
+  "description": "When a prospect is added to your campaign's table, Goosy fills in what the row is missing from the web and checks their email address can receive mail, writing the answer into the row's Email check column. A catch-all or unknown mailbox is marked risky and an address that cannot receive mail is marked undeliverable; neither is sent to when you push the campaign.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
