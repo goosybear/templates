@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Cold outreach: handle replies",
+  "version": "1.0.0",
+  "description": "When a prospect replies to your cold email and Goosy sorts it as interested or not now, Goosy answers on the same thread with the reply it drafted, up to 50 a day. Out-of-office, not interested, remove me, bounces and automatic replies get no answer, and complaints, prices and anything Goosy marked as needing you still come to you.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
