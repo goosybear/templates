@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Cold outreach: mailbox health",
+  "version": "1.0.0",
+  "description": "Every morning Goosy checks each sending mailbox on one cold-email account: its warmup score and how many of its emails bounced over the last 7 days. A mailbox bouncing more than 5% or warming below the healthy score is swapped for a warmed spare from the same account on every campaign it sends for. With no spare, Goosy pauses it, tells you, and asks in Reviews whether to price a replacement domain; nothing is ever bought for you. Each check is written to the project's Mailbox health table.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
