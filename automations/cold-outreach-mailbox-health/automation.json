@@ -1,0 +1,206 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "cold-outreach-mailbox-health",
+    "display_name": "Cold outreach: mailbox health",
+    "description": "Every morning Goosy checks each sending mailbox on one cold-email account: its warmup score and how many of its emails bounced over the last 7 days. A mailbox bouncing more than 5% or warming below the healthy score is swapped for a warmed spare from the same account on every campaign it sends for. With no spare, Goosy pauses it, tells you, and asks in Reviews whether to price a replacement domain; nothing is ever bought for you. Each check is written to the project's Mailbox health table."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "check",
+        "kind": "automated",
+        "label": "Check the mailboxes",
+        "params": {
+          "account_id": "{{ install.connectionId }}",
+          "project_id": "{{ install.projectId }}"
+        },
+        "implementation": "cold_outreach.mailbox_health"
+      },
+      {
+        "key": "pick",
+        "kind": "automated",
+        "label": "Pick a warmed spare",
+        "params": {
+          "platform": "{{ steps.check.platform }}",
+          "campaigns": "{{ steps.check.campaigns }}",
+          "mailboxes": "{{ steps.check.mailboxes }}",
+          "checked_at": "{{ steps.check.checked_at }}"
+        },
+        "implementation": "cold_outreach.pick_spare"
+      },
+      {
+        "key": "swap",
+        "kind": "loop",
+        "loop": {
+          "body": {
+            "params": {
+              "project_id": "{{ item.project_id }}",
+              "spare_email": "{{ item.spare_email }}",
+              "failing_email": "{{ item.failing_email }}"
+            },
+            "implementation": "cold_outreach.swap_mailbox"
+          },
+          "items": "{{ steps.pick.swaps }}"
+        },
+        "label": "Swap in the spare on each campaign"
+      },
+      {
+        "key": "pause",
+        "kind": "loop",
+        "loop": {
+          "body": {
+            "params": {
+              "platform": "{{ steps.check.platform }}",
+              "account_id": "{{ install.connectionId }}",
+              "mailbox_email": "{{ item.mailbox_email }}"
+            },
+            "implementation": "cold_outreach.pause_mailbox"
+          },
+          "items": "{{ steps.pick.unspared }}"
+        },
+        "label": "Pause a mailbox with no spare"
+      },
+      {
+        "key": "record",
+        "kind": "automated",
+        "label": "Write the Mailbox health table",
+        "params": {
+          "values": "{{ steps.pick.rows }}",
+          "table_id": "{{ steps.check.table_id }}"
+        },
+        "implementation": "data.append"
+      },
+      {
+        "key": "no_spare",
+        "kind": "branch",
+        "label": "Was a mailbox paused with no spare?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ steps.pick.any_unspared }}",
+              "name": "no_spare"
+            }
+          ]
+        }
+      },
+      {
+        "key": "tell",
+        "kind": "automated",
+        "label": "Tell you which mailbox was paused",
+        "params": {
+          "body": "Goosy paused {{ steps.pick.unspared_names }}: its bounces or warmup failed the health check and no warmed spare on the account could take over. Its campaigns keep sending from their other mailboxes. A replacement domain is waiting in Reviews; nothing is bought unless you order it.",
+          "channel": "in_app",
+          "subject": "A cold-email mailbox was paused"
+        },
+        "implementation": "notify.member"
+      },
+      {
+        "key": "buy",
+        "kind": "ask",
+        "label": "Price a replacement domain?",
+        "params": {
+          "target": {
+            "kind": "member"
+          },
+          "timeout": "P7D",
+          "question": "Goosy paused {{ steps.pick.unspared_names }} with no warmed spare to take over. To price a replacement, reply with the new domain you'd like (for example tryacme.com). Goosy only fetches the price; nothing is bought.",
+          "answerKind": "text"
+        },
+        "implementation": "automation.ask"
+      },
+      {
+        "key": "quote",
+        "kind": "automated",
+        "label": "Get the price, charging nothing",
+        "params": {
+          "domains": [
+            {
+              "domain": "{{ steps.buy.answer }}",
+              "mailboxes": "{{ steps.pick.replacement_mailboxes }}"
+            }
+          ],
+          "service": "google",
+          "platform": "{{ steps.check.platform }}",
+          "account_id": "{{ install.connectionId }}"
+        },
+        "implementation": "cold_outreach.order_quote"
+      },
+      {
+        "key": "priced",
+        "kind": "automated",
+        "label": "Tell you the price",
+        "params": {
+          "body": "{{ steps.buy.answer }} with {{ steps.quote.result.mailboxes }} Google mailboxes costs {{ steps.quote.result.first_charge }} {{ steps.quote.result.currency }} first, then {{ steps.quote.result.per_month }} {{ steps.quote.result.currency }} a month. Nothing was bought. To order it, ask Goosy in chat to order {{ steps.buy.answer }}; you approve the price there first.",
+          "channel": "in_app",
+          "subject": "Your replacement domain's price"
+        },
+        "implementation": "notify.member"
+      }
+    ],
+    "edges": [
+      {
+        "to": "pick",
+        "from": "check"
+      },
+      {
+        "to": "swap",
+        "from": "pick"
+      },
+      {
+        "to": "pause",
+        "from": "swap"
+      },
+      {
+        "to": "record",
+        "from": "pause"
+      },
+      {
+        "to": "no_spare",
+        "from": "record"
+      },
+      {
+        "to": "tell",
+        "from": "no_spare",
+        "output": "no_spare"
+      },
+      {
+        "to": "buy",
+        "from": "tell"
+      },
+      {
+        "to": "quote",
+        "from": "buy"
+      },
+      {
+        "to": "priced",
+        "from": "quote"
+      }
+    ],
+    "trigger_config": {
+      "cron": "0 8 * * *",
+      "kind": "schedule",
+      "timezone": "UTC"
+    },
+    "metadata": {
+      "release_flag": "cold_outreach_release",
+      "install_binds": [
+        "connectionId",
+        "projectId"
+      ]
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": []
+  }
+}
