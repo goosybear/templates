@@ -1,0 +1,66 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "cold-outreach-handle-replies",
+    "display_name": "Cold outreach: handle replies",
+    "description": "When a prospect replies to your cold email and Goosy sorts it as interested or not now, Goosy answers on the same thread with the reply it drafted, up to 50 a day. Out-of-office, not interested, remove me, bounces and automatic replies get no answer, and complaints, prices and anything Goosy marked as needing you still come to you."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "worth_answering",
+        "kind": "branch",
+        "label": "Is it interested or not now?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ trigger.event.payload.category in [\"interested\", \"not_now\"] }}",
+              "name": "answer"
+            }
+          ]
+        }
+      },
+      {
+        "key": "reply",
+        "kind": "automated",
+        "label": "Goosy drafts and sends a reply",
+        "params": {
+          "thread": "{{ trigger.event.payload.thread_id }}",
+          "message": "{{ trigger.event.payload.message_id }}",
+          "maxPerDay": 50
+        },
+        "implementation": "inbox.draft_and_send_reply"
+      }
+    ],
+    "edges": [
+      {
+        "to": "reply",
+        "from": "worth_answering",
+        "output": "answer"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "cold_email.reply_sorted"
+    },
+    "metadata": {
+      "release_flag": "cold_outreach_release",
+      "install_binds": [
+        "campaignId"
+      ]
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": []
+  }
+}
