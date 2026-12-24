@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Publish to Webflow",
+  "version": "1.0.0",
+  "description": "Makes a Webflow collection a place your articles are published to: an article booked to it becomes an item in the collection you name at its time, live or staged as the article says, and an edit you send updates the same item. Connect Webflow in Connections first, then tell Goosy which collection.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
