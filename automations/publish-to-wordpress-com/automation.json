@@ -1,0 +1,152 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "publish-to-wordpress-com",
+    "display_name": "Publish to WordPress.com",
+    "description": "Makes WordPress a place your articles are published to: an article booked to it is posted on your WordPress.com or Jetpack site at its time, and an edit you send updates the same post. Connect WordPress in Connections first, then tell Goosy your site's address."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "settings",
+        "kind": "set",
+        "label": "Your WordPress site",
+        "params": {
+          "site": "example.wordpress.com"
+        }
+      },
+      {
+        "key": "is_update",
+        "kind": "branch",
+        "label": "Is this an edit to a piece it already published?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ has(trigger.event.payload.update) }}",
+              "name": "update"
+            }
+          ]
+        }
+      },
+      {
+        "key": "publish",
+        "kind": "automated",
+        "label": "Post it on WordPress",
+        "params": {
+          "body": {
+            "slug": "{{ has(trigger.event.payload.publish_input.article.slug) ? trigger.event.payload.publish_input.article.slug : '' }}",
+            "title": "{{ trigger.event.payload.publish_input.article.title }}",
+            "status": "{{ trigger.event.payload.publish_input.article.publish ? 'publish' : 'draft' }}",
+            "content": "{{ trigger.event.payload.publish_input.article.bodyHtml }}",
+            "excerpt": "{{ has(trigger.event.payload.publish_input.article.excerpt) ? trigger.event.payload.publish_input.article.excerpt : '' }}"
+          },
+          "actionId": "conn_mod_def::GJ8WW_SF41c::2UIlchnrQjqCWCK2VaWxwA",
+          "platform": "wordpress",
+          "pathParams": {
+            "site": "{{ steps.settings.site }}"
+          }
+        },
+        "implementation": "one.run_action"
+      },
+      {
+        "key": "record_publish",
+        "kind": "automated",
+        "label": "Record the post on the piece",
+        "params": {
+          "status": "{{ trigger.event.payload.publish_input.article.publish ? 'published' : 'scheduled' }}",
+          "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
+          "item_kind": "{{ trigger.event.payload.item_kind }}",
+          "destination": "WordPress",
+          "external_id": "{{ string(steps.publish.data.ID) }}",
+          "external_url": "{{ steps.publish.data.URL }}"
+        },
+        "implementation": "item.record_published"
+      },
+      {
+        "key": "update",
+        "kind": "automated",
+        "label": "Update the post on WordPress",
+        "params": {
+          "body": {
+            "title": "{{ trigger.event.payload.publish_input.article.title }}",
+            "status": "{{ trigger.event.payload.publish_input.article.publish ? 'publish' : 'draft' }}",
+            "content": "{{ trigger.event.payload.publish_input.article.bodyHtml }}",
+            "excerpt": "{{ has(trigger.event.payload.publish_input.article.excerpt) ? trigger.event.payload.publish_input.article.excerpt : '' }}"
+          },
+          "actionId": "conn_mod_def::GJ8WW_Rkdgk::kDL3z2YJRoSwWmGXMVaJgg",
+          "platform": "wordpress",
+          "pathParams": {
+            "site": "{{ steps.settings.site }}",
+            "postId": "{{ trigger.event.payload.update.external_id }}"
+          }
+        },
+        "implementation": "one.run_action"
+      },
+      {
+        "key": "record_update",
+        "kind": "automated",
+        "label": "Record the update on the piece",
+        "params": {
+          "status": "{{ trigger.event.payload.publish_input.article.publish ? 'published' : 'scheduled' }}",
+          "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
+          "item_kind": "{{ trigger.event.payload.item_kind }}",
+          "destination": "WordPress",
+          "external_id": "{{ trigger.event.payload.update.external_id }}",
+          "external_url": "{{ steps.update.data.URL }}"
+        },
+        "implementation": "item.record_published"
+      }
+    ],
+    "edges": [
+      {
+        "to": "is_update",
+        "from": "settings"
+      },
+      {
+        "to": "publish",
+        "from": "is_update",
+        "output": "else"
+      },
+      {
+        "to": "record_publish",
+        "from": "publish"
+      },
+      {
+        "to": "update",
+        "from": "is_update",
+        "output": "update"
+      },
+      {
+        "to": "record_update",
+        "from": "update"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "piece.ready",
+      "destination": {
+        "name": "WordPress",
+        "publishes": [
+          "articles"
+        ]
+      }
+    },
+    "metadata": {
+      "template_key": "publish-to-wordpress"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}

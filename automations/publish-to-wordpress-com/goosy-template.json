@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Publish to WordPress.com",
+  "version": "1.0.0",
+  "description": "Makes WordPress a place your articles are published to: an article booked to it is posted on your WordPress.com or Jetpack site at its time, and an edit you send updates the same post. Connect WordPress in Connections first, then tell Goosy your site's address.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
