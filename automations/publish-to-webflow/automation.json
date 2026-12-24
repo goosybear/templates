@@ -1,0 +1,246 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "publish-to-webflow",
+    "display_name": "Publish to Webflow",
+    "description": "Makes a Webflow collection a place your articles are published to: an article booked to it becomes an item in the collection you name at its time, live or staged as the article says, and an edit you send updates the same item. Connect Webflow in Connections first, then tell Goosy which collection."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "settings",
+        "kind": "set",
+        "label": "Your Webflow collection",
+        "params": {
+          "collection_id": "your-collection-id"
+        }
+      },
+      {
+        "key": "route",
+        "kind": "branch",
+        "label": "New or an edit, live or staged?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ has(trigger.event.payload.update) && trigger.event.payload.publish_input.article.publish }}",
+              "name": "update_live"
+            },
+            {
+              "if": "{{ has(trigger.event.payload.update) }}",
+              "name": "update_staged"
+            },
+            {
+              "if": "{{ trigger.event.payload.publish_input.article.publish }}",
+              "name": "new_live"
+            }
+          ]
+        }
+      },
+      {
+        "key": "new_live",
+        "kind": "automated",
+        "label": "Add it to the collection, live",
+        "params": {
+          "body": {
+            "isDraft": false,
+            "fieldData": {
+              "name": "{{ trigger.event.payload.publish_input.article.title }}",
+              "slug": "{{ has(trigger.event.payload.publish_input.article.slug) ? trigger.event.payload.publish_input.article.slug : join(extract(lower(trigger.event.payload.publish_input.article.title), '[a-z0-9]+'), '-') }}",
+              "post-body": "{{ trigger.event.payload.publish_input.article.bodyHtml }}",
+              "post-summary": "{{ has(trigger.event.payload.publish_input.article.excerpt) ? trigger.event.payload.publish_input.article.excerpt : '' }}"
+            },
+            "isArchived": false
+          },
+          "actionId": "conn_mod_def::GJ8UJe-MdgA::TkY9z5iASD2M1Ll-CmSCZg",
+          "platform": "webflow",
+          "pathParams": {
+            "collectionId": "{{ steps.settings.collection_id }}"
+          }
+        },
+        "implementation": "one.run_action"
+      },
+      {
+        "key": "record_new_live",
+        "kind": "automated",
+        "label": "Record the item on the piece",
+        "params": {
+          "status": "published",
+          "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
+          "item_kind": "{{ trigger.event.payload.item_kind }}",
+          "destination": "Webflow",
+          "external_id": "{{ steps.new_live.data.id }}"
+        },
+        "implementation": "item.record_published"
+      },
+      {
+        "key": "new_staged",
+        "kind": "automated",
+        "label": "Add it to the collection, staged",
+        "params": {
+          "body": {
+            "isDraft": true,
+            "fieldData": {
+              "name": "{{ trigger.event.payload.publish_input.article.title }}",
+              "slug": "{{ has(trigger.event.payload.publish_input.article.slug) ? trigger.event.payload.publish_input.article.slug : join(extract(lower(trigger.event.payload.publish_input.article.title), '[a-z0-9]+'), '-') }}",
+              "post-body": "{{ trigger.event.payload.publish_input.article.bodyHtml }}",
+              "post-summary": "{{ has(trigger.event.payload.publish_input.article.excerpt) ? trigger.event.payload.publish_input.article.excerpt : '' }}"
+            },
+            "isArchived": false
+          },
+          "actionId": "conn_mod_def::GJ8UJfe5e6c::d9O4EKP7TdqfuvHaL7FmmA",
+          "platform": "webflow",
+          "pathParams": {
+            "collectionId": "{{ steps.settings.collection_id }}"
+          }
+        },
+        "implementation": "one.run_action"
+      },
+      {
+        "key": "record_new_staged",
+        "kind": "automated",
+        "label": "Record the item on the piece",
+        "params": {
+          "status": "scheduled",
+          "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
+          "item_kind": "{{ trigger.event.payload.item_kind }}",
+          "destination": "Webflow",
+          "external_id": "{{ steps.new_staged.data.id }}"
+        },
+        "implementation": "item.record_published"
+      },
+      {
+        "key": "update_live",
+        "kind": "automated",
+        "label": "Update the live item",
+        "params": {
+          "body": {
+            "isDraft": false,
+            "fieldData": "{{ omit({'name': trigger.event.payload.publish_input.article.title, 'slug': has(trigger.event.payload.publish_input.article.slug) ? trigger.event.payload.publish_input.article.slug : '', 'post-body': trigger.event.payload.publish_input.article.bodyHtml, 'post-summary': has(trigger.event.payload.publish_input.article.excerpt) ? trigger.event.payload.publish_input.article.excerpt : ''}, has(trigger.event.payload.publish_input.article.slug) ? [] : ['slug']) }}",
+            "isArchived": false
+          },
+          "actionId": "conn_mod_def::GJ8UJ4Mmaw4::HbBaHUzAQra8koy2_IGH2w",
+          "platform": "webflow",
+          "pathParams": {
+            "itemId": "{{ trigger.event.payload.update.external_id }}",
+            "collectionId": "{{ steps.settings.collection_id }}"
+          }
+        },
+        "implementation": "one.run_action"
+      },
+      {
+        "key": "record_update_live",
+        "kind": "automated",
+        "label": "Record the update on the piece",
+        "params": {
+          "status": "published",
+          "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
+          "item_kind": "{{ trigger.event.payload.item_kind }}",
+          "destination": "Webflow",
+          "external_id": "{{ trigger.event.payload.update.external_id }}"
+        },
+        "implementation": "item.record_published"
+      },
+      {
+        "key": "update_staged",
+        "kind": "automated",
+        "label": "Update the staged item",
+        "params": {
+          "body": {
+            "isDraft": true,
+            "fieldData": "{{ omit({'name': trigger.event.payload.publish_input.article.title, 'slug': has(trigger.event.payload.publish_input.article.slug) ? trigger.event.payload.publish_input.article.slug : '', 'post-body': trigger.event.payload.publish_input.article.bodyHtml, 'post-summary': has(trigger.event.payload.publish_input.article.excerpt) ? trigger.event.payload.publish_input.article.excerpt : ''}, has(trigger.event.payload.publish_input.article.slug) ? [] : ['slug']) }}",
+            "isArchived": false
+          },
+          "actionId": "conn_mod_def::GJ8UJvcYJXY::tbG3JQWmTPq0ZaAPf-QfmA",
+          "platform": "webflow",
+          "pathParams": {
+            "itemId": "{{ trigger.event.payload.update.external_id }}",
+            "collectionId": "{{ steps.settings.collection_id }}"
+          }
+        },
+        "implementation": "one.run_action"
+      },
+      {
+        "key": "record_update_staged",
+        "kind": "automated",
+        "label": "Record the update on the piece",
+        "params": {
+          "status": "scheduled",
+          "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
+          "item_kind": "{{ trigger.event.payload.item_kind }}",
+          "destination": "Webflow",
+          "external_id": "{{ trigger.event.payload.update.external_id }}"
+        },
+        "implementation": "item.record_published"
+      }
+    ],
+    "edges": [
+      {
+        "to": "route",
+        "from": "settings"
+      },
+      {
+        "to": "update_live",
+        "from": "route",
+        "output": "update_live"
+      },
+      {
+        "to": "record_update_live",
+        "from": "update_live"
+      },
+      {
+        "to": "update_staged",
+        "from": "route",
+        "output": "update_staged"
+      },
+      {
+        "to": "record_update_staged",
+        "from": "update_staged"
+      },
+      {
+        "to": "new_live",
+        "from": "route",
+        "output": "new_live"
+      },
+      {
+        "to": "record_new_live",
+        "from": "new_live"
+      },
+      {
+        "to": "new_staged",
+        "from": "route",
+        "output": "else"
+      },
+      {
+        "to": "record_new_staged",
+        "from": "new_staged"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "piece.ready",
+      "destination": {
+        "name": "Webflow",
+        "publishes": [
+          "articles"
+        ]
+      }
+    },
+    "metadata": {
+      "template_key": "publish-to-webflow"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
