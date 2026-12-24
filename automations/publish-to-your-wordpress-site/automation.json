@@ -1,0 +1,174 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "publish-to-your-wordpress-site",
+    "display_name": "Publish to your WordPress site",
+    "description": "Makes your own WordPress site a place your articles are published to, through its REST API: an article booked to it is posted at its time, and an edit you send updates the same post. Add your site in Connections first (Custom, Connect an API) with a WordPress application password."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "is_update",
+        "kind": "branch",
+        "label": "Is this an edit to a piece it already published?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ has(trigger.event.payload.update) }}",
+              "name": "update"
+            }
+          ]
+        }
+      },
+      {
+        "key": "publish",
+        "kind": "automated",
+        "label": "Post it on your site",
+        "params": {
+          "auth": {
+            "connectionId": "{{ install.callConnectionId }}"
+          },
+          "body": {
+            "slug": "{{ has(trigger.event.payload.publish_input.article.slug) ? trigger.event.payload.publish_input.article.slug : '' }}",
+            "title": "{{ trigger.event.payload.publish_input.article.title }}",
+            "status": "{{ trigger.event.payload.publish_input.article.publish ? 'publish' : 'draft' }}",
+            "content": "{{ trigger.event.payload.publish_input.article.bodyHtml }}",
+            "excerpt": "{{ has(trigger.event.payload.publish_input.article.excerpt) ? trigger.event.payload.publish_input.article.excerpt : '' }}"
+          },
+          "host": "{{ install.callHost }}",
+          "path": "/wp-json/wp/v2/posts",
+          "method": "POST",
+          "responseSchema": {
+            "type": "object",
+            "required": [
+              "id",
+              "link"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "link": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "implementation": "automation.call"
+      },
+      {
+        "key": "record_publish",
+        "kind": "automated",
+        "label": "Record the post on the piece",
+        "params": {
+          "status": "{{ trigger.event.payload.publish_input.article.publish ? 'published' : 'scheduled' }}",
+          "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
+          "item_kind": "{{ trigger.event.payload.item_kind }}",
+          "destination": "WordPress",
+          "external_id": "{{ string(steps.publish.data.id) }}",
+          "external_url": "{{ steps.publish.data.link }}"
+        },
+        "implementation": "item.record_published"
+      },
+      {
+        "key": "update",
+        "kind": "automated",
+        "label": "Update the post on your site",
+        "params": {
+          "auth": {
+            "connectionId": "{{ install.callConnectionId }}"
+          },
+          "body": {
+            "title": "{{ trigger.event.payload.publish_input.article.title }}",
+            "status": "{{ trigger.event.payload.publish_input.article.publish ? 'publish' : 'draft' }}",
+            "content": "{{ trigger.event.payload.publish_input.article.bodyHtml }}",
+            "excerpt": "{{ has(trigger.event.payload.publish_input.article.excerpt) ? trigger.event.payload.publish_input.article.excerpt : '' }}"
+          },
+          "host": "{{ install.callHost }}",
+          "path": "/wp-json/wp/v2/posts/{{ trigger.event.payload.update.external_id }}",
+          "method": "POST",
+          "responseSchema": {
+            "type": "object",
+            "required": [
+              "id",
+              "link"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "link": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "implementation": "automation.call"
+      },
+      {
+        "key": "record_update",
+        "kind": "automated",
+        "label": "Record the update on the piece",
+        "params": {
+          "status": "{{ trigger.event.payload.publish_input.article.publish ? 'published' : 'scheduled' }}",
+          "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
+          "item_kind": "{{ trigger.event.payload.item_kind }}",
+          "destination": "WordPress",
+          "external_id": "{{ trigger.event.payload.update.external_id }}",
+          "external_url": "{{ steps.update.data.link }}"
+        },
+        "implementation": "item.record_published"
+      }
+    ],
+    "edges": [
+      {
+        "to": "publish",
+        "from": "is_update",
+        "output": "else"
+      },
+      {
+        "to": "record_publish",
+        "from": "publish"
+      },
+      {
+        "to": "update",
+        "from": "is_update",
+        "output": "update"
+      },
+      {
+        "to": "record_update",
+        "from": "update"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "piece.ready",
+      "destination": {
+        "name": "WordPress",
+        "publishes": [
+          "articles"
+        ]
+      }
+    },
+    "metadata": {
+      "template_key": "publish-to-self-hosted-wordpress",
+      "install_binds": [
+        "callConnectionId"
+      ]
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
