@@ -1,0 +1,124 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "email-articles-as-a-newsletter",
+    "display_name": "Email articles as a newsletter",
+    "description": "Makes your email list a place your articles are published to: an article booked to it becomes a newsletter email to the people you name, waiting for your OK before it sends. An edit is never re-sent."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "settings",
+        "kind": "set",
+        "label": "Who gets the newsletter",
+        "params": {
+          "audience_tags": [
+            "newsletter"
+          ]
+        }
+      },
+      {
+        "key": "is_update",
+        "kind": "branch",
+        "label": "Is this an edit to a piece it already published?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ has(trigger.event.payload.update) }}",
+              "name": "update"
+            }
+          ]
+        }
+      },
+      {
+        "key": "start",
+        "kind": "automated",
+        "label": "Start the newsletter email",
+        "params": {
+          "name": "{{ trigger.event.payload.publish_input.article.title }}",
+          "start": {
+            "when": "now"
+          },
+          "audience": {
+            "tags": "{{ steps.settings.audience_tags }}"
+          },
+          "first_message": "email"
+        },
+        "implementation": "email_text.start_flow"
+      },
+      {
+        "key": "write",
+        "kind": "automated",
+        "label": "Put the article in the email",
+        "params": {
+          "brief": "The article itself, sent as this newsletter's email.",
+          "channel": "email",
+          "flow_id": "{{ steps.start.flow_id }}",
+          "member_body": "{{ trigger.event.payload.publish_input.article.bodyHtml }}",
+          "member_subject": "{{ trigger.event.payload.publish_input.article.title }}",
+          "polish_member_copy": false
+        },
+        "implementation": "email_message.write"
+      },
+      {
+        "key": "record",
+        "kind": "automated",
+        "label": "Record the newsletter on the piece",
+        "params": {
+          "status": "scheduled",
+          "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
+          "item_kind": "{{ trigger.event.payload.item_kind }}",
+          "destination": "Newsletter",
+          "external_id": "{{ steps.start.flow_id }}"
+        },
+        "implementation": "item.record_published"
+      }
+    ],
+    "edges": [
+      {
+        "to": "is_update",
+        "from": "settings"
+      },
+      {
+        "to": "start",
+        "from": "is_update",
+        "output": "else"
+      },
+      {
+        "to": "write",
+        "from": "start"
+      },
+      {
+        "to": "record",
+        "from": "write"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "piece.ready",
+      "destination": {
+        "name": "Newsletter",
+        "publishes": [
+          "articles"
+        ]
+      }
+    },
+    "metadata": {
+      "template_key": "email-articles-as-newsletter"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
