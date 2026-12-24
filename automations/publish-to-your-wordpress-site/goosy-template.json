@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Publish to your WordPress site",
+  "version": "1.0.0",
+  "description": "Makes your own WordPress site a place your articles are published to, through its REST API: an article booked to it is posted at its time, and an edit you send updates the same post. Add your site in Connections first (Custom, Connect an API) with a WordPress application password.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
