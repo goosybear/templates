@@ -1,0 +1,165 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "skool-save-a-failed-card",
+    "display_name": "Skool: save a failed card",
+    "description": "When a member's card is declined for your Skool group, Goosy tells them in a Skool DM so they can update it before they lose access, and texts instead when a DM cannot reach them and they agreed to texts. While the card still fails, an email follows on day 2 and a last text on day 5: 3 messages over 5 days. Every DM waits for your yes in Reviews. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "dm",
+        "kind": "automated",
+        "label": "DM them",
+        "params": {
+          "body": "Heads up: your last payment for the community didn't go through. You can update your card in your Skool settings under Billing, and you'll keep your access. Reply here if anything looks wrong."
+        },
+        "implementation": "skool.dm_send"
+      },
+      {
+        "key": "dm_missed",
+        "kind": "branch",
+        "label": "Did the DM not go?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ !steps.dm.ok && steps.dm.refusalCode != \"crm_action.send_refused_no_consent\" }}",
+              "name": "text"
+            }
+          ]
+        }
+      },
+      {
+        "key": "text",
+        "kind": "automated",
+        "label": "Text them",
+        "params": {
+          "body": "Heads up: your last community payment didn't go through. Update your card in your Skool settings under Billing to keep your access."
+        },
+        "implementation": "sms.send"
+      },
+      {
+        "key": "wait_day_2",
+        "kind": "wait",
+        "label": "Wait 2 days",
+        "params": {
+          "for": "P2D"
+        }
+      },
+      {
+        "key": "still_failing_day_2",
+        "kind": "branch",
+        "label": "Is their card still failing?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ has(contact.skool_payment_failed) && contact.skool_payment_failed == true }}",
+              "name": "go"
+            }
+          ]
+        }
+      },
+      {
+        "key": "email_fix_card",
+        "kind": "automated",
+        "label": "Email: the fix-your-card link",
+        "sketch": true,
+        "description": "Day 2. Their payment still has not gone through: where to update the card in Skool under Billing, and that they keep their access once it does."
+      },
+      {
+        "key": "wait_day_5",
+        "kind": "wait",
+        "label": "Wait 3 more days",
+        "params": {
+          "for": "P3D"
+        }
+      },
+      {
+        "key": "still_failing_day_5",
+        "kind": "branch",
+        "label": "Is their card still failing?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ has(contact.skool_payment_failed) && contact.skool_payment_failed == true }}",
+              "name": "go"
+            }
+          ]
+        }
+      },
+      {
+        "key": "text_last_reminder",
+        "kind": "automated",
+        "label": "Text a last reminder",
+        "params": {
+          "body": "Last reminder: your community payment still hasn't gone through, and Skool removes members whose card keeps failing. Update it in your Skool settings under Billing to stay in."
+        },
+        "implementation": "sms.send"
+      }
+    ],
+    "edges": [
+      {
+        "to": "dm_missed",
+        "from": "dm"
+      },
+      {
+        "to": "text",
+        "from": "dm_missed",
+        "output": "text"
+      },
+      {
+        "to": "wait_day_2",
+        "from": "dm_missed",
+        "output": "else"
+      },
+      {
+        "to": "wait_day_2",
+        "from": "text"
+      },
+      {
+        "to": "still_failing_day_2",
+        "from": "wait_day_2"
+      },
+      {
+        "to": "email_fix_card",
+        "from": "still_failing_day_2",
+        "output": "go"
+      },
+      {
+        "to": "wait_day_5",
+        "from": "email_fix_card"
+      },
+      {
+        "to": "still_failing_day_5",
+        "from": "wait_day_5"
+      },
+      {
+        "to": "text_last_reminder",
+        "from": "still_failing_day_5",
+        "output": "go"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "membership.payment_failed"
+    },
+    "metadata": {
+      "release_flag": "skool_connector_release",
+      "template_key": "skool-failed-card-save"
+    },
+    "template_parameters": null,
+    "review_gated": true
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
