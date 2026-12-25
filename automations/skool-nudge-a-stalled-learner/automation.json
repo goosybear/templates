@@ -1,0 +1,118 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "skool-nudge-a-stalled-learner",
+    "display_name": "Skool: nudge a stalled learner",
+    "description": "When a member has finished no lesson for two weeks after their last module, Goosy nudges them in a Skool DM to pick the course back up, and texts instead when a DM cannot reach a member who agreed to texts; at most once every two weeks. Every DM waits for your yes in Reviews. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "wait",
+        "kind": "wait",
+        "label": "Wait two weeks",
+        "params": {
+          "for": "P14D"
+        }
+      },
+      {
+        "key": "still",
+        "kind": "branch",
+        "label": "Have they finished no lesson since?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ has(contact.skool_last_lesson_at) && contact.skool_last_lesson_at != null && dateAdd(contact.skool_last_lesson_at, \"P13D\") <= now() }}",
+              "name": "go"
+            }
+          ]
+        }
+      },
+      {
+        "key": "dm",
+        "kind": "automated",
+        "label": "DM them",
+        "params": {
+          "body": "It's been a couple of weeks since your last lesson. Your next module is waiting right where you left off, and one short lesson today keeps the momentum going. Reply here if you're stuck on anything.",
+          "caps": [
+            {
+              "max": 1,
+              "windowHours": 336
+            }
+          ]
+        },
+        "implementation": "skool.dm_send"
+      },
+      {
+        "key": "dm_missed",
+        "kind": "branch",
+        "label": "Did the DM not go?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ !steps.dm.ok && steps.dm.refusalCode != \"crm_action.send_refused_no_consent\" }}",
+              "name": "text"
+            }
+          ]
+        }
+      },
+      {
+        "key": "text",
+        "kind": "automated",
+        "label": "Text them",
+        "params": {
+          "body": "It's been two weeks since your last lesson. Your next module is waiting where you left off. Reply if you're stuck.",
+          "caps": [
+            {
+              "max": 1,
+              "windowHours": 336
+            }
+          ]
+        },
+        "implementation": "sms.send"
+      }
+    ],
+    "edges": [
+      {
+        "to": "still",
+        "from": "wait"
+      },
+      {
+        "to": "dm",
+        "from": "still",
+        "output": "go"
+      },
+      {
+        "to": "dm_missed",
+        "from": "dm"
+      },
+      {
+        "to": "text",
+        "from": "dm_missed",
+        "output": "text"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "course.module_finished"
+    },
+    "metadata": {
+      "release_flag": "skool_connector_release",
+      "template_key": "skool-stalled-learner-nudge"
+    },
+    "template_parameters": null,
+    "review_gated": true
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
