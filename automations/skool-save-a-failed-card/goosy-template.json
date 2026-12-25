@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Skool: save a failed card",
+  "version": "1.0.0",
+  "description": "When a member's card is declined for your Skool group, Goosy tells them in a Skool DM so they can update it before they lose access, and texts instead when a DM cannot reach them and they agreed to texts. While the card still fails, an email follows on day 2 and a last text on day 5: 3 messages over 5 days. Every DM waits for your yes in Reviews. Created switched off.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
