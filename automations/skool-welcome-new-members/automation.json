@@ -1,0 +1,235 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "skool-welcome-new-members",
+    "display_name": "Skool: welcome new members",
+    "description": "When someone joins your Skool group, Goosy welcomes them in a Skool DM, speaking to what they answered to your second join question when they did, and texts the welcome instead when a DM cannot reach them and they agreed to texts. Two emails follow on day 2 and day 7 while they are still a member: 3 messages over 7 days. Every DM waits for your yes in Reviews. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "answered",
+        "kind": "branch",
+        "label": "Did they answer the second join question?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ has(contact.skool_join_q2) && contact.skool_join_q2 != null && contact.skool_join_q2 != \"\" }}",
+              "name": "dm_answered"
+            }
+          ]
+        }
+      },
+      {
+        "key": "dm_answered",
+        "kind": "automated",
+        "label": "DM a welcome that answers what they told you",
+        "params": {
+          "body": "Welcome in! You told us: \"{{ contact.skool_join_q2 }}\". Start with the Start Here post and say hello in the community. Reply here any time, I read every message."
+        },
+        "implementation": "skool.dm_send"
+      },
+      {
+        "key": "answered_dm_missed",
+        "kind": "branch",
+        "label": "Did the DM not go?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ !steps.dm_answered.ok && steps.dm_answered.refusalCode != \"crm_action.send_refused_no_consent\" }}",
+              "name": "text"
+            }
+          ]
+        }
+      },
+      {
+        "key": "text_answered",
+        "kind": "automated",
+        "label": "Text the same welcome",
+        "params": {
+          "body": "Welcome to the community! You told us: \"{{ contact.skool_join_q2 }}\". Start with the Start Here post, and reply here any time."
+        },
+        "implementation": "sms.send"
+      },
+      {
+        "key": "dm_general",
+        "kind": "automated",
+        "label": "DM a welcome",
+        "params": {
+          "body": "Welcome in! Start with the Start Here post and say hello in the community. What brought you here? Reply here any time, I read every message."
+        },
+        "implementation": "skool.dm_send"
+      },
+      {
+        "key": "general_dm_missed",
+        "kind": "branch",
+        "label": "Did the DM not go?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ !steps.dm_general.ok && steps.dm_general.refusalCode != \"crm_action.send_refused_no_consent\" }}",
+              "name": "text"
+            }
+          ]
+        }
+      },
+      {
+        "key": "text_general",
+        "kind": "automated",
+        "label": "Text the same welcome",
+        "params": {
+          "body": "Welcome to the community! Start with the Start Here post. What brought you here? Reply any time."
+        },
+        "implementation": "sms.send"
+      },
+      {
+        "key": "wait_day_2",
+        "kind": "wait",
+        "label": "Wait 2 days",
+        "params": {
+          "for": "P2D"
+        }
+      },
+      {
+        "key": "still_member_day_2",
+        "kind": "branch",
+        "label": "Are they still a member?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ (!has(contact.skool_left_at) || contact.skool_left_at == null) && !(has(contact.skool_churned) && contact.skool_churned == true) }}",
+              "name": "go"
+            }
+          ]
+        }
+      },
+      {
+        "key": "email_first_week",
+        "kind": "automated",
+        "label": "Email: their first week",
+        "sketch": true,
+        "description": "Day 2. What to do this week: the one classroom and lesson to start with, from what they answered to the second join question, and this week's live call."
+      },
+      {
+        "key": "wait_day_7",
+        "kind": "wait",
+        "label": "Wait 5 more days",
+        "params": {
+          "for": "P5D"
+        }
+      },
+      {
+        "key": "still_member_day_7",
+        "kind": "branch",
+        "label": "Are they still a member?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ (!has(contact.skool_left_at) || contact.skool_left_at == null) && !(has(contact.skool_churned) && contact.skool_churned == true) }}",
+              "name": "go"
+            }
+          ]
+        }
+      },
+      {
+        "key": "email_one_week_in",
+        "kind": "automated",
+        "label": "Email: one week in",
+        "sketch": true,
+        "description": "Day 7. One week in: ask how it is going, name one win members like them get in their first month, and invite them to the next live call."
+      }
+    ],
+    "edges": [
+      {
+        "to": "dm_answered",
+        "from": "answered",
+        "output": "dm_answered"
+      },
+      {
+        "to": "dm_general",
+        "from": "answered",
+        "output": "else"
+      },
+      {
+        "to": "answered_dm_missed",
+        "from": "dm_answered"
+      },
+      {
+        "to": "text_answered",
+        "from": "answered_dm_missed",
+        "output": "text"
+      },
+      {
+        "to": "general_dm_missed",
+        "from": "dm_general"
+      },
+      {
+        "to": "text_general",
+        "from": "general_dm_missed",
+        "output": "text"
+      },
+      {
+        "to": "wait_day_2",
+        "from": "answered_dm_missed",
+        "output": "else"
+      },
+      {
+        "to": "wait_day_2",
+        "from": "text_answered"
+      },
+      {
+        "to": "wait_day_2",
+        "from": "general_dm_missed",
+        "output": "else"
+      },
+      {
+        "to": "wait_day_2",
+        "from": "text_general"
+      },
+      {
+        "to": "still_member_day_2",
+        "from": "wait_day_2"
+      },
+      {
+        "to": "email_first_week",
+        "from": "still_member_day_2",
+        "output": "go"
+      },
+      {
+        "to": "wait_day_7",
+        "from": "email_first_week"
+      },
+      {
+        "to": "still_member_day_7",
+        "from": "wait_day_7"
+      },
+      {
+        "to": "email_one_week_in",
+        "from": "still_member_day_7",
+        "output": "go"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "membership.joined"
+    },
+    "metadata": {
+      "release_flag": "skool_connector_release",
+      "template_key": "skool-welcome-new-members"
+    },
+    "template_parameters": null,
+    "review_gated": true
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
