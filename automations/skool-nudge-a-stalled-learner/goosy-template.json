@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Skool: nudge a stalled learner",
+  "version": "1.0.0",
+  "description": "When a member has finished no lesson for two weeks after their last module, Goosy nudges them in a Skool DM to pick the course back up, and texts instead when a DM cannot reach a member who agreed to texts; at most once every two weeks. Every DM waits for your yes in Reviews. Created switched off.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
