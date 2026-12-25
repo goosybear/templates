@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Skool: 30-day check-in",
+  "version": "1.0.0",
+  "description": "Thirty days after someone joins your Skool group, Goosy checks in with them in a Skool DM, and texts instead when a DM cannot reach a member who agreed to texts. Someone who has left is not contacted. Every DM waits for your yes in Reviews. Created switched off.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
