@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Skool: welcome new members",
+  "version": "1.0.0",
+  "description": "When someone joins your Skool group, Goosy welcomes them in a Skool DM, speaking to what they answered to your second join question when they did, and texts the welcome instead when a DM cannot reach them and they agreed to texts. Two emails follow on day 2 and day 7 while they are still a member: 3 messages over 7 days. Every DM waits for your yes in Reviews. Created switched off.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
