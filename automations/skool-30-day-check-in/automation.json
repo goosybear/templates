@@ -1,0 +1,88 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "skool-30-day-check-in",
+    "display_name": "Skool: 30-day check-in",
+    "description": "Thirty days after someone joins your Skool group, Goosy checks in with them in a Skool DM, and texts instead when a DM cannot reach a member who agreed to texts. Someone who has left is not contacted. Every DM waits for your yes in Reviews. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "wait",
+        "kind": "wait",
+        "label": "Wait 30 days",
+        "params": {
+          "for": "P30D"
+        }
+      },
+      {
+        "key": "dm",
+        "kind": "automated",
+        "label": "DM them",
+        "params": {
+          "body": "You've been with us a month! How is it going so far? Is there anything you came for that you haven't found yet? Reply here and I'll point you to it."
+        },
+        "implementation": "skool.dm_send"
+      },
+      {
+        "key": "dm_missed",
+        "kind": "branch",
+        "label": "Did the DM not go?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ !steps.dm.ok && steps.dm.refusalCode != \"crm_action.send_refused_no_consent\" }}",
+              "name": "text"
+            }
+          ]
+        }
+      },
+      {
+        "key": "text",
+        "kind": "automated",
+        "label": "Text them",
+        "params": {
+          "body": "You've been in the community a month! How is it going? Reply and tell me what you'd like more of."
+        },
+        "implementation": "sms.send"
+      }
+    ],
+    "edges": [
+      {
+        "to": "dm",
+        "from": "wait"
+      },
+      {
+        "to": "dm_missed",
+        "from": "dm"
+      },
+      {
+        "to": "text",
+        "from": "dm_missed",
+        "output": "text"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "membership.joined"
+    },
+    "metadata": {
+      "release_flag": "skool_connector_release",
+      "template_key": "skool-30-day-check-in"
+    },
+    "template_parameters": null,
+    "review_gated": true
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
