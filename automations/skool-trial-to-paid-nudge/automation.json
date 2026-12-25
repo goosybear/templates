@@ -1,0 +1,117 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "skool-trial-to-paid-nudge",
+    "display_name": "Skool: trial-to-paid nudge",
+    "description": "Two days before a member's free trial of your Skool group ends, Goosy emails them what staying on unlocks, and texts the day before it ends if they agreed to texts: 2 messages over 2 days, each only while they are still on the trial. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "wait_to_trial_end",
+        "kind": "wait",
+        "label": "Wait until 2 days before the trial ends",
+        "params": {
+          "until": "{{ has(contact.skool_trial_ends_at) && contact.skool_trial_ends_at != null ? dateAdd(contact.skool_trial_ends_at, \"-P2D\") : dateAdd(now(), \"P5D\") }}"
+        },
+        "description": "Two days before the trial's end date; five days after it started when Skool gave no end date."
+      },
+      {
+        "key": "still_trialing",
+        "kind": "branch",
+        "label": "Are they still on the trial?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ has(contact.skool_trialing) && contact.skool_trialing == true }}",
+              "name": "go"
+            }
+          ]
+        }
+      },
+      {
+        "key": "email_what_it_unlocks",
+        "kind": "automated",
+        "label": "Email: what staying on unlocks",
+        "sketch": true,
+        "description": "Two days before the trial ends: what the paid tier unlocks that they have used or not tried yet, and that staying on needs nothing from them."
+      },
+      {
+        "key": "wait_one_day",
+        "kind": "wait",
+        "label": "Wait 1 day",
+        "params": {
+          "for": "P1D"
+        }
+      },
+      {
+        "key": "still_trialing_tomorrow",
+        "kind": "branch",
+        "label": "Are they still on the trial?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ has(contact.skool_trialing) && contact.skool_trialing == true }}",
+              "name": "go"
+            }
+          ]
+        }
+      },
+      {
+        "key": "text_last_day",
+        "kind": "automated",
+        "label": "Text the day before it ends",
+        "params": {
+          "body": "Your community trial ends tomorrow. Staying on needs nothing from you. If something hasn't clicked, reply and tell me before it ends."
+        },
+        "implementation": "sms.send"
+      }
+    ],
+    "edges": [
+      {
+        "to": "still_trialing",
+        "from": "wait_to_trial_end"
+      },
+      {
+        "to": "email_what_it_unlocks",
+        "from": "still_trialing",
+        "output": "go"
+      },
+      {
+        "to": "wait_one_day",
+        "from": "email_what_it_unlocks"
+      },
+      {
+        "to": "still_trialing_tomorrow",
+        "from": "wait_one_day"
+      },
+      {
+        "to": "text_last_day",
+        "from": "still_trialing_tomorrow",
+        "output": "go"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "membership.trial_started"
+    },
+    "metadata": {
+      "release_flag": "skool_connector_release",
+      "template_key": "skool-trial-to-paid-nudge"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}

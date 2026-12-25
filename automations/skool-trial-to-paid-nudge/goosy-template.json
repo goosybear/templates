@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Skool: trial-to-paid nudge",
+  "version": "1.0.0",
+  "description": "Two days before a member's free trial of your Skool group ends, Goosy emails them what staying on unlocks, and texts the day before it ends if they agreed to texts: 2 messages over 2 days, each only while they are still on the trial. Created switched off.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
