@@ -1,0 +1,122 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "skool-win-back-a-cancelling-member",
+    "display_name": "Skool: win back a cancelling member",
+    "description": "When a member cancels their Skool membership, Goosy asks them in a Skool DM what would have kept them, while they still have access, and texts instead when a DM cannot reach them and they agreed to texts. If they have not come back, an email on day 14 shows what they will miss and the way back in: 2 messages over 14 days. Every DM waits for your yes in Reviews. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "dm",
+        "kind": "automated",
+        "label": "DM them",
+        "params": {
+          "body": "Sorry to see you're leaving. You keep your access until your paid period ends. Can I ask what would have made you stay? A one-line reply helps me make the community better."
+        },
+        "implementation": "skool.dm_send"
+      },
+      {
+        "key": "dm_missed",
+        "kind": "branch",
+        "label": "Did the DM not go?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ !steps.dm.ok && steps.dm.refusalCode != \"crm_action.send_refused_no_consent\" }}",
+              "name": "text"
+            }
+          ]
+        }
+      },
+      {
+        "key": "text",
+        "kind": "automated",
+        "label": "Text them",
+        "params": {
+          "body": "Sorry to see you're leaving the community. You keep access until your period ends. What would have made you stay? A one-line reply helps."
+        },
+        "implementation": "sms.send"
+      },
+      {
+        "key": "wait_day_14",
+        "kind": "wait",
+        "label": "Wait 14 days",
+        "params": {
+          "for": "P14D"
+        }
+      },
+      {
+        "key": "still_leaving_day_14",
+        "kind": "branch",
+        "label": "Are they still leaving?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ (has(contact.skool_cancelling) && contact.skool_cancelling == true) || (has(contact.skool_churned) && contact.skool_churned == true) }}",
+              "name": "go"
+            }
+          ]
+        }
+      },
+      {
+        "key": "email_way_back",
+        "kind": "automated",
+        "label": "Email: what they'll miss, and a way back in",
+        "sketch": true,
+        "description": "Day 14. What is coming up in the community they would miss (the next live call, a new classroom), and how to rejoin in one step."
+      }
+    ],
+    "edges": [
+      {
+        "to": "dm_missed",
+        "from": "dm"
+      },
+      {
+        "to": "text",
+        "from": "dm_missed",
+        "output": "text"
+      },
+      {
+        "to": "wait_day_14",
+        "from": "dm_missed",
+        "output": "else"
+      },
+      {
+        "to": "wait_day_14",
+        "from": "text"
+      },
+      {
+        "to": "still_leaving_day_14",
+        "from": "wait_day_14"
+      },
+      {
+        "to": "email_way_back",
+        "from": "still_leaving_day_14",
+        "output": "go"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "membership.cancelling"
+    },
+    "metadata": {
+      "release_flag": "skool_connector_release",
+      "template_key": "skool-cancel-win-back"
+    },
+    "template_parameters": null,
+    "review_gated": true
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
