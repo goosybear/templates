@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Skool: win back a cancelling member",
+  "version": "1.0.0",
+  "description": "When a member cancels their Skool membership, Goosy asks them in a Skool DM what would have kept them, while they still have access, and texts instead when a DM cannot reach them and they agreed to texts. If they have not come back, an email on day 14 shows what they will miss and the way back in: 2 messages over 14 days. Every DM waits for your yes in Reviews. Created switched off.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
