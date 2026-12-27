@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Shorts Pipeline",
+  "version": "1.0.0",
+  "description": "Make the Shorts people watch, and fewer of the ones they skip. Every Tuesday Goosy puts a week of Shorts ideas from your plan on your Schedule, each ready to make in a click. Once they're live, it reads how many people watched each one and steers next week's ideas toward the topics that held viewers and away from the ones they scrolled past, with your OK.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

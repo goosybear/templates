@@ -1,0 +1,242 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "shorts-pipeline",
+    "display_name": "Shorts Pipeline",
+    "description": "Make the Shorts people watch, and fewer of the ones they skip. Every Tuesday Goosy puts a week of Shorts ideas from your plan on your Schedule, each ready to make in a click. Once they're live, it reads how many people watched each one and steers next week's ideas toward the topics that held viewers and away from the ones they scrolled past, with your OK."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "route",
+        "kind": "branch",
+        "label": "Tuesday's ideas, or the day's results?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ coalesce(trigger.event.key, \"\") == \"kpi.verdict_recorded\" }}",
+              "name": "verdict"
+            }
+          ]
+        }
+      },
+      {
+        "key": "gather",
+        "kind": "automated",
+        "label": "Read this week's plan and sources",
+        "params": {
+          "drop": [],
+          "lean_into": [],
+          "capability": "video_ideas"
+        },
+        "outputs": [
+          "proposalContext",
+          "runWeekly"
+        ],
+        "implementation": "autonomy.gather_context"
+      },
+      {
+        "key": "draft",
+        "kind": "automated",
+        "label": "Draft the week's Shorts ideas",
+        "params": {
+          "capability": "video_ideas"
+        },
+        "outputs": [
+          "proposalDrafts",
+          "drafted"
+        ],
+        "implementation": "autonomy.draft_proposals"
+      },
+      {
+        "key": "write",
+        "kind": "automated",
+        "label": "Put the ideas on your Schedule",
+        "params": {
+          "capability": "video_ideas"
+        },
+        "implementation": "autonomy.write_proposals"
+      },
+      {
+        "key": "read_context",
+        "kind": "automated",
+        "label": "Read how the Shorts did",
+        "params": {
+          "shape": "plan_topics",
+          "verdict": "{{ trigger.event.payload }}",
+          "plan_step": "gather",
+          "piece_format": "shorts_clips"
+        },
+        "implementation": "loop.read_context"
+      },
+      {
+        "key": "next_change",
+        "kind": "think",
+        "label": "Decide next week's Shorts topics",
+        "params": {
+          "inputs": {
+            "taste": "{{ steps.read_context.taste }}",
+            "current": "{{ steps.read_context.current }}",
+            "history": "{{ steps.read_context.history }}",
+            "verdict": "{{ steps.read_context.verdict }}",
+            "measured": "{{ steps.read_context.measured }}"
+          },
+          "schema": {
+            "type": "object",
+            "required": [
+              "changes"
+            ],
+            "properties": {
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "topic",
+                    "move",
+                    "summary"
+                  ],
+                  "properties": {
+                    "move": {
+                      "enum": [
+                        "lean_into",
+                        "drop"
+                      ],
+                      "type": "string"
+                    },
+                    "topic": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "summary": {
+                      "type": "string",
+                      "maxLength": 300
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 3
+              }
+            },
+            "additionalProperties": false
+          },
+          "instruction": "You tune next week's Shorts ideas from how the last two weeks of published Shorts did. `measured` lists each published Short with the numbers its platform reported; \"not reported\" means the platform gave no number, which is not zero. Views count most, since a Short is judged by how many people watched it; clicks, likes, comments and shares show what moved them. `current` says which topics the plan already leans into and which it has dropped. `verdict` is how the business did yesterday on the number it is judged by.\n\nName up to three topic changes. A topic is what two or more Shorts were about; one Short on its own is not a topic. Lean into a topic whose Shorts drew clearly more views than the rest; drop a topic only when at least two of its Shorts each drew few views. Name each topic as a short phrase a creator can plan a Short from, such as \"30-second repair fixes\", taken from what its Shorts share, never one Short's title. Leave a topic alone when `history` shows it changed in the last three days. Return no changes when fewer than three Shorts were published or no topic stands out.\n\n`taste` is what this business has said it likes and doesn't like; never lean into something it said to avoid.\n\nWrite each `summary` as one sentence the owner reads before approving: the change and the numbers behind it, in plain words. For example: \"Make more 30-second repair fixes next week: your three drew 4,100, 3,800 and 3,500 views, against 600 on average for the rest.\""
+        },
+        "implementation": "automation.think"
+      },
+      {
+        "key": "propose",
+        "kind": "automated",
+        "label": "Check the change and propose it",
+        "params": {
+          "facts": "{{ steps.read_context.facts }}",
+          "answer": "{{ steps.next_change.answer }}",
+          "approval_step": "approve"
+        },
+        "implementation": "loop.propose_change"
+      },
+      {
+        "key": "needs_review",
+        "kind": "branch",
+        "label": "Does it need your OK?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ steps.propose.route == \"review\" }}",
+              "name": "review"
+            }
+          ]
+        }
+      },
+      {
+        "key": "approve",
+        "kind": "approval",
+        "label": "Approve the change",
+        "description": "Goosy proposes one change to this Loop, with the numbers behind it. Approve it and the change is made; decline it and nothing changes."
+      },
+      {
+        "key": "apply",
+        "kind": "automated",
+        "label": "Make the change",
+        "params": {
+          "change": "{{ steps.propose.change }}"
+        },
+        "implementation": "loop.apply_change"
+      }
+    ],
+    "edges": [
+      {
+        "to": "read_context",
+        "from": "route",
+        "output": "verdict"
+      },
+      {
+        "to": "gather",
+        "from": "route",
+        "output": "else"
+      },
+      {
+        "to": "draft",
+        "from": "gather"
+      },
+      {
+        "to": "write",
+        "from": "draft"
+      },
+      {
+        "to": "next_change",
+        "from": "read_context"
+      },
+      {
+        "to": "propose",
+        "from": "next_change"
+      },
+      {
+        "to": "needs_review",
+        "from": "propose"
+      },
+      {
+        "to": "approve",
+        "from": "needs_review",
+        "output": "review"
+      },
+      {
+        "to": "apply",
+        "from": "approve"
+      }
+    ],
+    "trigger_config": {
+      "cron": "0 8 * * 2",
+      "kind": "schedule",
+      "timezone": "UTC"
+    },
+    "metadata": {
+      "loop": {
+        "icon": "egg",
+        "north_star": "list_growth",
+        "think_step": "next_change",
+        "taste_scope": "shorts",
+        "verdict_trigger": "kpi.verdict_recorded",
+        "conversion_events": [
+          "lead_created"
+        ]
+      },
+      "release_flag": "goosy_loops_release",
+      "template_key": "shorts-pipeline"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
