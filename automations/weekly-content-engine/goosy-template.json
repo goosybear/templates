@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Weekly Content Engine",
+  "version": "1.0.0",
+  "description": "Ship the posts people actually click — drop the ones they ignore. Pulls live search demand and competitor winners every Monday, drafts a full week of posts and articles in your voice, and tracks what brings real clicks and leads after it goes live. Next week's plan automatically drops the duds and spins up follow-ups on your winners.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

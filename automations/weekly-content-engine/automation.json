@@ -1,0 +1,241 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "weekly-content-engine",
+    "display_name": "Weekly Content Engine",
+    "description": "Ship the posts people actually click — drop the ones they ignore. Pulls live search demand and competitor winners every Monday, drafts a full week of posts and articles in your voice, and tracks what brings real clicks and leads after it goes live. Next week's plan automatically drops the duds and spins up follow-ups on your winners."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "route",
+        "kind": "branch",
+        "label": "Monday's drafting, or the day's results?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ coalesce(trigger.event.key, \"\") == \"kpi.verdict_recorded\" }}",
+              "name": "verdict"
+            }
+          ]
+        }
+      },
+      {
+        "key": "gather",
+        "kind": "automated",
+        "label": "Read this week's plan and sources",
+        "params": {
+          "drop": [],
+          "lean_into": [],
+          "capability": "posts"
+        },
+        "outputs": [
+          "proposalContext",
+          "runWeekly"
+        ],
+        "implementation": "autonomy.gather_context"
+      },
+      {
+        "key": "draft",
+        "kind": "automated",
+        "label": "Draft the week's posts",
+        "params": {
+          "capability": "posts"
+        },
+        "outputs": [
+          "proposalDrafts",
+          "drafted"
+        ],
+        "implementation": "autonomy.draft_proposals"
+      },
+      {
+        "key": "write",
+        "kind": "automated",
+        "label": "Send the drafts for your review",
+        "params": {
+          "capability": "posts"
+        },
+        "implementation": "autonomy.write_proposals"
+      },
+      {
+        "key": "read_context",
+        "kind": "automated",
+        "label": "Read how the posts did",
+        "params": {
+          "shape": "plan_topics",
+          "verdict": "{{ trigger.event.payload }}",
+          "plan_step": "gather"
+        },
+        "implementation": "loop.read_context"
+      },
+      {
+        "key": "next_change",
+        "kind": "think",
+        "label": "Decide next week's topics",
+        "params": {
+          "inputs": {
+            "taste": "{{ steps.read_context.taste }}",
+            "current": "{{ steps.read_context.current }}",
+            "history": "{{ steps.read_context.history }}",
+            "verdict": "{{ steps.read_context.verdict }}",
+            "measured": "{{ steps.read_context.measured }}"
+          },
+          "schema": {
+            "type": "object",
+            "required": [
+              "changes"
+            ],
+            "properties": {
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "topic",
+                    "move",
+                    "summary"
+                  ],
+                  "properties": {
+                    "move": {
+                      "enum": [
+                        "lean_into",
+                        "drop"
+                      ],
+                      "type": "string"
+                    },
+                    "topic": {
+                      "type": "string",
+                      "maxLength": 120
+                    },
+                    "summary": {
+                      "type": "string",
+                      "maxLength": 300
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 3
+              }
+            },
+            "additionalProperties": false
+          },
+          "instruction": "You tune next week's content plan from how the last two weeks of posts did. `measured` lists each published post with the numbers its platform reported; \"not reported\" means the platform gave no number, which is not zero. `current` says which topics the plan already leans into and which it has dropped. `verdict` is how the business did yesterday on the number it is judged by.\n\nName up to three topic changes. A topic is what two or more posts were about; one post on its own is not a topic. Lean into a topic whose posts brought clearly more clicks or engagement than the rest; drop a topic only when at least two of its posts each drew little. Name each topic as a short phrase a writer can plan a post from, such as \"customer question videos\", taken from what its posts share, never one post's title. Leave a topic alone when `history` shows it changed in the last three days. Return no changes when fewer than three posts were published or no topic stands out.\n\n`taste` is what this business has said it likes and doesn't like; never lean into something it said to avoid.\n\nWrite each `summary` as one sentence the owner reads before approving: the change and the numbers behind it, in plain words. For example: \"Post more customer question videos next week: your three drew 52, 48 and 45 clicks, against 7 on average for the rest.\""
+        },
+        "implementation": "automation.think"
+      },
+      {
+        "key": "propose",
+        "kind": "automated",
+        "label": "Check the change and propose it",
+        "params": {
+          "facts": "{{ steps.read_context.facts }}",
+          "answer": "{{ steps.next_change.answer }}",
+          "approval_step": "approve"
+        },
+        "implementation": "loop.propose_change"
+      },
+      {
+        "key": "needs_review",
+        "kind": "branch",
+        "label": "Does it need your OK?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ steps.propose.route == \"review\" }}",
+              "name": "review"
+            }
+          ]
+        }
+      },
+      {
+        "key": "approve",
+        "kind": "approval",
+        "label": "Approve the change",
+        "description": "Goosy proposes one change to this Loop, with the numbers behind it. Approve it and the change is made; decline it and nothing changes."
+      },
+      {
+        "key": "apply",
+        "kind": "automated",
+        "label": "Make the change",
+        "params": {
+          "change": "{{ steps.propose.change }}"
+        },
+        "implementation": "loop.apply_change"
+      }
+    ],
+    "edges": [
+      {
+        "to": "read_context",
+        "from": "route",
+        "output": "verdict"
+      },
+      {
+        "to": "gather",
+        "from": "route",
+        "output": "else"
+      },
+      {
+        "to": "draft",
+        "from": "gather"
+      },
+      {
+        "to": "write",
+        "from": "draft"
+      },
+      {
+        "to": "next_change",
+        "from": "read_context"
+      },
+      {
+        "to": "propose",
+        "from": "next_change"
+      },
+      {
+        "to": "needs_review",
+        "from": "propose"
+      },
+      {
+        "to": "approve",
+        "from": "needs_review",
+        "output": "review"
+      },
+      {
+        "to": "apply",
+        "from": "approve"
+      }
+    ],
+    "trigger_config": {
+      "cron": "0 7 * * 1",
+      "kind": "schedule",
+      "timezone": "UTC"
+    },
+    "metadata": {
+      "loop": {
+        "icon": "hoodie",
+        "north_star": "list_growth",
+        "think_step": "next_change",
+        "taste_scope": "general",
+        "verdict_trigger": "kpi.verdict_recorded",
+        "conversion_events": [
+          "lead_created"
+        ]
+      },
+      "release_flag": "goosy_loops_release",
+      "template_key": "weekly-content-engine"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
