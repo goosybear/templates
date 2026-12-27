@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Paid Ads Optimizer",
+  "version": "1.0.0",
+  "description": "Stop paying for ads that don't bring customers. Every day Goosy reads what each live campaign spent and what it brought in, then proposes one change: pause a campaign that costs too much per result, or move a daily budget up on a winner or down on a laggard, never more than 20% at a time. You approve each change, or let Goosy make them inside limits you sign.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
