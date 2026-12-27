@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Fast Lead Follow-Up",
+  "version": "1.0.0",
+  "description": "Reply in under a minute before they call your competitor. Every new lead from your site, form, or inbox gets a sharp, human first reply in seconds, lands in your pipeline, and gets nudged until they reply. Goosy tries two versions of that reply, watches which one gets people to request an estimate, book, or buy, and sends more of your leads the winner's way, with your OK.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
