@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Social & Competitor Radar",
+  "version": "1.0.0",
+  "description": "See what rivals are scaling and answer it. Every Monday Goosy looks at the ad libraries of the competitors you watch. When one starts new ads or keeps one running for a month, Goosy works out what those ads are selling and drafts posts that answer it in your voice, for your review. Competitors whose drafts you keep declining get muted, with your OK, so your queue stays worth reading.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "social-competitor-radar",
+    "display_name": "Social & Competitor Radar",
+    "description": "See what rivals are scaling and answer it. Every Monday Goosy looks at the ad libraries of the competitors you watch. When one starts new ads or keeps one running for a month, Goosy works out what those ads are selling and drafts posts that answer it in your voice, for your review. Competitors whose drafts you keep declining get muted, with your OK, so your queue stays worth reading."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "route",
+        "kind": "branch",
+        "label": "A competitor's change, or the day's results?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ trigger.event.key == \"kpi.verdict_recorded\" }}",
+              "name": "verdict"
+            }
+          ]
+        }
+      },
+      {
+        "key": "watch",
+        "kind": "automated",
+        "label": "Check you still want alerts about them",
+        "params": {
+          "muted": [],
+          "subject": "{{ trigger.event.payload.competitor_id }}"
+        },
+        "implementation": "loop.watch_filter"
+      },
+      {
+        "key": "watched",
+        "kind": "branch",
+        "label": "Still watching them?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ steps.watch.watched }}",
+              "name": "watched"
+            }
+          ]
+        }
+      },
+      {
+        "key": "counter",
+        "kind": "think",
+        "label": "Find the angle to answer",
+        "params": {
+          "inputs": {
+            "new_ads": "{{ trigger.event.payload.new_ads }}",
+            "platform": "{{ trigger.event.payload.platform }}",
+            "competitor": "{{ trigger.event.payload.competitor }}",
+            "long_runners": "{{ trigger.event.payload.long_runners }}"
+          },
+          "schema": {
+            "type": "object",
+            "required": [
+              "angle",
+              "why"
+            ],
+            "properties": {
+              "why": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "angle": {
+                "type": "string",
+                "maxLength": 120
+              }
+            },
+            "additionalProperties": false
+          },
+          "instruction": "A competitor this business watches changed its ads this week. `competitor` and `platform` say who and where. `new_ads` lists ads they started since the last look and `long_runners` ads they have kept running for a month or more; an ad that runs that long is usually paying off, so it counts for more. Each ad has its `hook`, its first line as people read it.\n\nName one `angle` for this business's own posts that answers what the competitor is pushing: the customer worry or want their ads speak to, as a short topic phrase a writer can plan a post from, such as \"what a roof inspection actually checks\". Draw it from what the ads share, never one ad's wording; never name the competitor in the angle, copy their words or knock them.\n\nWrite `why` as one sentence the owner reads, naming the competitor and what their ads lean on. For example: \"Acme Roofing has run its 'Free inspection in 24 hours' ad for 41 days, so people near you keep hearing about fast inspections.\""
+        },
+        "implementation": "automation.think"
+      },
+      {
+        "key": "gather",
+        "kind": "automated",
+        "label": "Read this week's plan and sources",
+        "params": {
+          "drop": [],
+          "lean_into": [
+            "{{ steps.counter.answer.angle }}"
+          ],
+          "capability": "posts"
+        },
+        "outputs": [
+          "proposalContext",
+          "runWeekly"
+        ],
+        "implementation": "autonomy.gather_context"
+      },
+      {
+        "key": "draft",
+        "kind": "automated",
+        "label": "Draft posts that answer them",
+        "params": {
+          "capability": "posts"
+        },
+        "outputs": [
+          "proposalDrafts",
+          "drafted"
+        ],
+        "implementation": "autonomy.draft_proposals"
+      },
+      {
+        "key": "write",
+        "kind": "automated",
+        "label": "Send the drafts for your review",
+        "params": {
+          "capability": "posts"
+        },
+        "implementation": "autonomy.write_proposals"
+      },
+      {
+        "key": "read_context",
+        "kind": "automated",
+        "label": "Read how the alerts did",
+        "params": {
+          "shape": "watch_sources",
+          "verdict": "{{ trigger.event.payload }}",
+          "watch_step": "watch"
+        },
+        "implementation": "loop.read_context"
+      },
+      {
+        "key": "next_change",
+        "kind": "think",
+        "label": "Decide whose alerts to stop",
+        "params": {
+          "inputs": {
+            "taste": "{{ steps.read_context.taste }}",
+            "current": "{{ steps.read_context.current }}",
+            "history": "{{ steps.read_context.history }}",
+            "verdict": "{{ steps.read_context.verdict }}",
+            "measured": "{{ steps.read_context.measured }}"
+          },
+          "schema": {
+            "type": "object",
+            "required": [
+              "changes"
+            ],
+            "properties": {
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "competitor_id",
+                    "move",
+                    "summary"
+                  ],
+                  "properties": {
+                    "move": {
+                      "enum": [
+                        "mute"
+                      ],
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "competitor_id": {
+                      "type": "string",
+                      "maxLength": 200
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 3
+              }
+            },
+            "additionalProperties": false
+          },
+          "instruction": "You decide which competitors' alerts this business should stop getting. Each week Goosy looks at the competitors the business watches; when one starts new ads or keeps one running past a month, Goosy drafts posts that answer it, and the owner approves or declines them. `measured` lists each competitor by its id: how many alerts it brought in the last two weeks and how the drafts from them were decided (approved, declined, waiting); \"(muted)\" marks one already muted. `current` lists who is muted. `verdict` is how the business did yesterday on the number it is judged by.\n\nName up to three competitors to mute, each by its id. Mute a competitor only when at least five of its drafts were approved or declined and four in five or more of those were declined: the owner keeps saying no to what it brings. Waiting drafts do not count either way. Never mute one already muted, and leave one alone when `history` shows it changed in the last three days. Return no changes when no competitor clearly qualifies.\n\n`taste` is what this business has said it likes and doesn't like; never mute a competitor it said to keep watching.\n\nWrite each `summary` as one sentence the owner reads before approving: who stops and the numbers behind it, in plain words. For example: \"Stop the alerts about Acme Roofing: you declined 9 of the 10 posts drafted from its ads.\""
+        },
+        "implementation": "automation.think"
+      },
+      {
+        "key": "propose",
+        "kind": "automated",
+        "label": "Check the change and propose it",
+        "params": {
+          "facts": "{{ steps.read_context.facts }}",
+          "answer": "{{ steps.next_change.answer }}",
+          "approval_step": "approve"
+        },
+        "implementation": "loop.propose_change"
+      },
+      {
+        "key": "needs_review",
+        "kind": "branch",
+        "label": "Does it need your OK?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ steps.propose.route == \"review\" }}",
+              "name": "review"
+            }
+          ]
+        }
+      },
+      {
+        "key": "approve",
+        "kind": "approval",
+        "label": "Approve the change",
+        "description": "Goosy proposes one change to this Loop, with the numbers behind it. Approve it and the change is made; decline it and nothing changes."
+      },
+      {
+        "key": "apply",
+        "kind": "automated",
+        "label": "Make the change",
+        "params": {
+          "change": "{{ steps.propose.change }}"
+        },
+        "implementation": "loop.apply_change"
+      }
+    ],
+    "edges": [
+      {
+        "to": "read_context",
+        "from": "route",
+        "output": "verdict"
+      },
+      {
+        "to": "watch",
+        "from": "route",
+        "output": "else"
+      },
+      {
+        "to": "watched",
+        "from": "watch"
+      },
+      {
+        "to": "counter",
+        "from": "watched",
+        "output": "watched"
+      },
+      {
+        "to": "gather",
+        "from": "counter"
+      },
+      {
+        "to": "draft",
+        "from": "gather"
+      },
+      {
+        "to": "write",
+        "from": "draft"
+      },
+      {
+        "to": "next_change",
+        "from": "read_context"
+      },
+      {
+        "to": "propose",
+        "from": "next_change"
+      },
+      {
+        "to": "needs_review",
+        "from": "propose"
+      },
+      {
+        "to": "approve",
+        "from": "needs_review",
+        "output": "review"
+      },
+      {
+        "to": "apply",
+        "from": "approve"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "competitor.ad_shift_detected"
+    },
+    "metadata": {
+      "loop": {
+        "icon": "ear",
+        "north_star": "list_growth",
+        "think_step": "next_change",
+        "taste_scope": "general",
+        "verdict_trigger": "kpi.verdict_recorded",
+        "conversion_events": [
+          "lead_created"
+        ]
+      },
+      "release_flag": "goosy_loops_release",
+      "template_key": "social-competitor-radar"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
