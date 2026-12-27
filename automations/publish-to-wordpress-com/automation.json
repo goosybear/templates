@@ -57,8 +57,8 @@
           "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
           "item_kind": "{{ trigger.event.payload.item_kind }}",
           "destination": "WordPress",
-          "external_id": "{{ string(steps.publish.data.ID) }}",
-          "external_url": "{{ steps.publish.data.URL }}"
+          "external_id": "{{ string(steps.publish.result.data.ID) }}",
+          "external_url": "{{ steps.publish.result.data.URL }}"
         },
         "implementation": "item.record_published"
       },
@@ -92,7 +92,7 @@
           "item_kind": "{{ trigger.event.payload.item_kind }}",
           "destination": "WordPress",
           "external_id": "{{ trigger.event.payload.update.external_id }}",
-          "external_url": "{{ steps.update.data.URL }}"
+          "external_url": "{{ steps.update.result.data.URL }}"
         },
         "implementation": "item.record_published"
       }
