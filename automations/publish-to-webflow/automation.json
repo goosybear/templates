@@ -68,7 +68,7 @@
           "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
           "item_kind": "{{ trigger.event.payload.item_kind }}",
           "destination": "Webflow",
-          "external_id": "{{ steps.new_live.data.id }}"
+          "external_id": "{{ steps.new_live.result.data.id }}"
         },
         "implementation": "item.record_published"
       },
@@ -104,7 +104,7 @@
           "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
           "item_kind": "{{ trigger.event.payload.item_kind }}",
           "destination": "Webflow",
-          "external_id": "{{ steps.new_staged.data.id }}"
+          "external_id": "{{ steps.new_staged.result.data.id }}"
         },
         "implementation": "item.record_published"
       },
