@@ -2,7 +2,7 @@
   "format": "goosy.template/1",
   "kind": "automation",
   "name": "Email articles as a newsletter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Makes your email list a place your articles are published to: an article booked to it becomes a newsletter email to the people you name, waiting for your OK before it sends. An edit is never re-sent.",
   "needs": {
     "connections": [],

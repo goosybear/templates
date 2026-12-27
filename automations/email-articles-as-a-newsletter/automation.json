@@ -53,7 +53,7 @@
         "params": {
           "brief": "The article itself, sent as this newsletter's email.",
           "channel": "email",
-          "flow_id": "{{ steps.start.flow_id }}",
+          "flow_id": "{{ steps.start.result.flow_id }}",
           "member_body": "{{ trigger.event.payload.publish_input.article.bodyHtml }}",
           "member_subject": "{{ trigger.event.payload.publish_input.article.title }}",
           "polish_member_copy": false
@@ -69,7 +69,7 @@
           "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
           "item_kind": "{{ trigger.event.payload.item_kind }}",
           "destination": "Newsletter",
-          "external_id": "{{ steps.start.flow_id }}"
+          "external_id": "{{ steps.start.result.flow_id }}"
         },
         "implementation": "item.record_published"
       }
