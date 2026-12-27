@@ -1,0 +1,326 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "email-re-engagement",
+    "display_name": "Email Re-Engagement",
+    "description": "Turn old leads back into customers. When a deal is lost or abandoned, Goosy waits two weeks, then sends a short, human check-in and one last note if they don't answer. It tries two versions of that email, watches which one brings people back to reply and buy, and sends more of them the winner's way, with your OK."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "route",
+        "kind": "branch",
+        "label": "A quiet deal, or the day's results?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ trigger.event.key == \"kpi.verdict_recorded\" }}",
+              "name": "verdict"
+            }
+          ]
+        }
+      },
+      {
+        "key": "went_quiet",
+        "kind": "branch",
+        "label": "Was the deal lost or left?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ trigger.event.payload.outcome == \"lost\" || trigger.event.payload.outcome == \"abandoned\" }}",
+              "name": "quiet"
+            }
+          ]
+        }
+      },
+      {
+        "key": "rest",
+        "kind": "wait",
+        "label": "Give them two weeks",
+        "params": {
+          "for": "P14D"
+        }
+      },
+      {
+        "key": "pick_email",
+        "kind": "automated",
+        "label": "Pick email A or B",
+        "params": {
+          "percent": 50
+        },
+        "implementation": "flow.split"
+      },
+      {
+        "key": "email_a",
+        "kind": "automated",
+        "label": "Send win-back email A",
+        "sketch": true
+      },
+      {
+        "key": "email_b",
+        "kind": "automated",
+        "label": "Send win-back email B",
+        "sketch": true
+      },
+      {
+        "key": "wait_reply",
+        "kind": "wait",
+        "label": "Wait a week for a reply",
+        "params": {
+          "event": {
+            "type": "reply_received"
+          },
+          "timeout": "P7D"
+        },
+        "on_error": "route"
+      },
+      {
+        "key": "nudge",
+        "kind": "automated",
+        "label": "Send one last check-in",
+        "sketch": true
+      },
+      {
+        "key": "read_context",
+        "kind": "automated",
+        "label": "Read how each email did",
+        "params": {
+          "arms": [
+            "email_a",
+            "email_b"
+          ],
+          "shape": "split_percent",
+          "samples": "sends",
+          "verdict": "{{ trigger.event.payload }}",
+          "split_step": "pick_email"
+        },
+        "implementation": "loop.read_context"
+      },
+      {
+        "key": "next_change",
+        "kind": "think",
+        "label": "Decide the email split",
+        "params": {
+          "inputs": {
+            "taste": "{{ steps.read_context.taste }}",
+            "current": "{{ steps.read_context.current }}",
+            "history": "{{ steps.read_context.history }}",
+            "verdict": "{{ steps.read_context.verdict }}",
+            "measured": "{{ steps.read_context.measured }}"
+          },
+          "schema": {
+            "type": "object",
+            "required": [
+              "reply_a_percent",
+              "summary"
+            ],
+            "properties": {
+              "summary": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "reply_a_percent": {
+                "type": "integer",
+                "maximum": 99,
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "instruction": "You tune which of two win-back emails people get after their deal went quiet. Email A and email B each go to a share of the people this Loop writes to. `current` says the split now. `measured` says how each email did over the last two weeks: how many people it went to, how many of them replied and how many went on to convert. `verdict` is how the business did yesterday on the number it is judged by.\n\nAnswer `reply_a_percent`: email A's share from now on, a whole number from 1 to 99; email B gets the rest, so giving email B more people means a lower `reply_a_percent`. Move toward the email with the higher conversion rate (converted divided by sent); when neither has a conversion, compare reply rates instead. Move by at most 20 points at a time, so the next two weeks show whether the move helped. Keep the split exactly as it is, answering email A's share from `current`, when either email went to fewer than 100 people, when the two rates are within a couple of points of each other, or when `history` shows the split moved in the last three days.\n\n`taste` is what this business has said it likes and doesn't like; follow it.\n\nWrite `summary` as one sentence the owner reads before approving: what changes and the numbers behind it, in plain words. For example, with `reply_a_percent` 35: \"Send email B to 65% of quiet deals and email A to 35%: 9 of email B's 140 came back and bought, against 3 of 150 for email A.\""
+        },
+        "implementation": "automation.think"
+      },
+      {
+        "key": "propose",
+        "kind": "automated",
+        "label": "Check the change and propose it",
+        "params": {
+          "facts": "{{ steps.read_context.facts }}",
+          "answer": "{{ steps.next_change.answer }}",
+          "approval_step": "approve"
+        },
+        "implementation": "loop.propose_change"
+      },
+      {
+        "key": "needs_review",
+        "kind": "branch",
+        "label": "Does it need your OK?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ steps.propose.route == \"review\" }}",
+              "name": "review"
+            }
+          ]
+        }
+      },
+      {
+        "key": "approve",
+        "kind": "approval",
+        "label": "Approve the change",
+        "description": "Goosy proposes one change to this Loop, with the numbers behind it. Approve it and the change is made; decline it and nothing changes."
+      },
+      {
+        "key": "apply",
+        "kind": "automated",
+        "label": "Make the change",
+        "params": {
+          "change": "{{ steps.propose.change }}"
+        },
+        "implementation": "loop.apply_change"
+      }
+    ],
+    "edges": [
+      {
+        "to": "read_context",
+        "from": "route",
+        "output": "verdict"
+      },
+      {
+        "to": "went_quiet",
+        "from": "route",
+        "output": "else"
+      },
+      {
+        "to": "rest",
+        "from": "went_quiet",
+        "output": "quiet"
+      },
+      {
+        "to": "pick_email",
+        "from": "rest"
+      },
+      {
+        "to": "email_a",
+        "from": "pick_email",
+        "when": {
+          "op": "eq",
+          "left": {
+            "path": "state.split_pick_email.arm"
+          },
+          "right": {
+            "literal": "a"
+          }
+        }
+      },
+      {
+        "to": "email_b",
+        "from": "pick_email",
+        "when": {
+          "op": "eq",
+          "left": {
+            "path": "state.split_pick_email.arm"
+          },
+          "right": {
+            "literal": "b"
+          }
+        }
+      },
+      {
+        "to": "wait_reply",
+        "from": "email_a"
+      },
+      {
+        "to": "wait_reply",
+        "from": "email_b"
+      },
+      {
+        "to": "nudge",
+        "from": "wait_reply",
+        "output": "error"
+      },
+      {
+        "to": "next_change",
+        "from": "read_context"
+      },
+      {
+        "to": "propose",
+        "from": "next_change"
+      },
+      {
+        "to": "needs_review",
+        "from": "propose"
+      },
+      {
+        "to": "approve",
+        "from": "needs_review",
+        "output": "review"
+      },
+      {
+        "to": "apply",
+        "from": "approve"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "where": [
+        {
+          "op": "is_not",
+          "field": "outcome",
+          "value": "won"
+        }
+      ],
+      "eventKey": "crm.opportunity_closed"
+    },
+    "metadata": {
+      "loop": {
+        "icon": "beak",
+        "north_star": "order_volume",
+        "think_step": "next_change",
+        "taste_scope": "email",
+        "verdict_trigger": "kpi.verdict_recorded",
+        "conversion_events": [
+          "order_placed",
+          "appointment_booked",
+          "estimate_requested"
+        ]
+      },
+      "release_flag": "goosy_loops_release",
+      "template_key": "email-re-engagement",
+      "install_messages": {
+        "nudge": {
+          "look": "plain",
+          "words": "Hi {{contact.first_name | there}},\n\nI won't keep writing, so this is my last note for now. If the timing is better later, reply here any time and I'll help.",
+          "channel": "email",
+          "subject": "Closing the loop",
+          "preview_text": null,
+          "button_styles": null,
+          "layout_source": null
+        },
+        "email_a": {
+          "look": "plain",
+          "words": "Hi {{contact.first_name | there}},\n\nIt's been a little while since we last spoke, so I wanted to check in. If what you were looking for is still on your list, I'd be glad to pick it up where we left off.\n\nJust reply to this email and I'll take it from there.",
+          "channel": "email",
+          "subject": "Still on your list?",
+          "preview_text": null,
+          "button_styles": null,
+          "layout_source": null
+        },
+        "email_b": {
+          "look": "plain",
+          "words": "Hi {{contact.first_name | there}},\n\nAre you still thinking about it, or did you sort it out another way? Either answer helps, and a one-word reply is plenty.",
+          "channel": "email",
+          "subject": "Quick question",
+          "preview_text": null,
+          "button_styles": null,
+          "layout_source": null
+        }
+      }
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}

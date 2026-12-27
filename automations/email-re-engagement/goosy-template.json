@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Email Re-Engagement",
+  "version": "1.0.0",
+  "description": "Turn old leads back into customers. When a deal is lost or abandoned, Goosy waits two weeks, then sends a short, human check-in and one last note if they don't answer. It tries two versions of that email, watches which one brings people back to reply and buy, and sends more of them the winner's way, with your OK.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
