@@ -1,0 +1,178 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "paid-ads-optimizer",
+    "display_name": "Paid Ads Optimizer",
+    "description": "Stop paying for ads that don't bring customers. Every day Goosy reads what each live campaign spent and what it brought in, then proposes one change: pause a campaign that costs too much per result, or move a daily budget up on a winner or down on a laggard, never more than 20% at a time. You approve each change, or let Goosy make them inside limits you sign."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "read_context",
+        "kind": "automated",
+        "label": "Read how each campaign did",
+        "params": {
+          "shape": "ad_budgets",
+          "verdict": "{{ trigger.event.payload }}"
+        },
+        "implementation": "loop.read_context"
+      },
+      {
+        "key": "next_change",
+        "kind": "think",
+        "label": "Decide the budget changes",
+        "params": {
+          "inputs": {
+            "taste": "{{ steps.read_context.taste }}",
+            "current": "{{ steps.read_context.current }}",
+            "history": "{{ steps.read_context.history }}",
+            "verdict": "{{ steps.read_context.verdict }}",
+            "measured": "{{ steps.read_context.measured }}"
+          },
+          "schema": {
+            "type": "object",
+            "required": [
+              "changes"
+            ],
+            "properties": {
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "campaign_id",
+                    "move",
+                    "summary"
+                  ],
+                  "properties": {
+                    "move": {
+                      "enum": [
+                        "keep",
+                        "raise",
+                        "lower",
+                        "pause"
+                      ],
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string",
+                      "maxLength": 300
+                    },
+                    "campaign_id": {
+                      "type": "string",
+                      "maxLength": 36
+                    },
+                    "daily_budget_cents": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "instruction": "You tune a business's live ad campaigns from what each spent and brought in over the last seven days. `measured` lists each live campaign by its id: impressions, spend, results (the conversions its platform reported), cost per result, its target cost per result when the business set one, and `learning since`, the day it last started learning (it launched, or its daily budget changed). `current` is each campaign's daily budget now. `verdict` is how the business did yesterday on the number it is judged by.\n\nGive each campaign in `measured` one entry, by its id, with one move:\n- `keep` a campaign as it is while it is learning, when its `learning since` day is less than seven days before the verdict's date, however its numbers look; when `history` shows a change on it in the last three days; when it has fewer than 500 impressions and has spent less than twice its target; when a change would go against `taste`; and whenever no move below fits.\n- `pause` a campaign that has spent at least twice its target with no results, or whose cost per result is more than double its target.\n- `raise` the daily budget of a campaign whose cost per result is under its target and that has at least three results.\n- `lower` the daily budget of a campaign whose cost per result is over its target but not bad enough to pause.\nA raise or a lower gives the new daily budget in cents, moved by at most 20% of the budget in `current`. With no target, compare a campaign's cost per result with the other campaigns' and pause none. Change at most three campaigns; keep the rest.\n\n`taste` is what this business has said it likes and doesn't like; never propose against it.\n\nWrite each `summary` as one sentence the owner reads: for a change, the change and the numbers behind it, in plain words; for a `keep`, why it stays as it is. For example: \"Pause Spring Roof Repair: it spent $212 this week for one lead, against your $60 target.\""
+        },
+        "implementation": "automation.think"
+      },
+      {
+        "key": "propose",
+        "kind": "automated",
+        "label": "Check the change and propose it",
+        "params": {
+          "facts": "{{ steps.read_context.facts }}",
+          "answer": "{{ steps.next_change.answer }}",
+          "approval_step": "approve"
+        },
+        "implementation": "loop.propose_change"
+      },
+      {
+        "key": "needs_review",
+        "kind": "branch",
+        "label": "Does it need your OK?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ steps.propose.route == \"review\" }}",
+              "name": "review"
+            }
+          ]
+        }
+      },
+      {
+        "key": "approve",
+        "kind": "approval",
+        "label": "Approve the change",
+        "description": "Goosy proposes one change to your campaigns, with the numbers behind it. Approve it and the change is made on the ad platform; decline it and nothing changes."
+      },
+      {
+        "key": "apply",
+        "kind": "automated",
+        "label": "Make the change",
+        "params": {
+          "change": "{{ steps.propose.change }}"
+        },
+        "implementation": "loop.apply_change"
+      }
+    ],
+    "edges": [
+      {
+        "to": "next_change",
+        "from": "read_context"
+      },
+      {
+        "to": "propose",
+        "from": "next_change"
+      },
+      {
+        "to": "needs_review",
+        "from": "propose"
+      },
+      {
+        "to": "approve",
+        "from": "needs_review",
+        "output": "review"
+      },
+      {
+        "to": "apply",
+        "from": "approve"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "kpi.verdict_recorded"
+    },
+    "metadata": {
+      "loop": {
+        "icon": "claw",
+        "north_star": "cost_per_acquisition",
+        "think_step": "next_change",
+        "taste_scope": "ads",
+        "verdict_trigger": "kpi.verdict_recorded",
+        "conversion_events": [
+          "lead_created",
+          "purchase"
+        ]
+      },
+      "release_flag": "goosy_loops_release",
+      "template_key": "paid-ads-optimizer",
+      "install_capability": "ads"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
