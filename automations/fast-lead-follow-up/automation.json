@@ -1,0 +1,342 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "fast-lead-follow-up",
+    "display_name": "Fast Lead Follow-Up",
+    "description": "Reply in under a minute before they call your competitor. Every new lead from your site, form, or inbox gets a sharp, human first reply in seconds, lands in your pipeline, and gets nudged until they reply. Goosy tries two versions of that reply, watches which one gets people to request an estimate, book, or buy, and sends more of your leads the winner's way, with your OK."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "route",
+        "kind": "branch",
+        "label": "A new lead, or the day's results?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ trigger.event.key == \"kpi.verdict_recorded\" }}",
+              "name": "verdict"
+            }
+          ]
+        }
+      },
+      {
+        "key": "open_deal",
+        "kind": "automated",
+        "label": "Put the lead in your pipeline",
+        "params": {
+          "stageId": "{{ install.stageId }}",
+          "pipelineId": "{{ install.pipelineId }}"
+        },
+        "implementation": "opportunity.open"
+      },
+      {
+        "key": "pick_reply",
+        "kind": "automated",
+        "label": "Pick reply A or B",
+        "params": {
+          "percent": 50
+        },
+        "implementation": "flow.split"
+      },
+      {
+        "key": "reply_a",
+        "kind": "automated",
+        "label": "Send first reply A",
+        "sketch": true
+      },
+      {
+        "key": "reply_b",
+        "kind": "automated",
+        "label": "Send first reply B",
+        "sketch": true
+      },
+      {
+        "key": "wait_reply",
+        "kind": "wait",
+        "label": "Wait two days for a reply",
+        "params": {
+          "event": {
+            "type": "reply_received"
+          },
+          "timeout": "P2D"
+        },
+        "on_error": "route"
+      },
+      {
+        "key": "nudge_1",
+        "kind": "automated",
+        "label": "Send the first nudge",
+        "sketch": true
+      },
+      {
+        "key": "wait_reply_2",
+        "kind": "wait",
+        "label": "Wait three more days for a reply",
+        "params": {
+          "event": {
+            "type": "reply_received"
+          },
+          "timeout": "P3D"
+        },
+        "on_error": "route"
+      },
+      {
+        "key": "nudge_2",
+        "kind": "automated",
+        "label": "Send the last nudge",
+        "sketch": true
+      },
+      {
+        "key": "read_context",
+        "kind": "automated",
+        "label": "Read how each reply did",
+        "params": {
+          "arms": [
+            "reply_a",
+            "reply_b"
+          ],
+          "shape": "split_percent",
+          "verdict": "{{ trigger.event.payload }}",
+          "split_step": "pick_reply"
+        },
+        "implementation": "loop.read_context"
+      },
+      {
+        "key": "next_change",
+        "kind": "think",
+        "label": "Decide the next split",
+        "params": {
+          "inputs": {
+            "taste": "{{ steps.read_context.taste }}",
+            "current": "{{ steps.read_context.current }}",
+            "history": "{{ steps.read_context.history }}",
+            "verdict": "{{ steps.read_context.verdict }}",
+            "measured": "{{ steps.read_context.measured }}"
+          },
+          "schema": {
+            "type": "object",
+            "required": [
+              "reply_a_percent",
+              "summary"
+            ],
+            "properties": {
+              "summary": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "reply_a_percent": {
+                "type": "integer",
+                "maximum": 99,
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "instruction": "You tune which of two first replies new leads get. Reply A and reply B each go to a share of new leads. `current` says the split now. `measured` says how each reply did over the last two weeks: how many leads it went to, how many of them replied and how many went on to convert. `verdict` is how the business did yesterday on the number it is judged by.\n\nAnswer `reply_a_percent`: reply A's share of new leads from now on, a whole number from 1 to 99; reply B gets the rest, so giving reply B more leads means a lower `reply_a_percent`. Move toward the reply with the higher conversion rate (converted divided by sent); when neither has a conversion, compare reply rates instead. Move by at most 20 points at a time, so the next two weeks show whether the move helped. Keep the split exactly as it is, answering reply A's share from `current`, when either reply went to fewer than 25 leads, when the two rates are within a couple of points of each other, or when `history` shows the split moved in the last three days.\n\n`taste` is what this business has said it likes and doesn't like; follow it.\n\nWrite `summary` as one sentence the owner reads before approving: what changes and the numbers behind it, in plain words. For example, with `reply_a_percent` 35: \"Give reply B 65% of new leads and reply A 35%: 12 of reply B's 63 leads booked, against 5 of 58 for reply A.\""
+        },
+        "implementation": "automation.think"
+      },
+      {
+        "key": "propose",
+        "kind": "automated",
+        "label": "Check the change and propose it",
+        "params": {
+          "facts": "{{ steps.read_context.facts }}",
+          "answer": "{{ steps.next_change.answer }}",
+          "approval_step": "approve"
+        },
+        "implementation": "loop.propose_change"
+      },
+      {
+        "key": "needs_review",
+        "kind": "branch",
+        "label": "Does it need your OK?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ steps.propose.route == \"review\" }}",
+              "name": "review"
+            }
+          ]
+        }
+      },
+      {
+        "key": "approve",
+        "kind": "approval",
+        "label": "Approve the change",
+        "description": "Goosy proposes one change to this Loop, with the numbers behind it. Approve it and the change is made; decline it and nothing changes."
+      },
+      {
+        "key": "apply",
+        "kind": "automated",
+        "label": "Make the change",
+        "params": {
+          "change": "{{ steps.propose.change }}"
+        },
+        "implementation": "loop.apply_change"
+      }
+    ],
+    "edges": [
+      {
+        "to": "read_context",
+        "from": "route",
+        "output": "verdict"
+      },
+      {
+        "to": "open_deal",
+        "from": "route",
+        "output": "else"
+      },
+      {
+        "to": "pick_reply",
+        "from": "open_deal"
+      },
+      {
+        "to": "reply_a",
+        "from": "pick_reply",
+        "when": {
+          "op": "eq",
+          "left": {
+            "path": "state.split_pick_reply.arm"
+          },
+          "right": {
+            "literal": "a"
+          }
+        }
+      },
+      {
+        "to": "reply_b",
+        "from": "pick_reply",
+        "when": {
+          "op": "eq",
+          "left": {
+            "path": "state.split_pick_reply.arm"
+          },
+          "right": {
+            "literal": "b"
+          }
+        }
+      },
+      {
+        "to": "wait_reply",
+        "from": "reply_a"
+      },
+      {
+        "to": "wait_reply",
+        "from": "reply_b"
+      },
+      {
+        "to": "nudge_1",
+        "from": "wait_reply",
+        "output": "error"
+      },
+      {
+        "to": "wait_reply_2",
+        "from": "nudge_1"
+      },
+      {
+        "to": "nudge_2",
+        "from": "wait_reply_2",
+        "output": "error"
+      },
+      {
+        "to": "next_change",
+        "from": "read_context"
+      },
+      {
+        "to": "propose",
+        "from": "next_change"
+      },
+      {
+        "to": "needs_review",
+        "from": "propose"
+      },
+      {
+        "to": "approve",
+        "from": "needs_review",
+        "output": "review"
+      },
+      {
+        "to": "apply",
+        "from": "approve"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "pages.lead.captured"
+    },
+    "metadata": {
+      "loop": {
+        "icon": "foot",
+        "north_star": "appointment_volume",
+        "think_step": "next_change",
+        "taste_scope": "email",
+        "verdict_trigger": "kpi.verdict_recorded",
+        "conversion_events": [
+          "appointment_booked",
+          "estimate_requested",
+          "order_placed"
+        ]
+      },
+      "release_flag": "goosy_loops_release",
+      "template_key": "fast-lead-follow-up",
+      "install_binds": [
+        "stageId"
+      ],
+      "install_messages": {
+        "nudge_1": {
+          "look": "plain",
+          "words": "Hi {{contact.first_name | there}},\n\nJust making sure my last note reached you. If you still need a hand, reply with a good time to talk and I'll make it work.",
+          "channel": "email",
+          "subject": "Quick follow-up",
+          "preview_text": null,
+          "button_styles": null,
+          "layout_source": null
+        },
+        "nudge_2": {
+          "look": "plain",
+          "words": "Hi {{contact.first_name | there}},\n\nI don't want to crowd your inbox, so this is my last note for now. Whenever you're ready, reply here and I'll pick it up from there.",
+          "channel": "email",
+          "subject": "Still here when you're ready",
+          "preview_text": null,
+          "button_styles": null,
+          "layout_source": null
+        },
+        "reply_a": {
+          "look": "plain",
+          "words": "Hi {{contact.first_name | there}},\n\nThanks for getting in touch. I've got your message and I'll get back to you today with next steps.\n\nIf it's easier, reply to this email with a good time to talk and I'll call you then.",
+          "channel": "email",
+          "subject": "Thanks for reaching out",
+          "preview_text": null,
+          "button_styles": null,
+          "layout_source": null
+        },
+        "reply_b": {
+          "look": "plain",
+          "words": "Hi {{contact.first_name | there}},\n\nGot it, thank you. What's the best time for a quick call this week? Reply with a day and time and I'll make it work.",
+          "channel": "email",
+          "subject": "Got your message",
+          "preview_text": null,
+          "button_styles": null,
+          "layout_source": null
+        }
+      },
+      "install_stage_name": "New lead"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
