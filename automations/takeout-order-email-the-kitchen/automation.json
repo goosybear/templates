@@ -1,0 +1,88 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "takeout-order-email-the-kitchen",
+    "display_name": "Takeout order: email the kitchen",
+    "description": "When a caller gives Goosy a takeout order, what Goosy took down is emailed to the kitchen as soon as the call ends. It goes to you until you pick the kitchen's person in the email step. In Phone & texting, add Takeout as a reason with the fields you want asked, such as items and pickup time. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "recent",
+        "kind": "automated",
+        "label": "Read the call",
+        "params": {},
+        "implementation": "contact.list_calls"
+      },
+      {
+        "key": "call",
+        "kind": "set",
+        "label": "Find this call",
+        "params": {
+          "mine": "{{ steps.recent.result.calls.filter(c, c.call_id == trigger.event.payload.call_id) }}"
+        }
+      },
+      {
+        "key": "is_order",
+        "kind": "branch",
+        "label": "Was it a takeout order?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ size(steps.call.mine) > 0 && (test(get(steps.call.mine[0].collected, 'reason', ''), '(?i)take.?out') || test(get(steps.call.mine[0].collected, 'reason', ''), '(?i)take.?away') || test(get(steps.call.mine[0].collected, 'reason', ''), '(?i)carry.?out') || test(get(steps.call.mine[0].collected, 'reason', ''), '(?i)order.*to.?go') || test(get(steps.call.mine[0].collected, 'reason', ''), '(?i)order.*pick.?up')) }}",
+              "name": "order"
+            }
+          ]
+        }
+      },
+      {
+        "key": "email_kitchen",
+        "kind": "automated",
+        "label": "Email the kitchen",
+        "params": {
+          "body": "Goosy took this order on the phone.\n\n{{ steps.call.mine[0].collected.map(k, replace(k, '_', ' ') + ': ' + steps.call.mine[0].collected[k]).join('\\n') }}\n\nCaller's number: {{ coalesce(steps.call.mine[0].number, 'withheld') }}\n\n{{ coalesce(steps.call.mine[0].summary, '') }}",
+          "channel": "email",
+          "subject": "New takeout order by phone"
+        },
+        "implementation": "notify.member"
+      }
+    ],
+    "edges": [
+      {
+        "to": "call",
+        "from": "recent"
+      },
+      {
+        "to": "is_order",
+        "from": "call"
+      },
+      {
+        "to": "email_kitchen",
+        "from": "is_order",
+        "output": "order"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "call.ended"
+    },
+    "metadata": {
+      "release_flag": "calling_release",
+      "template_key": "takeout-order-to-kitchen"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
