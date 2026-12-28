@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "RingCentral: calls to contacts",
+  "version": "1.0.0",
+  "description": "Calls on the RingCentral line you connect land in Calls and on the caller's contact as they happen. It covers the person who signed in, not the whole company. Connect RingCentral through One first. Created switched off.",
+  "needs": {
+    "connections": [
+      "one:ring-central"
+    ],
+    "connectors": [],
+    "settings": []
+  }
+}
