@@ -1,0 +1,63 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "missed-call-text-back",
+    "display_name": "Missed call: text back",
+    "description": "When nobody picks up, Goosy texts the caller back so they are not left waiting. It texts only callers who agreed to texts from you; anyone else stays in your missed calls to ring back. Change the words in the text step. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "known",
+        "kind": "branch",
+        "label": "Do you know this caller?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ trigger.event.payload.contact_id != null }}",
+              "name": "known"
+            }
+          ]
+        }
+      },
+      {
+        "key": "text_back",
+        "kind": "automated",
+        "label": "Text them back",
+        "params": {
+          "body": "Sorry we missed your call. How can we help? Reply here and we'll get right back to you."
+        },
+        "implementation": "sms.send"
+      }
+    ],
+    "edges": [
+      {
+        "to": "text_back",
+        "from": "known",
+        "output": "known"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "call.missed"
+    },
+    "metadata": {
+      "release_flag": "calling_release",
+      "template_key": "missed-call-text-back"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
