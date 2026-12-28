@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Missed call: text back",
+  "version": "1.0.0",
+  "description": "When nobody picks up, Goosy texts the caller back so they are not left waiting. It texts only callers who agreed to texts from you; anyone else stays in your missed calls to ring back. Change the words in the text step. Created switched off.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": [
+      "sender:sms"
+    ]
+  }
+}
