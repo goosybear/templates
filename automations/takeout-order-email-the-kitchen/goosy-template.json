@@ -2,7 +2,7 @@
   "format": "goosy.template/1",
   "kind": "automation",
   "name": "Takeout order: email the kitchen",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "When a caller gives Goosy a takeout order, what Goosy took down is emailed to the kitchen as soon as the call ends. It goes to you until you pick the kitchen's person in the email step. In Phone & texting, add Takeout as a reason with the fields you want asked, such as items and pickup time. Created switched off.",
   "needs": {
     "connections": [],
