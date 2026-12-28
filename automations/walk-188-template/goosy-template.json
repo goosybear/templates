@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Walk 188 template",
+  "version": "1.0.0",
+  "description": "Runs by hand and tells the member in the app that the walk ran.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
