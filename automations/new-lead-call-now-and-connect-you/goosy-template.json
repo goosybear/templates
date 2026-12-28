@@ -1,0 +1,12 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "New lead: call now and connect you",
+  "version": "1.0.0",
+  "description": "The moment a lead comes in from a form, Goosy calls them, says why, and brings their owner onto the line when they want a person. He calls only leads who agreed in writing to calls, inside your calling hours; for the rest he tells the owner to call. You approve it in Reviews before the first call. In the call step, change what Goosy says, or choose who takes a lead with no owner. Created switched off.",
+  "needs": {
+    "connections": [],
+    "connectors": [],
+    "settings": []
+  }
+}
