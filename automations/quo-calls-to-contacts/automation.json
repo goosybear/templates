@@ -1,0 +1,85 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "quo-calls-to-contacts",
+    "display_name": "Quo: calls to contacts",
+    "description": "Every call on your Quo numbers lands in Calls and on the caller's contact the moment it ends. Connect Quo through One first. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "keep_call",
+        "kind": "automated",
+        "label": "Keep the call on the contact",
+        "params": {
+          "to": "{{ trigger.payload.data.object.direction == \"outgoing\" ? trigger.payload.data.object.participants[0] : '' }}",
+          "from": "{{ trigger.payload.data.object.direction == \"outgoing\" ? '' : trigger.payload.data.object.participants[0] }}",
+          "call_id": "{{ trigger.payload.data.object.id }}",
+          "outcome": "{{ has(trigger.payload.data.object.answeredAt) && trigger.payload.data.object.answeredAt != null ? 'answered' : (has(trigger.payload.data.object.status) ? trigger.payload.data.object.status : 'missed') }}",
+          "service": "Quo",
+          "direction": "{{ trigger.payload.data.object.direction }}",
+          "started_at": "{{ trigger.payload.data.object.createdAt }}",
+          "duration_seconds": "{{ has(trigger.payload.data.object.duration) ? trigger.payload.data.object.duration : null }}"
+        },
+        "implementation": "call.sync"
+      }
+    ],
+    "edges": [],
+    "trigger_config": {
+      "app": {
+        "name": "Quo",
+        "event": {
+          "path": "type"
+        },
+        "create": {
+          "body": {
+            "url": "{{ webhook.url }}",
+            "events": "{{ webhook.events }}"
+          },
+          "actionId": "conn_mod_def::GJ56pmpEQVU::Vk6UqHyYSqSmJDSxXvp6DQ",
+          "secretAt": "data.key",
+          "webhookIdAt": "data.id"
+        },
+        "delete": {
+          "actionId": "conn_mod_def::GJ56pnHo2yc::uGPYOolCSn29MnKC6FdfOQ",
+          "webhookIdParam": "id"
+        },
+        "events": [
+          "call.completed"
+        ],
+        "platform": "open-phone",
+        "signature": {
+          "format": {
+            "signs": "{timestamp}.{body}",
+            "header": "hmac;1;{timestamp};{signature}",
+            "encoding": "base64",
+            "timestampUnit": "milliseconds",
+            "secretEncoding": "base64"
+          },
+          "header": "openphone-signature",
+          "scheme": "hmac_sha256_format",
+          "eventIdAt": "id"
+        }
+      },
+      "kind": "webhook"
+    },
+    "metadata": {
+      "release_flag": "calling_release",
+      "template_key": "sync-quo-calls"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
