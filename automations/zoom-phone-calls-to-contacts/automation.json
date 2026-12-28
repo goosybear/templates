@@ -1,0 +1,110 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "zoom-phone-calls-to-contacts",
+    "display_name": "Zoom Phone: calls to contacts",
+    "description": "Every 15 minutes Goosy reads the Zoom Phone calls of the person who connected Zoom and keeps each on its contact, so a call shows within about 15 minutes. Other people's calls are not read. Connect Zoom through One first. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "read_day",
+        "kind": "automated",
+        "label": "Read the last day's calls from Zoom",
+        "params": {
+          "query": {
+            "to": "{{ substring(dateAdd(now(), 'PT0S'), 0, 19) + 'Z' }}",
+            "from": "{{ substring(dateAdd(now(), '-PT24H'), 0, 19) + 'Z' }}",
+            "page_size": "300",
+            "time_type": "end_time"
+          },
+          "actionId": "conn_mod_def::GJ8eW1oVtrA::2Ip7ZyxRQRaPBQWvsnzmKA",
+          "platform": "zoom",
+          "pathParams": {
+            "userId": "me"
+          }
+        },
+        "implementation": "one.run_action"
+      },
+      {
+        "key": "read_hours",
+        "kind": "loop",
+        "loop": {
+          "body": {
+            "params": {
+              "query": {
+                "to": "{{ substring(dateAdd(now(), '-PT' + string(item) + 'H'), 0, 19) + 'Z' }}",
+                "from": "{{ substring(dateAdd(now(), '-PT' + string(item + 1) + 'H'), 0, 19) + 'Z' }}",
+                "page_size": "300",
+                "time_type": "end_time"
+              },
+              "actionId": "conn_mod_def::GJ8eW1oVtrA::2Ip7ZyxRQRaPBQWvsnzmKA",
+              "platform": "zoom",
+              "pathParams": {
+                "userId": "me"
+              }
+            },
+            "implementation": "one.run_action"
+          },
+          "items": "{{ (has(steps.read_day.result.data.next_page_token) && steps.read_day.result.data.next_page_token != '') ? range(24) : [] }}"
+        },
+        "label": "On a busy day, read it an hour at a time"
+      },
+      {
+        "key": "keep_calls",
+        "kind": "loop",
+        "loop": {
+          "body": {
+            "params": {
+              "to": "{{ has(item.callee_did_number) ? item.callee_did_number : '' }}",
+              "from": "{{ has(item.caller_did_number) ? item.caller_did_number : '' }}",
+              "call_id": "{{ item.id }}",
+              "outcome": "{{ has(item.result) ? item.result : '' }}",
+              "service": "Zoom Phone",
+              "direction": "{{ item.direction }}",
+              "started_at": "{{ item.start_time }}",
+              "duration_seconds": "{{ has(item.talk_time) ? item.talk_time : null }}"
+            },
+            "on_error": "continue",
+            "implementation": "call.sync"
+          },
+          "items": "{{ ((has(steps.read_day.result.data.next_page_token) && steps.read_day.result.data.next_page_token != '') ? flatten(steps.read_hours.items.map(h, h.result.data.call_logs)) : steps.read_day.result.data.call_logs).filter(c, c.connect_type != 'internal') }}"
+        },
+        "label": "Keep each call on its contact"
+      }
+    ],
+    "edges": [
+      {
+        "to": "read_hours",
+        "from": "read_day"
+      },
+      {
+        "to": "keep_calls",
+        "from": "read_hours"
+      }
+    ],
+    "trigger_config": {
+      "cron": "*/15 * * * *",
+      "kind": "schedule",
+      "timezone": "UTC"
+    },
+    "metadata": {
+      "release_flag": "calling_release",
+      "template_key": "sync-zoom-phone-calls"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}

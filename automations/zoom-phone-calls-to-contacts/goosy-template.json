@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Zoom Phone: calls to contacts",
+  "version": "1.0.0",
+  "description": "Every 15 minutes Goosy reads the Zoom Phone calls of the person who connected Zoom and keeps each on its contact, so a call shows within about 15 minutes. Other people's calls are not read. Connect Zoom through One first. Created switched off.",
+  "needs": {
+    "connections": [
+      "one:zoom"
+    ],
+    "connectors": [],
+    "settings": []
+  }
+}
