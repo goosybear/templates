@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Quo: calls to contacts",
+  "version": "1.0.0",
+  "description": "Every call on your Quo numbers lands in Calls and on the caller's contact the moment it ends. Connect Quo through One first. Created switched off.",
+  "needs": {
+    "connections": [
+      "one:open-phone"
+    ],
+    "connectors": [],
+    "settings": []
+  }
+}
