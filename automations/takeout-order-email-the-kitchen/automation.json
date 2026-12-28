@@ -11,16 +11,10 @@
         "key": "recent",
         "kind": "automated",
         "label": "Read the call",
-        "params": {},
-        "implementation": "contact.list_calls"
-      },
-      {
-        "key": "call",
-        "kind": "set",
-        "label": "Find this call",
         "params": {
-          "mine": "{{ steps.recent.result.calls.filter(c, c.call_id == trigger.event.payload.call_id) }}"
-        }
+          "call_id": "{{ trigger.event.payload.call_id }}"
+        },
+        "implementation": "contact.list_calls"
       },
       {
         "key": "is_order",
@@ -29,7 +23,7 @@
         "params": {
           "rules": [
             {
-              "if": "{{ size(steps.call.mine) > 0 && (test(get(steps.call.mine[0].collected, 'reason', ''), '(?i)take.?out') || test(get(steps.call.mine[0].collected, 'reason', ''), '(?i)take.?away') || test(get(steps.call.mine[0].collected, 'reason', ''), '(?i)carry.?out') || test(get(steps.call.mine[0].collected, 'reason', ''), '(?i)order.*to.?go') || test(get(steps.call.mine[0].collected, 'reason', ''), '(?i)order.*pick.?up')) }}",
+              "if": "{{ size(steps.recent.result.calls) > 0 && (test(get(steps.recent.result.calls[0].collected, 'reason', ''), '(?i)take.?out') || test(get(steps.recent.result.calls[0].collected, 'reason', ''), '(?i)take.?away') || test(get(steps.recent.result.calls[0].collected, 'reason', ''), '(?i)carry.?out') || test(get(steps.recent.result.calls[0].collected, 'reason', ''), '(?i)order.*to.?go') || test(get(steps.recent.result.calls[0].collected, 'reason', ''), '(?i)order.*pick.?up')) }}",
               "name": "order"
             }
           ]
@@ -40,7 +34,7 @@
         "kind": "automated",
         "label": "Email the kitchen",
         "params": {
-          "body": "Goosy took this order on the phone.\n\n{{ steps.call.mine[0].collected.map(k, replace(k, '_', ' ') + ': ' + steps.call.mine[0].collected[k]).join('\\n') }}\n\nCaller's number: {{ coalesce(steps.call.mine[0].number, 'withheld') }}\n\n{{ coalesce(steps.call.mine[0].summary, '') }}",
+          "body": "Goosy took this order on the phone.\n\n{{ steps.recent.result.calls[0].collected.map(k, replace(k, '_', ' ') + ': ' + steps.recent.result.calls[0].collected[k]).join('\\n') }}\n\nCaller's number: {{ coalesce(steps.recent.result.calls[0].number, 'withheld') }}\n\n{{ coalesce(steps.recent.result.calls[0].summary, '') }}",
           "channel": "email",
           "subject": "New takeout order by phone"
         },
@@ -49,12 +43,8 @@
     ],
     "edges": [
       {
-        "to": "call",
-        "from": "recent"
-      },
-      {
         "to": "is_order",
-        "from": "call"
+        "from": "recent"
       },
       {
         "to": "email_kitchen",
