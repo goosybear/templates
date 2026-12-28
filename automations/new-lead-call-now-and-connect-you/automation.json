@@ -1,0 +1,98 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "new-lead-call-now-and-connect-you",
+    "display_name": "New lead: call now and connect you",
+    "description": "The moment a lead comes in from a form, Goosy calls them, says why, and brings their owner onto the line when they want a person. He calls only leads who agreed in writing to calls, inside your calling hours; for the rest he tells the owner to call. You approve it in Reviews before the first call. In the call step, change what Goosy says, or choose who takes a lead with no owner. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "reachable",
+        "kind": "branch",
+        "label": "Did they leave a way to reach them?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ trigger.event.payload.contact != null }}",
+              "name": "reachable"
+            }
+          ]
+        }
+      },
+      {
+        "key": "call_lead",
+        "kind": "automated",
+        "label": "Call and connect",
+        "params": {
+          "reason": "You just sent us your details, and someone on our team can talk with you.",
+          "purpose": "sales",
+          "callsFirst": "goosy"
+        },
+        "implementation": "call.connect"
+      },
+      {
+        "key": "missed",
+        "kind": "branch",
+        "label": "Does someone need to follow up?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ get(steps.call_lead, 'connected', false) != true && get(steps.call_lead, 'teamAlerted', false) != true }}",
+              "name": "follow_up"
+            }
+          ]
+        }
+      },
+      {
+        "key": "tell",
+        "kind": "automated",
+        "label": "Tell you to follow up",
+        "params": {
+          "body": "Goosy could not connect a new lead just now. Open Contacts and give them a call when you can.",
+          "channel": "in_app",
+          "subject": "A new lead still needs a call"
+        },
+        "implementation": "notify.member"
+      }
+    ],
+    "edges": [
+      {
+        "to": "call_lead",
+        "from": "reachable",
+        "output": "reachable"
+      },
+      {
+        "to": "missed",
+        "from": "call_lead"
+      },
+      {
+        "to": "tell",
+        "from": "missed",
+        "output": "follow_up"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "pages.lead.captured"
+    },
+    "metadata": {
+      "release_flag": "calling_release",
+      "template_key": "new-lead-call-and-connect"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
