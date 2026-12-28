@@ -1,0 +1,101 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "ringcentral-calls-to-contacts",
+    "display_name": "RingCentral: calls to contacts",
+    "description": "Calls on the RingCentral line you connect land in Calls and on the caller's contact as they happen. It covers the person who signed in, not the whole company. Connect RingCentral through One first. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "party",
+        "kind": "set",
+        "label": "Find your side of the call",
+        "params": {
+          "mine": "{{ trigger.payload.body.parties.exists(p, has(p.extensionId)) ? trigger.payload.body.parties.filter(p, has(p.extensionId))[0] : trigger.payload.body.parties[0] }}"
+        }
+      },
+      {
+        "key": "keep_call",
+        "kind": "automated",
+        "label": "Keep the call on the contact",
+        "params": {
+          "to": "{{ has(steps.party.mine.to.phoneNumber) ? steps.party.mine.to.phoneNumber : '' }}",
+          "from": "{{ has(steps.party.mine.from.phoneNumber) ? steps.party.mine.from.phoneNumber : '' }}",
+          "call_id": "{{ trigger.payload.body.telephonySessionId }}",
+          "outcome": "{{ steps.party.mine.status.code == 'Disconnected' ? 'missed' : steps.party.mine.status.code }}",
+          "service": "RingCentral",
+          "direction": "{{ steps.party.mine.direction }}",
+          "started_at": "{{ trigger.payload.body.eventTime }}",
+          "duration_seconds": "{{ steps.party.mine.status.code == 'Disconnected' ? dateDiff(trigger.payload.body.eventTime, trigger.payload.timestamp, 'second') : null }}"
+        },
+        "implementation": "call.sync"
+      }
+    ],
+    "edges": [
+      {
+        "to": "keep_call",
+        "from": "party"
+      }
+    ],
+    "trigger_config": {
+      "app": {
+        "name": "RingCentral",
+        "event": {
+          "path": "event"
+        },
+        "create": {
+          "body": {
+            "expiresIn": 315360000,
+            "deliveryMode": {
+              "address": "{{ webhook.url }}",
+              "transportType": "WebHook",
+              "verificationToken": "{{ webhook.secret }}"
+            },
+            "eventFilters": [
+              "/restapi/v1.0/account/~/extension/~/telephony/sessions"
+            ]
+          },
+          "actionId": "conn_mod_def::GI6NvAUv2vA::DIqy9Dx9SniMr2H8NLl2rA",
+          "webhookIdAt": "id"
+        },
+        "delete": {
+          "actionId": "conn_mod_def::GI6Nvah0krg::BQ5EiXyJT4iPzE4aaUBKEg",
+          "webhookIdParam": "subscriptionId"
+        },
+        "events": [
+          "*"
+        ],
+        "platform": "ring-central",
+        "signature": {
+          "header": "verification-token",
+          "scheme": "shared_token",
+          "eventIdAt": "uuid"
+        },
+        "addressCheck": {
+          "header": "validation-token"
+        },
+        "successStatus": 200
+      },
+      "kind": "webhook"
+    },
+    "metadata": {
+      "release_flag": "calling_release",
+      "template_key": "sync-ringcentral-calls"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
