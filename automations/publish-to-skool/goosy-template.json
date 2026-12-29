@@ -1,0 +1,14 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Publish to Skool",
+  "version": "1.0.0",
+  "description": "Makes your Skool group a place your posts are published to: a post booked to it is queued for the Goosy for Skool extension, which publishes it in your group as you, and Goosy records the published post on the piece. Connect your group with the extension first. Text only: Skool takes no images or video from Goosy.",
+  "needs": {
+    "connections": [
+      "skool"
+    ],
+    "connectors": [],
+    "settings": []
+  }
+}

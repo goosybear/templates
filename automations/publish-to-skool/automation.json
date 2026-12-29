@@ -1,0 +1,68 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "publish-to-skool",
+    "display_name": "Publish to Skool",
+    "description": "Makes your Skool group a place your posts are published to: a post booked to it is queued for the Goosy for Skool extension, which publishes it in your group as you, and Goosy records the published post on the piece. Connect your group with the extension first. Text only: Skool takes no images or video from Goosy."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "post",
+        "kind": "automated",
+        "label": "Post it in your Skool group",
+        "params": {
+          "body": "{{ trigger.event.payload.publish_input.text }}"
+        },
+        "implementation": "skool.post"
+      },
+      {
+        "key": "record",
+        "kind": "automated",
+        "label": "Record the post on the piece",
+        "params": {
+          "status": "{{ steps.post.status }}",
+          "item_id": "{{ trigger.event.payload.publish_input.pieceId }}",
+          "item_kind": "{{ trigger.event.payload.item_kind }}",
+          "destination": "Skool",
+          "external_id": "{{ steps.post.external_id }}"
+        },
+        "implementation": "item.record_published"
+      }
+    ],
+    "edges": [
+      {
+        "to": "record",
+        "from": "post"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "piece.ready",
+      "destination": {
+        "name": "Skool",
+        "publishes": [
+          "posts"
+        ]
+      }
+    },
+    "metadata": {
+      "release_flag": "skool_connector_release",
+      "template_key": "publish-to-skool"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
