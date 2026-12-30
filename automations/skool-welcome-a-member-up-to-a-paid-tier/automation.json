@@ -1,0 +1,140 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "skool-welcome-a-member-up-to-a-paid-tier",
+    "display_name": "Skool: welcome a member up to a paid tier",
+    "description": "When a member of your Skool group moves onto a paid tier (not a free trial), Goosy thanks them in a Skool DM and points them to what the tier unlocks, and texts a short thank-you of its own instead when a DM cannot reach them and they agreed to texts. While they stay on a paid tier, an email follows on day 3 on getting the most from it: 2 messages over 3 days. Once you switch it on, each DM goes out on its own. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "paid",
+        "kind": "branch",
+        "label": "Did they move onto a paid tier?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ (has(contact.skool_price) && contact.skool_price != null && double(contact.skool_price) > 0.0) && !(has(contact.skool_trialing) && contact.skool_trialing == true) }}",
+              "name": "dm"
+            }
+          ]
+        }
+      },
+      {
+        "key": "dm",
+        "kind": "automated",
+        "label": "DM a welcome to their new tier",
+        "params": {
+          "body": "You're on {{ contact.skool_tier }} now, thank you for upgrading! Everything it unlocks is open to you in the group today. What do you most want to get out of it? Reply here and I'll point you to the right place."
+        },
+        "implementation": "skool.dm_send"
+      },
+      {
+        "key": "dm_missed",
+        "kind": "branch",
+        "label": "Did the DM not go?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ !steps.dm.ok && steps.dm.refusalCode != \"crm_action.send_refused_no_consent\" }}",
+              "name": "text"
+            }
+          ]
+        }
+      },
+      {
+        "key": "text",
+        "kind": "automated",
+        "label": "Text a thank-you instead",
+        "params": {
+          "body": "Thanks for moving up to {{ contact.skool_tier }}! It's all unlocked for you in Skool now. Text back with what you'd like help with first."
+        },
+        "implementation": "sms.send"
+      },
+      {
+        "key": "wait_day_3",
+        "kind": "wait",
+        "label": "Wait 3 days",
+        "params": {
+          "for": "P3D"
+        }
+      },
+      {
+        "key": "still_paid_day_3",
+        "kind": "branch",
+        "label": "Are they still on a paid tier?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ (has(contact.skool_price) && contact.skool_price != null && double(contact.skool_price) > 0.0) && !(has(contact.skool_trialing) && contact.skool_trialing == true) }}",
+              "name": "go"
+            }
+          ]
+        }
+      },
+      {
+        "key": "email_make_the_most",
+        "kind": "automated",
+        "label": "Email: getting the most from their tier",
+        "sketch": true,
+        "description": "Day 3. What their new tier unlocks and how to use it this week: the one place to start, and the next live session or classroom it opens to them."
+      }
+    ],
+    "edges": [
+      {
+        "to": "dm",
+        "from": "paid",
+        "output": "dm"
+      },
+      {
+        "to": "dm_missed",
+        "from": "dm"
+      },
+      {
+        "to": "text",
+        "from": "dm_missed",
+        "output": "text"
+      },
+      {
+        "to": "wait_day_3",
+        "from": "dm_missed",
+        "output": "else"
+      },
+      {
+        "to": "wait_day_3",
+        "from": "text"
+      },
+      {
+        "to": "still_paid_day_3",
+        "from": "wait_day_3"
+      },
+      {
+        "to": "email_make_the_most",
+        "from": "still_paid_day_3",
+        "output": "go"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "membership.tier_changed"
+    },
+    "metadata": {
+      "release_flag": "skool_connector_release",
+      "template_key": "skool-tier-upgrade"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
