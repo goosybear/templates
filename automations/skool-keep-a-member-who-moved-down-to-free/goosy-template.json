@@ -1,0 +1,16 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Skool: keep a member who moved down to free",
+  "version": "1.0.0",
+  "description": "When a member of your Skool group moves down to your free tier, Goosy tells them in a Skool DM what they keep and asks what the paid tier was missing, and texts a short note of its own instead when a DM cannot reach them and they agreed to texts. While they stay on the free tier, an email follows on day 7 with what they would get back and the way up again: 2 messages over 7 days. Once you switch it on, each DM goes out on its own. Created switched off.",
+  "needs": {
+    "connections": [
+      "skool"
+    ],
+    "connectors": [],
+    "settings": [
+      "sender:sms"
+    ]
+  }
+}

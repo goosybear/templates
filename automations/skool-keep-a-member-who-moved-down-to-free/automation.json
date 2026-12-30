@@ -1,0 +1,140 @@
+{
+  "format": "revastack.automation-definition/1",
+  "definition": {
+    "key": "skool-keep-a-member-who-moved-down-to-free",
+    "display_name": "Skool: keep a member who moved down to free",
+    "description": "When a member of your Skool group moves down to your free tier, Goosy tells them in a Skool DM what they keep and asks what the paid tier was missing, and texts a short note of its own instead when a DM cannot reach them and they agreed to texts. While they stay on the free tier, an email follows on day 7 with what they would get back and the way up again: 2 messages over 7 days. Once you switch it on, each DM goes out on its own. Created switched off."
+  },
+  "version": {
+    "steps": [
+      {
+        "key": "free",
+        "kind": "branch",
+        "label": "Did they move down to the free tier?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ !(has(contact.skool_price) && contact.skool_price != null && double(contact.skool_price) > 0.0) && !(has(contact.skool_churned) && contact.skool_churned == true) }}",
+              "name": "dm"
+            }
+          ]
+        }
+      },
+      {
+        "key": "dm",
+        "kind": "automated",
+        "label": "DM them what they keep",
+        "params": {
+          "body": "You're on the free tier now, and you're still part of the community: the posts and the free spaces stay open to you. Was there something the paid tier didn't give you? Reply here, I read every message."
+        },
+        "implementation": "skool.dm_send"
+      },
+      {
+        "key": "dm_missed",
+        "kind": "branch",
+        "label": "Did the DM not go?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ !steps.dm.ok && steps.dm.refusalCode != \"crm_action.send_refused_no_consent\" }}",
+              "name": "text"
+            }
+          ]
+        }
+      },
+      {
+        "key": "text",
+        "kind": "automated",
+        "label": "Text a note instead",
+        "params": {
+          "body": "You've moved to our free tier and every free space is still yours. If the paid tier fell short somewhere, text back and tell me."
+        },
+        "implementation": "sms.send"
+      },
+      {
+        "key": "wait_day_7",
+        "kind": "wait",
+        "label": "Wait 7 days",
+        "params": {
+          "for": "P7D"
+        }
+      },
+      {
+        "key": "still_free_day_7",
+        "kind": "branch",
+        "label": "Are they still on the free tier?",
+        "params": {
+          "rules": [
+            {
+              "if": "{{ !(has(contact.skool_price) && contact.skool_price != null && double(contact.skool_price) > 0.0) && !(has(contact.skool_churned) && contact.skool_churned == true) }}",
+              "name": "go"
+            }
+          ]
+        }
+      },
+      {
+        "key": "email_way_back_up",
+        "kind": "automated",
+        "label": "Email: what they'd get back",
+        "sketch": true,
+        "description": "Day 7. What members on the paid tiers are working on this month, what they would get back, and how to move up again in one step."
+      }
+    ],
+    "edges": [
+      {
+        "to": "dm",
+        "from": "free",
+        "output": "dm"
+      },
+      {
+        "to": "dm_missed",
+        "from": "dm"
+      },
+      {
+        "to": "text",
+        "from": "dm_missed",
+        "output": "text"
+      },
+      {
+        "to": "wait_day_7",
+        "from": "dm_missed",
+        "output": "else"
+      },
+      {
+        "to": "wait_day_7",
+        "from": "text"
+      },
+      {
+        "to": "still_free_day_7",
+        "from": "wait_day_7"
+      },
+      {
+        "to": "email_way_back_up",
+        "from": "still_free_day_7",
+        "output": "go"
+      }
+    ],
+    "trigger_config": {
+      "kind": "app_event",
+      "eventKey": "membership.tier_changed"
+    },
+    "metadata": {
+      "release_flag": "skool_connector_release",
+      "template_key": "skool-tier-downgrade"
+    },
+    "template_parameters": null,
+    "review_gated": false
+  },
+  "requires": {
+    "connections": [],
+    "connector_tools": [],
+    "call_hosts": [],
+    "callees": [],
+    "jobs": [],
+    "boards": [],
+    "tables": [],
+    "stages": [],
+    "documents": [],
+    "templates": []
+  }
+}
