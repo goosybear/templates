@@ -1,0 +1,16 @@
+{
+  "format": "goosy.template/1",
+  "kind": "automation",
+  "name": "Skool: welcome a member up to a paid tier",
+  "version": "1.0.0",
+  "description": "When a member of your Skool group moves onto a paid tier (not a free trial), Goosy thanks them in a Skool DM and points them to what the tier unlocks, and texts a short thank-you of its own instead when a DM cannot reach them and they agreed to texts. While they stay on a paid tier, an email follows on day 3 on getting the most from it: 2 messages over 3 days. Once you switch it on, each DM goes out on its own. Created switched off.",
+  "needs": {
+    "connections": [
+      "skool"
+    ],
+    "connectors": [],
+    "settings": [
+      "sender:sms"
+    ]
+  }
+}
